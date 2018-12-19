@@ -1,0 +1,157 @@
+**ATTENTION** This entry has been superseded by [another](Resolving-issues)
+
+## Introduction
+
+Open issues are reviewed weekly and the most critical ones are assigned to
+specific people as part of their weekly tasks. That task of resolving an issue
+is called a sprint. If you need more information on how those issues are being
+created, check [this
+page](Submitting-an-Issue).
+
+A person in charge of that issue will then create a new branch, write the code
+necessary to solve that issue (with potentially multiple commits on that
+branch) and then submit a **pull request** to merge that branch back to the
+main development branch. This pull request will be reviewed by other developers
+and the code on that branch will potentially be edited to match everyone's
+satisfaction. The pull request will then be approved and the branch will be
+merged with the main one. For more detailed explanations on the process, check
+[this short guide](https://guides.github.com/introduction/flow/)
+
+If you haven't already make sure you read [Using the SCRUM
+Board](Using-the-SCRUM-Board) - it's easy!
+
+
+## Overview of important steps to successful coding in the BHoM 
+
+1. Before doing anything _review activity_ in relevant repos and speak to team
+   working in similar areas of the code. You can not start working on any part
+   of the code before you have:
+   1. Checked that there are no Pull Requests open for the _Project_ or for the
+      entire repo you want to modify. See [naming
+      convention](Resolving-an-Issue#branch-naming-conventions)
+   1. Checked that there is no card in the "In Progress" or "For Review"
+      columns of the [Project SCRUM
+      board](https://github.com/orgs/BuroHappoldEngineering/projects/1)
+      blocking the _Project_
+
+1. If any of the above steps is not fulfilled, _coordinate_ with the person
+   working on that branch. Either work on the same branch if possible,
+   expanding the pull request to cover more issues (make sure you link all
+   issues in the conversation of the pull request), or [work
+   locally](Working-Together-%E2%80%90-Avoiding-Clashes#my-issue-is-super-urgent-but-someone-else-is-already-blocking-the-projectrepository)
+   on your machine until the other branch is merged.
+   1. If you choose to work on the same pull request, make sure any
+      conversation being done is done publicly on Github to ease to process of
+      the reviewers.
+   1. If ___Urgent___ and you cannot coordinate
+      [work locally, but do not branch yet](Working-Together-%E2%80%90-Avoiding-Clashes#my-issue-is-super-urgent-but-someone-else-is-already-blocking-the-projectrepository)
+
+1. Select an __Issue__ from the _Project SCRUM Board_ or raise one. [see
+   here](Submitting-an-Issue)
+   and move it to the _In Progress_ column on the _Project SCRUM Board_.
+
+1. Create a __Branch__ for the specific __Issue__ - using the correct [naming
+   convention](#branch-naming-conventions)
+   and considering [to branch or not to
+   branch?](Working-Together-%E2%80%90-Avoiding-Clashes)
+
+1. Push each individual __Commit__ - keeping commits as specific and frequent
+   as possible. Always review what files you are committing. And make sure your
+   sprint is not drifting from the original issue.
+
+1. When sprint is complete - check again the _In Progress_ column and all other
+   open __Pull Requests__
+
+1. Pick who your __Reviewer__ and __Testers__ are going to be - no substitute
+   for reaching out directly through messaging or speaking :smiley:  
+
+1. Raise __Pull Request__ referencing related __Issue(s)__ and/or __Pull
+   Requests__ in the description.  Also remember to:
+   1. use the [fixes
+      keyword](https://help.github.com/articles/closing-issues-using-keywords/)
+      to reference your issue
+   1. assign your reviewers, 
+   1. include links to any __test files__ that have been used to assist with
+      swift review process,
+   1. it is also useful to add any comments and context that can be helpful in
+      the review process, as well as 
+   1. make sure to move __Issue__ to _Review_ column
+
+1. Work with your reviewer to close out
+
+1. On successful _Merge and Rebase_ - remember to __Delete__ your branch - move
+   __Issue__ to _Completed_ column and _Close_
+
+1. High five the person next to you! :tada: 
+
+
+## Starting a New Sprint
+
+A bit of setup is required before you start writing the code for an issue
+assign to you. 
+
+* First, go the _**Issues**_ page accessible from the top of the Github page
+  (between _**Pull requests**_ and _**Git**_) and click on the _**Assigned**_
+  button to limit the list of issues to the ones assigned to you.
+
+[[/images/Issues_Assigned.png]]
+
+* Note the issue number on the second line of that issue card (starts with
+  **#**).
+
+* In GitHub desktop, make sure you are on the master branch and refresh it to
+  get the latest version on your machine.
+
+### Branch naming conventions
+* In Github desktop, create a new branch by clicking on the button on the top
+  left of the window. If you are modifying a _single project_, name that branch 
+
+_**ProjectName-IssueX-Description**_ where _**ProjectName**_ is the name of the
+Visual Studio project you will be working on and _**X**_ is the issue number. 
+
+If you will be modifying files across the _entire repo_ and not just on one VS
+project, then use 
+
+_**RepoName-IssueX-Description**_ where _**RepoName**_ is used instead of
+_**ProjectName**_. Make sure to check [this
+page](Working-Together-%E2%80%90-Avoiding-Clashes)
+for the guidelines on when to create a branch and when not to.
+
+[[/images/Issues_NewBranch1.png]]
+
+* You should see that your repo history has now switched to a new branch.
+
+[[/images/Issues_NewBranch2.png]]
+
+* From there you are ready to work on your code. Any commit that you will do,
+  will be on that new branch.
+
+
+## Submitting the Pull Request
+
+* Once you are happy with your code and want to submit it for review, go back
+  in Github desktop and click on the _**Pull request**_ button on the top right
+  part of the window. Fill in the details as you would do for a normal commit
+  but make sure your title specify you are closing the issue #X.
+
+[[/images/Issues_PullRequest.png]]
+
+* If you go on the Pull requests page on Github, you should now see your pull
+  request in the list.
+
+
+## Review Process
+
+* The reviewers either _**Comment**_ on your code asking you for some further
+  modifications or will _**merge the pull request**_ once they are happy with
+  what you have done. 
+
+[[/images/Issues_MergePullRequest.png]]
+
+* Once that is is done, the branch will be deleted.
+
+[[/images/Issues_DeleteBranch.png]]
+
+* And the issue will be closed
+
+[[/images/Issues_CloseIssue.png]]

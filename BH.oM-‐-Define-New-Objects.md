@@ -1,0 +1,207 @@
+## BHoMObject Code Structure and Content
+
+A typical BHoM object definition will be no more than the list of properties. _That's it!_ No constructors or anything needed here.
+
+Here is an example of what a BHoM object definition looks like:
+
+```c#
+using BH.oM.Base;
+using BH.oM.Geometry;
+
+namespace BH.oM.Acoustic
+{
+    public class Speaker : BHoMObject
+    {
+        /***************************************************/
+        /**** Properties                                ****/
+        /***************************************************/
+
+        public Point Position { get; set; } = new Point();
+
+        public Vector Direction { get; set; } = new Vector();
+
+        public string Category { get; set; } = "";
+
+        /***************************************************/
+    }
+}
+```
+
+Everything in the BHoM will be a BHoM object to the exception of the geometry definition. Here's an example of one of those:
+
+```c#
+namespace BH.oM.Geometry
+{
+    public class Pipe : ISurface
+    {
+        /***************************************************/
+        /**** Properties                                ****/
+        /***************************************************/
+
+        public ICurve Centreline { get; set; } = new Line();
+
+        public double Radius { get; set; } = 0;
+
+        public bool Capped { get; set; } = true;
+
+        /***************************************************/
+    }
+}
+```
+
+## Inheritance from BHoMObject
+
+Note that the name of a class in a new object definition is followed by ` : BHoMObject`. This is to say that this object inherits from BHoMObject (geometrical objects are an exception to this). This is important if you want your new class to benefit from the properties and functionalities a BHoM object provides. Here is a part of the BHoMObject class definition.
+
+```c#
+namespace BH.oM.Base
+{
+    public class BHoMObject : IObject
+    {
+        /***************************************************/
+        /**** Properties                                ****/
+        /***************************************************/
+
+        public Guid BHoM_Guid { get; set; } = Guid.NewGuid();
+
+        public string Name { get; set; } = "";
+
+        public HashSet<string> Tags { get; set; } = new HashSet<string>();
+
+        public Dictionary<string, object> CustomData { get; set; } = new Dictionary<string, object>();
+
+   }
+}
+```
+
+As for any other class in the BHoM, the BHoMObject only contains a set of properties (to small exception for practical efficiency and technical reasons). Its functionality is coming from the BHoM_Engine.
+
+
+## Defining Properties
+
+Properties correspond to the information you need to define your object (to the exception of the properties the BHoMObject class already provides). A few things to keep in mind when you create those:
+
+- All properties must be public and have a public get and set methods (written "{get; set}" for short).
+- Make sure you provide a default value X for your properties by using `= X;` at the end of their definition; If a properties is too complex to be defined that way, simply set it to null (write `= null;` at the end).
+
+As objects grow in complexity, it is useful to think in terms of splitting an object's properties into categories:
+1. Object _**Defining**_ properties. The minimal required information you need to construct the full object. 
+These should generally be the properties of the objects defined in the BHoM
+
+2. _**Derived**_ properties. 
+Any property that could be derived from the other properties. These should generally be handled by the BHoM_Engine.
+
+3. _**Software specific**_ properties. Software ids etc. These should be handled as CustomData thus not ensuring the BHoM is software agnostic
+
+4. _**Results**_ from analysis. These are to be generally stored as a completely different set of classes, as you can have thousands of results per object.
+
+As an example between _Defining_ and _Derived_ properties for geometry: 
+A line is **defined** by two points. These two points are properties of the line (category 1).
+A line can also have a length, but as that can be **derived** from the points, this instead sits in the BHoM_Engine as a method called "Length()" (category 2).
+This structure makes sure that on update of the points, the length will also be updated ensuring compatibility of properties at all times.
+
+
+## Defining Constructors and Local Methods
+
+**Important:** To the exception of [Immutable Objects](BH.oM-%E2%80%90-Define-New-Objects#immutable-objects), BHoM objects should never have a constructor. In general, there should be no method defined in the class either (see [Casting methods](BH.oM-%E2%80%90-Define-New-Objects#casting-methods). So, ultimately, a BHoM object is really nothing more than a list of properties and their default values. Objects will be created either by using an [Object Initialiser](https://docs.microsoft.com/en-us/dotnet/csharp/programming-guide/classes-and-structs/object-and-collection-initializers) or one of the [Create.X](BHoM_Engine-Namespaces#create) method from the [Engine](BH.oM-%E2%80%90-Define-New-Objects/_edit#casting-methods). 
+
+Anything that manipulates data should generally be in the [BHoM Engine](BH.Engine-%E2%80%90-Create-New-Algorithms). That being said, there are rare occasions where you will see a local method written directly in the object definition. Those methods are generally created there for optimisation reasons or because of the constraints of C# and are therefore the exception, not the rule.
+
+For those of you coming from object oriented programming, it might seems quite unatural to take functionality outside a class as much as possible. There is a few reasons why we have gone that direction:
+
+* By limiting the BHoM to object definitions, we allow ourselves to share it outside BH without exposing the intellectual property that is contained in our algorithms and methods (now safely inside the BHoM Engine).
+* Nearly every other repo is depending on the BHoM. This means that every modification on it has a large ripple effect. Properties of an object are unlikely to change frequently and it is reasonable to expect a list of properties to converge quickly to a final solution, never to be touched again. The methods, on the other hand are always growing, improving or being debugged. Keeping them in more isolated packages will reduce the impact of their change.
+* We want as many people to be able to contribute as possible. While not everyone will be able to write complex algorithms, we expect every engineer to be able to define what properties should be found in an object he/she is using regularly. By separating the complexity levels in different repos, people are enabled to participate by focusing on the part they are confortable with.
+
+
+## Namespace and Folder Structure
+
+- BHoM objects are organised as shown in the image below. All analytical objects are stored in their respective discipline folder (e.g. _**Structural**_, _**Environmental**_,...). 
+- The inter-disciplinary representation is expressed through physical objects (stored in the **_Physical_** folder). 
+- A _**Common**_ folder is user for analytical objects shared between disciplines. 
+- Finally, the _**Base**_ and _**Geometry**_ folders contain core objects and geometry definitions respectively. 
+
+[[/images/FolderStructure.PNG]]
+
+Namespaces have to match the folder structure. 
+
+In the rare case where folders are more than 3 levels deep, the namespaces are allowed to stop there. For example, the _**BH.oM.Structural.Results**_ folder contains subfolders. Object defined in those subfolders are allowed to use the namespace _**BH.oM.Structural.Results**_ instead of _**BH.oM.Structural.Results.SubFolder**_.
+
+
+## Immutable Objects
+
+**Warning**: This is more advanced feature and not necessary in 99% of the case so you can safely skip this.
+
+For some rare objects, it would be problematic to keep only the **Defining** properties. That is generally the case if the **Derived** properties are very expensive to compute. In that case, those objects should inherit from the `IImutable` interface. This is explicitly stating that the properties of those objects should not be modified as it would create inconsistencies within the object. In that case, the properties that are overlapping would only have a `{ get; }` accessor instead of the usual `{ get; set; }`. Here's an example of such a class (with some skipped section highlighted as `...`)
+
+```c#
+public class CableSection : BHoMObject, ISectionProperty, IImmutable
+{
+    /***************************************************/
+    /**** Properties                                ****/
+    /***************************************************/
+
+    public Material Material { get; set; } = null;
+
+    /***************************************************/
+    /**** Properties - Section dimensions           ****/
+    /***************************************************/
+
+    public int NumberOfCables { get; } = 0;
+
+    public double CableDiameter { get; } = 0;
+
+    public CableType CableType { get; } = CableType.FullLockedCoil;
+
+    public double BreakingLoad { get; }
+
+    ...
+
+    /***************************************************/
+    /**** Constructors                              ****/
+    /***************************************************/
+
+    public CableSection(...)
+    {
+        ...
+    }
+
+    /***************************************************/
+}
+```
+
+## Casting Methods
+
+**Warning**: This is more advanced feature and not necessary in 99% of the case so you can safely skip this.
+
+It is convenient for some objects to be able to be casted from something else. For Example, a geometrical Point could be casted from a Vector or a structural Node could be casted from a Point. This is especially useful o the level of the interface. Here's an example where this case is relevant:
+
+[[/images/ExplicitCastingInUI.png]]
+
+```c#
+public class Node : BHoMObject
+{
+    /***************************************************/
+    /**** Properties                                ****/
+    /***************************************************/
+
+    public Point Position { get; set; } = new Point();
+
+    public Constraint6DOF Constraint { get; set; } = null;
+
+
+    /***************************************************/
+    /**** Explicit Casting                          ****/
+    /***************************************************/
+
+    public static explicit operator Node(Point point)
+    {
+        return new Node { Position = point };
+    }
+
+    /***************************************************/
+}
+```
+As you can see, we can skip the step of creating a Node since it would only need the Point anyway.
+
+Unfortunately, C# doesn't allow to define this outside the class so we have no choice but to do it in the BHoM. Be mindful that this is only relevant when an object could be created from a single other element so this only apply in unique cases and shouldn't be defined in every class.
