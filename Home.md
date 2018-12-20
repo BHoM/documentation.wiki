@@ -1,4 +1,4 @@
-[[/images/BHoM_Logo.png]]
+[[https://github.com/BHoM/documentation/blob/master/wiki/images/logos/BHoM_Logo.png]]
 
 ## So - what exactly is the BHoM?
 
