@@ -29,14 +29,12 @@ Much of the core code is written in C#. But we also have code in JavaScript, C++
 
 ## Getting Started 
 
-* [Setting up GitHub](Setting-up-GitHub)
 * [Installing the BHoM](Installing-BHoM)
 * [Using the BHoM](Using-the-BHoM)
 * [Submitting an Issue](Submitting-an-Issue)
 
 ## Using GitHub & Visual Studio
 
-* [Using Visual Studio](Using-Visual-Studio)
 * [Using the SCRUM Board](Using-the-SCRUM-Board)
 * [Resolving an Issue](Resolving-an-Issue)
 * [Working Together - Avoiding Clashes](Working-Together-%E2%80%90-Avoiding-Clashes)
