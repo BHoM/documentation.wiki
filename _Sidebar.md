@@ -1,4 +1,4 @@
-[**Home**](https://github.com/BuroHappoldEngineering/BHoM_Documentation/wiki)
+[**Home**](https://github.com/BHoM/documentation/wiki)
 
 - _Introduction to the BHoM_:    
 [**What is the BHoM for?**](What-Is-the-BHoM-For)  
