@@ -66,5 +66,3 @@ Much of the core code is written in C#. But we also have code in JavaScript, C++
 * [FAQ](FAQ)  
 * [Mongo_Toolkit](https://github.com/BHoM/Mongo_Toolkit/wiki)  
 * [Socket_Toolkit](https://github.com/BHoM/Socket_Toolkit/wiki)  
-* [Chrome_Toolkit](https://github.com/BuroHappoldEngineering/Chrome_Toolkit/wiki)  
-* [ModelLaundry_Toolkit](https://github.com/BHoM/ModelLaundry_Toolkit/wiki)  
