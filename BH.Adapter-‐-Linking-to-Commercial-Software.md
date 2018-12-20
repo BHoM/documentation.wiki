@@ -7,7 +7,7 @@ Push and Pull using Create and Read objects in your chosen local software.
 
 [B. Adding the Core Methods](BH.Adapter-%E2%80%90-Linking-to-Commercial-Software#b-implementing-the-core-methods)
 
-Some details [here](The-Adapter-Cheat-Sheet#set-up-a-repo-without-using-the-template-not-recommended) on creating an Adapter without the template _(Not really recommended. Is a lot more painful!!)_
+Some details [here](#x-set-up-a-repo-without-using-the-template-not-recommended) on creating an Adapter without the template _(Not really recommended. Is a lot more painful!!)_
 
 For more details on the theory and concepts behind the BHoM_Adapter go [here](BH.Adapter---Linking-to-Commercial-Software)
 
