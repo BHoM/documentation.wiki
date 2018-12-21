@@ -121,7 +121,7 @@ Despite being one of the pillars of OOP, data encapsulation has been systematica
 * [BH.oM: Organise your Design Data](BH.oM-‐-Define-New-Objects)
 * [BH.Engine: Create New Algorithms](BH.Engine-‐-Create-New-Algorithms)
 * [BH.UI: Expose your Code to UIs](BH.UI-‐-Expose-Your-Code-to-UIs)
-* [BH.Adapter: Linking to Commercial Software](BH.Adapter---Linking-to-Commercial-Software) 
+* [BH.Adapter: Linking to Commercial Software](BH.Adapter-‐-Linking-to-Commercial-Software) 
 
 	
 <br/>
