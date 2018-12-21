@@ -68,7 +68,7 @@ Main file for reading out objects from the software. Example methods in place fo
 
 ### CRUD/NextId.cs
 
-Contains a method for returning a free index that can be used in the creation process. Important method to implement to get pushing of dependant properties working correctly. Some more info given in the template. For example see: [GSA Next Index](https://github.com/BHoM/GSA_Toolkit/blob/master/GSA_Adapter/CRUD/NextIndex.cs) and _Add link to robot file_.
+Contains a method for returning a free index that can be used in the creation process. Important method to implement to get pushing of dependant properties working correctly. Some more info given in the template. For example see: [GSA Next Index](https://github.com/BHoM/GSA_Toolkit/blob/master/GSA_Adapter/CRUD/NextId.cs) and _Add link to robot file_.
 
 
 -----------------------------------------------------------------------------------------------------------
