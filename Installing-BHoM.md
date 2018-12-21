@@ -9,7 +9,7 @@ Contributors, as well as those who need a special version of a toolkit, may need
 ## Building BHoM from Source
 
 1. Install Visual Studio Community Edition (for help with Visual Studio, see [[Using Visual Studio|Using-Visual-Studio]]))
-2. Install Github Desktop (for help with Github, see [[Setting up GitHub|Setting-up-GitHub]]))
+2. Install Github Desktop
 3. Using Github, clone the following repositories:
     * All of the following repos:
         * BHoM
