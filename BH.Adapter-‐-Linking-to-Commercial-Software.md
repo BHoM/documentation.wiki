@@ -13,7 +13,7 @@ For more details on the theory and concepts behind the BHoM_Adapter go [here](Th
 
 # A. Creating a new software toolkit with the template
 
-1. Make sure you have cloned and built [BHoM](https://github.com/BHoM/BHoM), [BHoM_Engine](https://github.com/BHoM/BHoM_Engine) and [BHoM_Adapter](https://github.com/BHoM/BHoM_Adapter) from github. For guidance see [Using github](Using-Github) and [Using Visual Studio](Using-Visual-Studio)
+1. Make sure you have cloned and built [BHoM](https://github.com/BHoM/BHoM), [BHoM_Engine](https://github.com/BHoM/BHoM_Engine) and [BHoM_Adapter](https://github.com/BHoM/BHoM_Adapter) from github. For guidance see [Using Visual Studio](Using-Visual-Studio)
 
 1. Build the above toolkits in the order of BHoM, BHoM_Engine, BHoM_Adapter
 
