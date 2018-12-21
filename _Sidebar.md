@@ -5,8 +5,7 @@
 [**Structure of the BHoM**](Structure-of-the-BHoM)  
 [**Technical Philosophy of the BHoM**](Technical-philosophy-of-the-BHoM)   
 
-- _Getting Started_:   
-[**Setting up GitHub**](Setting-up-GitHub)    
+- _Getting Started_:      
 [**Installing the BHoM**](Installing-BHoM)   
 [**Using the BHoM**](Using-the-BHoM)   
 [**Submitting an Issue**](Submitting-an-Issue)  
