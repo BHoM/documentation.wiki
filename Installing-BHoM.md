@@ -35,4 +35,5 @@ You can also switch between branches by using the combo box next to a repo name.
 ![image](https://user-images.githubusercontent.com/16853390/50326699-a9f7db80-0526-11e9-969e-ef958dfe32cf.png) 
 
 The first time you open the code assistant, you will have to provide the path to the folder where you store all your GitHub repos. Simply paste the path into the input box at the bottom and click "Save folder". Restart the app and you should be good to go.
+
 You can find the installer for the Code Assistant [here](NEED TO PROVIDE LINK)
