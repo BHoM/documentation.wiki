@@ -23,7 +23,7 @@ Much of the core code is written in C#. But we also have code in JavaScript, C++
 
 ## Introduction to the BHoM
 
-* [What is the BHoM for ?](What-Is-the-BHoM-For%3F)
+* [What is the BHoM for ?](What-Is-the-BHoM-For)
 * [Structure of the BHoM](Structure-of-the-BHoM)
 * [Technical Philosophy of the BHoM](Technical-philosophy-of-the-BHoM)
 
@@ -56,7 +56,6 @@ Much of the core code is written in C#. But we also have code in JavaScript, C++
 * [BHoM Structural Conventions](BHoM-Structural-Conventions)
 * [Wiki Style](Wiki-Style)
 * [Coding Style](Coding-Style)
-* [Design Patterns](Design-Patterns)
 * [Creating Icons](Icons)
 
 ## Further Reading
