@@ -10,12 +10,12 @@
 [**Using the BHoM**](Using-the-BHoM)   
 [**Submitting an Issue**](Submitting-an-Issue)  
 
-- _Use GitHub & Visual Studio_:   
-[**Using Visual Studio**](Using-Visual-Studio)   
+- _Use GitHub & Visual Studio_:     
 [**Using the SCRUM Board**](Using-the-SCRUM-Board)   
 [**Resolving an Issue**](Resolving-an-Issue)   
 [**Avoiding Clashes**](Working-Together-%E2%80%90-Avoiding-Clashes)   
 [**Creating a new Repository**](Creating-a-New-Repo)   
+[**Using Visual Studio**](Using-Visual-Studio) 
   
 - _Contribute_:    
 [**The oM**](BH.oM-%E2%80%90-Define-New-Objects)   
