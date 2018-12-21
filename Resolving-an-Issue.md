@@ -31,7 +31,7 @@ Board](Using-the-SCRUM-Board) - it's easy!
       convention](Resolving-an-Issue#branch-naming-conventions)
    1. Checked that there is no card in the "In Progress" or "For Review"
       columns of the [Project SCRUM
-      board](https://github.com/orgs/BuroHappoldEngineering/projects/1)
+      board](https://github.com/orgs/BHoM/projects/3)
       blocking the _Project_
 
 1. If any of the above steps is not fulfilled, _coordinate_ with the person
