@@ -1,6 +1,6 @@
 ## General Guidelines
 
-Working folders for each category and toolkit are located [here] (https://github.com/BHoM/documentation/tree/master/Icons) and they keep the same folder structure as the BHoM and Toolkits. Remember that you can only edit the folder content by cloning to you own device and then sync back. Every folder holds one svg with vector icons for the specific category/toolkit and png files for every exported resolution.
+As a general rule, the icons are stored in the [BHoM_UI repository](https://github.com/BHoM/BHoM_UI). All other UIs will then use those directly so there is no need for each UI to create its own icons.
 
 ## Specific Toolkit Icons
 
