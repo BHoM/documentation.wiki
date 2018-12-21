@@ -9,7 +9,7 @@ Push and Pull using Create and Read objects in your chosen local software.
 
 Some details [here](#x-set-up-a-repo-without-using-the-template-not-recommended) on creating an Adapter without the template _(Not really recommended. Is a lot more painful!!)_
 
-For more details on the theory and concepts behind the BHoM_Adapter go [here](BH.Adapter---Linking-to-Commercial-Software)
+For more details on the theory and concepts behind the BHoM_Adapter go [here](The-Adapter-Interface)
 
 # A. Creating a new software toolkit with the template
 
