@@ -17,7 +17,7 @@ For more details on the theory and concepts behind the BHoM_Adapter go [here](Th
 
 1. Build the above toolkits in the order of BHoM, BHoM_Engine, BHoM_Adapter
 
-1. Download the [BHoM Adapter Template](https://github.com/BHoM/documentation/blob/master/Templates/BHoM%20Adapter%20Template.zip)
+1. Download the [BHoM Adapter Template](NEED NEW LINK)
 
 1. Place the template zip-file in the Visual Studio templates folder. This is usually located at: C:\Users\ _USERNAME_ \Documents\Visual Studio _VERSION_ \Templates\ProjectTemplates
 
