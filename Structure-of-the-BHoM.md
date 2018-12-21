@@ -57,7 +57,6 @@ Be aware that most of the toolkits will not implement all four categories. Let's
 
 You will find more details on the specific code structure and conventions to follow for each category in the **Further reading** section but this is probably enough detail for now.
 
-Note that, if you just want to just write a quick tool for prototyping without worrying about fitting the BHoM structure (yet?), you can use https://github.com/BuroHappoldLegacySoup instead. You will also find there all legacy code, small scripts, GH & Dynamo files and any other free-form code.
 
 ## Core repositories
 
@@ -89,4 +88,4 @@ Now that you have a global view of the way the code and the repositories are org
 * [BH.oM: Organise your Design Data](BH.oM-‐-Define-New-Objects)
 * [BH.Engine: Create New Algorithms](BH.Engine-‐-Create-New-Algorithms)
 * [BH.UI: Expose your Code to UIs](BH.UI-‐-Expose-Your-Code-to-UIs)
-* [BH.Adapter: Linking to Commercial Software](BH.Adapter---Linking-to-Commercial-Software) 
+* [BH.Adapter: Linking to Commercial Software](BH.Adapter-‐-Linking-to-Commercial-Software) 
