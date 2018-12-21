@@ -116,17 +116,18 @@ For those of you coming from object oriented programming, it might seems quite u
 
 ## Namespace and Folder Structure
 
-- BHoM objects are organised as shown in the image below. All analytical objects are stored in their respective discipline folder (e.g. _**Structural**_, _**Environmental**_,...). 
-- The inter-disciplinary representation is expressed through physical objects (stored in the **_Physical_** folder). 
-- A _**Common**_ folder is user for analytical objects shared between disciplines. 
-- Finally, the _**Base**_ and _**Geometry**_ folders contain core objects and geometry definitions respectively. 
+- BHoM objects are organised as shown in the image below. All analytical objects are stored in their respective discipline project (e.g. _**Structure**_, _**Environment**_,...).  
+- A _**Common**_ project is user for objects shared between disciplines. 
+- The inter-disciplinary representation is expressed through physical objects (stored in the **_Physical_** folder).
+- Finally, the _**BHoM**_ and _**Geometry**_ folders contain core objects and geometry definitions respectively. 
 
-[[/images/FolderStructure.PNG]]
+![](https://user-images.githubusercontent.com/16853390/50328126-df9fc300-052c-11e9-8798-b2526a8b3fc8.png)
 
 Namespaces have to match the folder structure. 
 
-In the rare case where folders are more than 3 levels deep, the namespaces are allowed to stop there. For example, the _**BH.oM.Structural.Results**_ folder contains subfolders. Object defined in those subfolders are allowed to use the namespace _**BH.oM.Structural.Results**_ instead of _**BH.oM.Structural.Results.SubFolder**_.
+In the rare case where folders are more than 3 levels deep, the namespaces are allowed to stop there. For example, the _**BH.oM.Structure.Results**_ folder contains subfolders. Objects defined in those subfolders are allowed to use the namespace _**BH.oM.Structure.Results**_ instead of _**BH.oM.Structure.Results.SubFolder**_.
 
+![](https://user-images.githubusercontent.com/16853390/50328287-78364300-052d-11e9-856e-1beb89ef7a04.png)
 
 ## Immutable Objects
 
