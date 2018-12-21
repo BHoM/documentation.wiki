@@ -47,7 +47,7 @@ Much of the core code is written in C#. But we also have code in JavaScript, C++
 * [BH.Engine: Create New Algorithms](BH.Engine-‐-Create-New-Algorithms)
 * [BH.Adapter: Linking to Commercial Software](BH.Adapter-%E2%80%90-Linking-to-Commercial-Software)
 * [BH.UI: Expose your Code to UIs](BH.UI-‐-Expose-Your-Code-to-UIs)
-* [BHoM_Test: Raise Confidence in the Code](BHoM_Test:-Raise-Confidence-in-the-Code)
+* [BHoM_Test: Raise Confidence in the Code](BHoM_Test:-Raise-Confidence-in-the-Code) _(coming soon)_
 
 ## Guidelines
 
