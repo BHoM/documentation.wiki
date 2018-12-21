@@ -22,3 +22,17 @@ Contributors, as well as those who need a special version of a toolkit, may need
         * Grasshopper_Toolkit
         * Excel_Toolkit
 4. Using Visual Studio, build the projects in the order listed above. The reference [[Using Visual Studio|Using-Visual-Studio]] has some useful tips on resolving compile errors.
+
+## Building BHoM using the Code Assistant
+
+The Code Assistant is an alternative way to compile your code from source. You will still need Git and Visual Studio installed but it will take most of the manual processes out of the way by processing all your repositories in one click. At the moment, it is capable of performing 3 main actions using the buttons on the top right side:
+* _**Check Status**_: Update the current active branch and status of each repo (see image below for possible statuses).
+* _**Update Code**_: Pull the new commits that are not on your local copy. If a repo has been selected (tick box next to its name) but is not on your local machine yet, it will be cloned automatically.
+* _**Compile code**_: Compiles all repo in an order that respects their dependencies. It will also copy the necessary files across for things like UI plugins.
+
+You can also switch between branches by using the combo box next to a repo name.   
+
+![image](https://user-images.githubusercontent.com/16853390/50326699-a9f7db80-0526-11e9-969e-ef958dfe32cf.png) 
+
+The first time you open the code assistant, you will have to provide the path to the folder where you store all your GitHub repos. Simply paste the path into the input box at the bottom and click "Save folder". Restart the app and you should be good to go.
+You can find the installer for the Code Assistant [here](NEED TO PROVIDE LINK)
