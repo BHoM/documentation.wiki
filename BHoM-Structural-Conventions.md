@@ -62,7 +62,7 @@ Right hand rule applied.
 
 ### Test file
 
-A test file to use on the adapters to check that the forces axtracted matches the BHoM conventions can be [found here at the sharepoint](https://burohappold.sharepoint.com/sites/BHoM/01_Master%20File/Forms/AllItems.aspx?id=%2Fsites%2FBHoM%2F01_Master%20File%2F03_Planning%2F05_Test%20Scripts%2FGSA_Toolkit%2FGSA_Toolkit-Issue28-Ensure%20Results%20consistency%20with%20other%20toolkits)
+A test file to use on the adapters to check that the forces axtracted matches the BHoM conventions can be [found here at the sharepoint](NEED NEW LINK)
 
 
 ## Bar offsets 
