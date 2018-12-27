@@ -54,7 +54,9 @@ Sometimes, you will find a component requiring an input that is not a BHoM objec
 
 [[/images/GH_TypeComponent.gif]]
 
-The **Dictionary** and **Enum** work from the same principle: you select their final form from their menu. The **Enum** component has a slightly different form though:
+The **Dictionary** and **Enum** work from the same principle: you select their final form from their menu. 
+
+The **Enum** component has a slightly different form though:
 
 [[/images/GH_EnumAndData.gif]]
 
@@ -80,9 +82,9 @@ Here we have the Socket adapter to send data across and get it back. Obviously, 
 
 ## Things to Remember
 
-While we have shown quite a few things here, the main thing to remember is that most of the components in our UIs require you to select something from their menu before they switch to their final state. You can do that by either navigation the menu tree or using the search box. Those menu trees are organised exactly the same way has the code you will find on GitHub. You can also use **Ctrl+B** to create the final component directly. 
+While we have shown quite a few things here, the main thing to remember is that most of the components in our UIs require you to select something from their menu before they switch to their final state. You can do that by either navigation the menu tree or using the search box. Those menu trees are organised exactly the same way has the code you will find on GitHub. You can also use **Ctrl+Shift+B** to create the final component directly. 
 
-On top of that concept, remember the **CustomObject** and **Explode** components. They are a very conveninet way to pack and unpack groups of data.
+On top of that concept, remember the **CustomObject** and **Explode** components. They are a very convenient way to pack and unpack groups of data.
 
 From there, the best way to learn how to use those tools is to play with them in your UI of choice or to browse the documentation provided on the Wiki of each repository.
 
