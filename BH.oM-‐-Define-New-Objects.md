@@ -106,9 +106,9 @@ As objects grow in complexity, it is useful to think in terms of splitting an ob
 These should generally be the properties of the objects defined in the BHoM
 
 2. _**Derived**_ properties. 
-Any property that could be derived from the other properties. These should generally be handled by the BHoM_Engine.
+Any property that could be calculated from the other properties. These should generally be handled by the BHoM_Engine using extension methods.
 
-3. _**Software specific**_ properties. Software ids etc. These should be handled as CustomData thus not ensuring the BHoM is software agnostic
+3. _**Software specific**_ properties. Software ids etc. These should be handled as CustomData thus ensuring the BHoM is software agnostic.
 
 4. _**Results**_ from analysis. These are to be generally stored as a completely different set of classes, as you can have thousands of results per object.
 
