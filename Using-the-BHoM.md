@@ -50,7 +50,7 @@ Usually, that component is automatically figuring out the type of each property 
 
 ## Other Types of Objects
 
-Sometimes, you will find a component requiring an input that is not a BHoM object and not something you can create in Grasshopper either. The **Enum**, **Type** and **Dictionary** components are exactly there to cover those situations. One case you will probably encounter soon is when using the **FilterQuery**component from the **Adapter** section. 
+Sometimes, you will find a component requiring an input that is not a BHoM object and not something you can create in Grasshopper either. The **Enum**, **Type** and **Dictionary** components are exactly there to cover those situations. One case you will probably encounter soon is when using the **FilterQuery** component from the **Adapter** section. 
 
 [[/images/GH_TypeComponent.gif]]
 
