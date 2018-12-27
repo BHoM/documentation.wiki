@@ -10,7 +10,7 @@ When dropped on the cavas, most of those components will have no input and no ou
 
 [[/images/GH_ComponentSearchMenu.gif]]
 
-You can get more information on how to use one of the BHoM UI [on this page](BH.UI-‐-Expose-Your-Code-to-UIs).
+You can get more information on how to use one of the BHoM UI [on this page](Using-the-BHoM).
 
 ## Creating a new UI
 
