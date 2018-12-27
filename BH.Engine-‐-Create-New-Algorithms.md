@@ -4,7 +4,7 @@ The BHoM Engine repo contains all the functions and algorithms that process BHoM
 
 One of them is the BHoM_Engine project (we are not very imaginative with our naming conventions). This project contains everything that allow for basic direct processing of BHoM objects. The other projects are designed around a set of algorithms focused on a specific area such as geometry, form finding, model laundry or even a given discipline such as structure. 
 
-Since the BH.oM itself corresponds to a single project (and therefore dll), it might be strange that the BHoM Engine is split in so many projects. The reason behind this is to allow for a large number of people to be able to work simultaneously on different parts of the code. Indeed, every time a file is added, deleted or even moved, this changes the project file itself. Submitting code to Github can become really painful when [multiple people have modified the same files](Working-Together-%E2%80%90-Avoiding-Clashes). Splitting code per project therefore limit the need to coordinate changes to the level of each focus group. 
+As for the BH.oM itself, the BHoM Engine is split in many projects. The reason behind this is to allow for a large number of people to be able to work simultaneously on different parts of the code. Indeed, every time a file is added, deleted or even moved, this changes the project file itself. Submitting code to Github can become really painful when [multiple people have modified the same files](Working-Together-%E2%80%90-Avoiding-Clashes). Splitting code per project therefore limit the need to coordinate changes to the level of each focus group. 
  
 [[/images/Project_List.png]]
 
