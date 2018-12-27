@@ -14,13 +14,11 @@ If we look inside each project, we can see that folders are organised per action
 
 For more detail see [Namespace Naming Conventions](BHoM_Engine-Namespaces)
 
-IMAGE NEEDS UPDATING
-
 [[/images/Folder_Structure.png]] 
 
 ## File Structure 
 
-If we now look into a file, we can see that the namespace always starts with BH.Engine followed by the project name (without the __Engine_ obvioulsy). The folder name is then used as the name for the class. The name of the file is not directly used per se but will generally reflect the name of the methods defined in it. This is a bit of an unusual structure for those used to object-oriented programming so let's look at this in a bit more details.
+If we now look into a file, we can see that the namespace always starts with `BH.Engine` followed by the project name (without the __Engine_ obvioulsy). The folder name is then used as the name for the class. The name of the file is not directly used per se but will generally reflect the name of the methods defined in it. This is a bit of an unusual structure for those used to object-oriented programming so let's look at this in a bit more details.
 
 ```c#
 namespace BH.Engine.Geometry
@@ -59,7 +57,7 @@ namespace BH.Engine.Geometry
 }
 ```
 
-As stated before, the BHoM Engine is nothing more than a big collection of functions. You can compare them to the collection of components you find in Grasshopper. As such, we do not need class definitions. Since C# doesn't provide the possibility to declare functions outside a class, we define them as static partial classes. That way, they can be treated as the last part of the namespace. For those that are not fluent in C#, _static_ means that the content of the class is available without the need to create an object of that class. _partial_ means that the full content of that class can be spread between multiple files. Inside that class, we can now define all the functions we need as long as we declare as _static_ as well.  
+As stated before, the BHoM Engine is nothing more than a big collection of functions. You can compare them to the collection of components you find in Grasshopper. As such, we do not need class definitions. Since C# doesn't provide the possibility to declare functions outside a class, we define them as static partial classes. That way, they can be treated as the last part of the namespace. For those that are not fluent in C#, _static_ means that the content of the class is available without the need to create an object of that class. _partial_ means that the full content of that class can be spread between multiple files. Inside that class, we can now define all the functions we need as long as we declare them as _static_ as well.  
 
 ## Class Structure
 
@@ -102,7 +100,7 @@ While you might be able to write code in the BHoM Engine for a time without need
 
 ## Extension Methods
 
-A concept that is very useful in order to improve the use of your methods is the concept of extension methods. You can see on the example code below that we get the bounding box of a set of mesh vertices (i.e. a List of Points) by calling **_mesh.Vertices.Bounds()_**. Obviously, the List class doesn't have a Bounds method defined in it. The same goes for the BHoM objects; they even don't contain any method at all. The definition of the Bound method is actually in the BHoM Engine. In order for any BHoM objects (and even a List) to be able to call _self.GBounds()_, we use extension methods. Those are basically injecting functionality into an object from the outside. Let's look into how they work:
+A concept that is very useful in order to improve the use of your methods is the concept of extension methods. You can see on the example code below that we get the bounding box of a set of mesh vertices (i.e. a List of Points) by calling **_mesh.Vertices.Bounds()_**. Obviously, the List class doesn't have a Bounds method defined in it. The same goes for the BHoM objects; they even don't contain any method at all. The definition of the Bound method is actually in the BHoM Engine. In order for any BHoM objects (and even a List) to be able to call _self.Bounds()_, we use extension methods. Those are basically injecting functionality into an object from the outside. Let's look into how they work:
 
 
 ```c#
@@ -164,7 +162,7 @@ To be complete, we should also mention that we could simply call **_Query.Bounds
 
 ## Polymorphism
 
-While not completely necessary to be able to write methods for the BHoM Engine, **_Polymorphism_** is still a very important concept to understand. Consider the case where we have a list of objects and we want to calculate the bounding box of each of them. We want to be able to call **_Bounds()_** on each of those object without having to know what they are. More concretely, let's consider we want to calculate the bounding box of a polycurve. In order to do so, we need to first calculate the bounding box of each of its sub-curve but we don't know their type other that it is a form of curve (i.e. line, arc, nurbcurve,...). Note that _**ICurve**_ is the interface common to all the curves.
+While not completely necessary to be able to write methods for the BHoM Engine, **_Polymorphism_** is still a very important concept to understand. Consider the case where we have a list of objects and we want to calculate the bounding box of each of them. We want to be able to call **_Bounds()_** on each of those object without having to know what they are. More concretely, let's consider we want to calculate the bounding box of a polycurve. In order to do so, we need to first calculate the bounding box of each of its sub-curve but we don't know their type other that it is a form of curve (i.e. line, arc, nurbs curve,...). Note that _**ICurve**_ is the interface common to all the curves.
 
 ```c#
 namespace BH.Engine.Geometry
@@ -260,7 +258,7 @@ PS: before anyone asks, using **((dynamic)curve).Bounds();** is not an option. N
 
 ## What About Execution Speed ?
 
-For the most experienced developers among you, some might worried about execution speed of this solution. Indeed, we are not only using extension methods and using the conversion to a dynamic object, this approach also means that every method call of objects represented by an interface is actually translated into two (call to the public polymorphic methods and then to the private specific one). 
+For the most experienced developers among you, some might worried about execution speed of this solution. Indeed, we are not only using extension methods but also the conversion to a dynamic object. This approach means that every method call of objects represented by an interface is actually translated into two (call to the public polymorphic methods and then to the private specific one). 
 
 Thankfully, tests have shown that efficiency lost is minimal even for the smallest functions. Even a method that calculates the length of a vector (1 square root, 3 multiplications and 2 additions) is running at about 75% of the speed, which is perfectly acceptable. As soon as the method become bigger, the difference becomes negligible. Even a method as light as calculating the length of a short polyline doesn't show more than a few % in speed difference.
 
