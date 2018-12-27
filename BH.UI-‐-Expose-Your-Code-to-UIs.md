@@ -14,4 +14,4 @@ You can get more information on how to use one of the BHoM UI [on this page](BH.
 
 ## Creating a new UI
 
-As of today, creating a new UI involves quite a bit of work. Some of the common functionality has already been ported to the BHoM_UI repository or to the Engine (when used in more than the UIs). A lot more needs to be migrated though so I would recommend to reach out to those that have already worked on UI (check the contributors of those repos) before you start writing a new UI from scratch.
+Most of the functionality required by every UI has already been ported to the BHoM_UI repository or to the Engine (when used in more than the UIs). This makes the creation of a new UI a lot less cumbersome but this is stil by no mean a small task. I would recommend to reach out to those that have already worked on UI (check the contributors of those repos) before you start writing a new UI from scratch.
