@@ -30,7 +30,7 @@ Notice that there are a couple more ways to create the final component you need:
 
 [[/images/GH_ComponentSearchMenu.gif]]
 
-* Use the Ctrl+B shortcut and then do a search from that menu
+* Use the Ctrl+Shift+B shortcut and then do a search from that menu
 
 [[/images/GH_CtrlBSearchMenu.gif]]
 
