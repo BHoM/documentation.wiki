@@ -55,6 +55,15 @@ namespace BH.Adapter
 
 There is quite a few important concepts there so we will go through them the one by one.
 
+## Important note
+
+The interface of the Adapter is currently being reviewed. The key difference from what is presented here is the replacement of the Dictionaries for config (all methods) and parameters (for Execute method) with type strong representations. This will allow for a more explicit user interface instead of leaving the user guessing what the config/parameters dictionary keys could be. 
+
+The ErrorLog property will also be removed in favour of the more general error logging system provided by the reflection engine. 
+
+Finally, we are also looking into using a type strong solution for storing the data related to external objects (e.g. Revit object ids) instead of the basic use of CustomData.
+
+The point above are very niche though and should only require very little change in your adapter once implemented.
 
 ## Data Tags
 
