@@ -54,7 +54,7 @@ Sometimes, you will find a component requiring an input that is not a BHoM objec
 
 [[/images/GH_TypeComponent.gif]]
 
-The **Dictionary** and **Enum** work from the same principal: you select their final form from their menu. The **Enum** component has a slightly different form though:
+The **Dictionary** and **Enum** work from the same principle: you select their final form from their menu. The **Enum** component has a slightly different form though:
 
 [[/images/GH_EnumAndData.gif]]
 
