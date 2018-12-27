@@ -76,6 +76,23 @@ namespace BH.oM.Base
 
 As for any other class in the BHoM, the BHoMObject only contains a set of properties (to small exception for practical efficiency and technical reasons). Its functionality is coming from the BHoM_Engine.
 
+## Everything is an IObject
+
+You noticed above that not everything is an BHoMObject. To easily identify objects coming from the BHoM, everything has to be an IObject though. You can see above that all BHoMObjects will always be an IObject since BHoMObject is itself one. Everything else must be too through the chain of interfaces. To reuse the example of the pipe geometry:
+
+```c#
+namespace BH.oM.Geometry
+{
+    public interface ISurface : IGeometry {}
+}
+```
+
+```c#
+namespace BH.oM.Geometry
+{
+    public interface IGeometry : IObject {}
+}
+```
 
 ## Defining Properties
 
