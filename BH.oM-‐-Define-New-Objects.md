@@ -187,11 +187,13 @@ public class CableSection : BHoMObject, ISectionProperty, IImmutable
 }
 ```
 
+Apart from the use of `{ get; }` instead of `{ get; set; }`, you will notice that `IImmutable` objects will have to define their own constructors inside the class. This is because [Object Initialiser](https://docs.microsoft.com/en-us/dotnet/csharp/programming-guide/classes-and-structs/object-and-collection-initializers) do not work on properties without a `set` so we cannot simply define the constructors in the Engine as we usually do.
+
 ## Casting Methods
 
 **Warning**: This is more advanced feature and not necessary in 99% of the case so you can safely skip this.
 
-It is convenient for some objects to be able to be casted from something else. For Example, a geometrical Point could be casted from a Vector or a structural Node could be casted from a Point. This is especially useful o the level of the interface. Here's an example where this case is relevant:
+It is convenient for some objects to be able to be casted from something else. For Example, a geometrical Point could be casted from a Vector or a structural Node could be casted from a Point. This is especially useful inside a user interface. Here's an example where this case is relevant:
 
 [[/images/ExplicitCastingInUI.png]]
 
