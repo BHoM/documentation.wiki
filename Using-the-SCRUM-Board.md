@@ -12,13 +12,6 @@ To create a card in any column, click on the **+** symbol at the top left of the
 Not that cards might be created from outside of this board. They are then available in the _**Add Card**_ section on the top right of the page (just above the board).
 
 ## SCRUM Board Columns
-### Ideas/Future Development
-
-The ideas and future development column is where we store issues/discussion cards that are valuable, and so should not removed or archived, but they are not necessarily immediately applicable to the current development focus and thus they don’t belong in the backlog. 
-
-### Backlog 
-
-The backlog is the curated list of issues identified as usefully contributing to the current development focus, and any of which may be selected as Priority...
 
 ### Priority this Week 
 
