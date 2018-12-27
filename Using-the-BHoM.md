@@ -48,6 +48,12 @@ Usually, that component is automatically figuring out the type of each property 
 
 [[/images/GH_TypeHint.png]]
 
+## Alternative Ways to Create Known Types of Objects
+
+The CreateObject component provides a series of recommended ways to create known objects. Those correspond to the methods defined in the Create section of the BHoM_Engine. There might be rare cases where you cannot find a constructor that suits your needs. In that situation, you can you the CreateCustom component to define your own way to build a known object, just select the type of object you want to create from the contextual menu and select your own inputs. Inputs that are not properties of the object will be stored in CustomData.
+
+![](https://user-images.githubusercontent.com/16853390/50468221-95618a80-09e1-11e9-8c31-f6dec30f93b8.gif)
+
 ## Other Types of Objects
 
 Sometimes, you will find a component requiring an input that is not a BHoM object and not something you can create in Grasshopper either. The **Enum**, **Type** and **Dictionary** components are exactly there to cover those situations. One case you will probably encounter soon is when using the **FilterQuery** component from the **Adapter** section. 
