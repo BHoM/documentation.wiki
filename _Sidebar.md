@@ -32,7 +32,7 @@
 [**BHoM Structural Conventions**](BHoM-Structural-Conventions)      
 [**Wiki Style**](Wiki-Style)      
 [**Coding Style**](Coding-Style)   
-[**Creating Icons**](Icons)
+[**Creating Icons**](Icons)                    
 [**Changelog**](Changelog)
 
 - _Further Reading_:   
