@@ -33,6 +33,7 @@
 [**Wiki Style**](Wiki-Style)      
 [**Coding Style**](Coding-Style)   
 [**Creating Icons**](Icons)
+[**Changelog**](Changelog)
 
 - _Further Reading_:   
 [**FAQ**](FAQ)            
