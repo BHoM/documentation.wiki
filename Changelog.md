@@ -15,7 +15,7 @@ Any notable change being made in any of the repositories should be logged in its
 ## Pull requests
 
 To simplify the managing of the changelog it is best practice to note what has changed at the time of a pull request. To avoid having any merge conflicts for the `changelog.md` file itself, this will be done in the  body of the pull request using the [PULL_REQUEST_TEMPLATE.md](https://github.com/BHoM/BHoM/blob/master/docs/PULL_REQUEST_TEMPLATE.md). 
-In Changelog section, add any entry to go in to the changelog under the correct category by writing it out using level four heading (`####`).
+In Changelog section, describe the changes in a bulleted list, under the correct category - use level four heading (`####`) to identify the category.
 
 For example:
 
