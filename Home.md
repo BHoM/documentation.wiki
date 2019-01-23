@@ -58,6 +58,7 @@ Much of the core code is written in C#. But we also have code in JavaScript, C++
 * [Wiki Style](Wiki-Style)
 * [Coding Style](Coding-Style)
 * [Creating Icons](Icons)
+* [Changelog](Changelog)
 
 ## Further Reading
 
