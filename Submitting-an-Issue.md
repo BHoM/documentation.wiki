@@ -16,6 +16,14 @@ A good short guide on issues is available [here](https://guides.github.com/featu
 
 * and fill in the description. This is using [markdown](https://guides.github.com/features/mastering-markdown/) so you can format your message like you would a wiki page. You can also attached files simply by dropping them in the message area.
 
+* Please be specific as you can with both the title description and the body text to give others as much information and context around your proposed issue.
+
+* If you are not already a BHoM Collaborator or part of the Organisation, then you are good to go. Press _**Submit New Issue**_. A collaborator already with write access will pick up the issue and Label/Assign.
+
+## Collaborator Issue flagging and assignment
+
+* As a collaborator or maintainer with write access - it is important to assign labels as well as assignees if possible for issues as you create them - as well as new issues created outside of the organisation to assist with triaging 
+
 * If you already know who is going to handle that issue, you can assign it to that person by using _**Assignees**_ on the right side of the screen. Otherwise, just leave it blank.
 
 * Make sure you select a _**Label**_ to specify the type of issue you have (more about this on the next section).
