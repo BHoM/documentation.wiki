@@ -32,7 +32,6 @@ A good short guide on issues is available [here](https://guides.github.com/featu
 
 [[/images/Issues_CreateNew.png]]
 
-* Click on the green button _**Submit new issue**_ on the bottom right of the page. 
 
 ## Choose a Label
 
