@@ -22,7 +22,7 @@ A good short guide on issues is available [here](https://guides.github.com/featu
 
 ## Collaborator Issue flagging and assignment
 
-* As a collaborator or maintainer with write access - it is important to assign labels as well as assignees if possible for issues as you create them - as well as new issues created outside of the organisation to assist with triaging 
+* As a collaborator or maintainer with write access - it is important to assign labels, as well as assignees if at all possible, for issues as you create them - as well as new issues created by others outside of the organisation to assist with triaging 
 
 * If you already know who is going to handle that issue, you can assign it to that person by using _**Assignees**_ on the right side of the screen. Otherwise, just leave it blank.
 
