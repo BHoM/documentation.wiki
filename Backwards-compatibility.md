@@ -4,7 +4,7 @@ The two major subjects for backwards compatibility concerns methods/components a
 
 #### Methods/Components
 
-Only time these should have to break is when a parameter has been updated. This will in the long run be covered by the Versioning_Engine. See "Object name or namespace changed". (CHANGE TO LINK)
+Only time these should have to break is when a parameter has been updated. This will in the long run be covered by the Versioning_Engine. See [object name or namespace changed](https://github.com/BHoM/documentation/wiki/Backwards-compatibility#object-name-or-namespace-changed).
 
 For all other cases the developer is responsible for ensuring that they never update _public_ methods in a manner that can cause a script to break. Updates to methods will lead to scripts breaking if the interface of the method has been updated, which will be the case if at least one of the following is true:
 
