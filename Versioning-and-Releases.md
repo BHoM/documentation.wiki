@@ -1,6 +1,6 @@
 ### Versioning and Releases
 
-The versioning strategy relates directly to creation of complied releases, and with the BHoM and its toolkits versioned together as a whole as one package.
+The versioning strategy relates directly to creation of compiled releases, and with the BHoM and its toolkits versioned together as a whole as one package.
 
 Versions are classified as `major.minor.α/β.increment`
 
@@ -11,4 +11,4 @@ A new beta release will be targeted periodically every couple of months/quarterl
 
 #### Alpha release
 The current state of the master is compiled as an alpha release daily and on demand as required. 
-As soon as a beta release has been made the master will be incremented to next minor version as an `x.x.α.0`. i.e. after `2.2.β.0` has been released, the next installer from the master will be called `2.3.α.0` with the last digit incremented as each daily build.
+As soon as a beta release has been made the master will be incremented to next minor version as an `x.x.α.0`. i.e. after `2.2.β.0` has been released, the next installer from the master will be called `2.3.α.0` with the last digit incremented for each daily build.
