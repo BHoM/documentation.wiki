@@ -13,6 +13,7 @@ At the end of each development cycle, targeted periodically every couple of mont
 
 When a beta has been released it triggers the end of a development cycle and thereby the beginning of the next. This means that the minor version will be bumped for any upcoming daily release. I.e. as soon as for example `2.2.β.0` has been released, the next alpha release will be versioned `2.3.α.0`.
 
+Example table of releases under a development cycle below:
 
 | 2.1     |     | 2.2     |     | 2.3     |
 |---------|-----|---------|-----|---------|
