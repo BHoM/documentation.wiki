@@ -11,7 +11,7 @@ Any alpha release will have major and minor version number according to the curr
 #### Beta release
 A new beta release will be targeted periodically every couple of months/quarterly defining the end of a development cycle. When a beta is released it will be versioned with major and minor version according to the current cycle followed by `β.0`, i.e. `major.minor.β.0`. If any critical hotfix is made to this version, the last digit will be incremented, i.e. `major.minor.β.1` etc.
 
-To start the next development cycle the minor version is then incremented.
+To start the next development cycle the minor version is then incremented.  
 For example `2.2.β.0` ≡ `2.3.α.0` would be released, with the next alpha release versioned as `2.3.α.1` as part of this current new cycle.
 
 Example table of releases under several development cycles below:
