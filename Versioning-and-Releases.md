@@ -14,7 +14,7 @@ A new beta release will be targeted periodically every couple of months/quarterl
 To start the next development cycle the minor version is incremented. This will generally happen just after each beta release.
 For example `2.2.β.0` ≡ `2.3.α.0` would be released, with the next alpha release versioned as `2.3.α.1` as part of this current new cycle.
 
-Example table of releases under several development cycles below:
+Example table of potential releases that could be made over development cycles:
 
 
 
