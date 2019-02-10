@@ -12,8 +12,8 @@ A major version denotes some fundamental change in the BHoM framework. Targeted 
 Minor versions denote the more frequently planned development cycles and the release of new features/issues, as per individual development road maps and SCRUM planning. Targeted every couple of months/quarterly. 
 
 #### Alpha releases
-The live and current state of the master is compiled as an alpha release. This is automatically kept up to date for each successful merging of a PR or PR cluster. 
-Each alpha release will therefore have major and minor version number according to the current development cycle, followed by an alpha and an incremented release number for each occurrence,  
+The live current state of all the master branches are compiled as an alpha release. This is automatically kept up to date for each successful merging of a PR or PR cluster. 
+Each alpha release will therefore have a major and minor version number according to the current development cycle, followed by an alpha and an incremented release number for each occurrence,  
 i.e. `major.minor.α.increment`.
 
 #### Beta releases
