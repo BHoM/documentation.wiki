@@ -1,21 +1,34 @@
-### Versioning and Releases
+### Releasing and Versioning the BHoM
 
-The versioning strategy relates directly to creation of compiled releases, i.e. installers, and with the BHoM and its toolkits versioned together as a single package. 
+The BHoM is released as a complete package, with the individual BHoM libraries and its toolkits all versioned together. This is to ensure ease of tracking compatibility across the number of dependant repositories. 
 
-Versions are classified as `major.minor.α/β.increment`
+BHoM versions are therefore named using the following convention:
+### **`major.minor.α/β.increment`**
 
-#### Alpha release
-The current state of the master is compiled as an alpha release daily or on demand as required. 
-Any alpha release will have major and minor version number according to the current development cycle, followed by alpha and an incremented release number, i.e. `major.minor.α.increment`. This means that the first three parts of the version will be static during one development cycle, with only the last digit being incremented for each daily build.
+#### Major version
+A major version denotes some fundamental change in the BHoM framework. Targeted approximately yearly. 
 
-#### Beta release
-A new beta release will be targeted periodically every couple of months/quarterly defining the end of a development cycle. When a beta is released it will be versioned with major and minor version according to the current cycle followed by `β.0`, i.e. `major.minor.β.0`. If a critical bug is found on this beta deemed necessary to fix before the next release, this can be pushed as a hotfix. If this happens, the last digit will be incremented, i.e. `major.minor.β.1` etc.
+#### Minor version
+Minor versions denote the more frequently planned development cycles and the release of new features/issues, as per individual development road maps and SCRUM planning. Targeted every couple of months/quarterly. 
 
-To start the next development cycle the minor version is incremented. This will generally happen just after each beta release.
-For example `2.2.β.0` ≡ `2.3.α.0` would be released, with the next alpha release versioned as `2.3.α.1` as part of this current new cycle.
+#### Alpha releases
+The live and current state of the master is compiled as an alpha release. This is automatically kept up to date for each successful merging of a PR or PR cluster. 
+Each alpha release will therefore have major and minor version number according to the current development cycle, followed by an alpha and an incremented release number for each occurrence,  
+i.e. `major.minor.α.increment`.
 
-Example table of potential releases that could be made over development cycles:
+#### Beta releases
+At the end of a successful development cycle a new beta version will be released   
+i.e. `major.minor.β.0`.   
 
+A new minor development cycle will therefore then start.  
+  
+Hotfixes to beta releases are made only in exceptional circumstances.  
+That is if and only if a _critical_ issue is found and it is deemed necessary to include in the previous minor version, in advance of the release of the current cycle. If this happens, the last digit of the beta release will be incremented, i.e. `major.minor.β.1` etc.  
+  
+  
+
+#### Example development and release sequence
+Example table of a sequence of releases over a number of development cycles:
 
 
 
@@ -27,17 +40,14 @@ Example table of potential releases that could be made over development cycles:
 | 2.1.α.3 |     |         |     |         |
 |   ...   |     |         |     |         |
 | **2.1.β.0** | ≡  | 2.2.α.0 |     |         |
-| _2.1.β.1_ |     | 2.2.α.1 |     |         |
+|         |     | 2.2.α.1 |     |         |
 |         |     | 2.2.α.2 |     |         |
 |         |     |   ...   |     |         |
 |         |     | **2.2.β.0** | ≡ | 2.3.α.0 |
-|         |     | _No hotfix_ |     | 2.3.α.1 |
-|         |     |   |     | 2.3.α.2 |
+|         |     | _2.2.β.1_ |     | 2.3.α.1 |
+|         |     |         |     | 2.3.α.2 |
 |         |     |         |     | ...     |
-|         |     |         |     | **2.3.β.0** |
-|         |     |         |     | _2.3.β.1_ |
-|         |     |         |     | _2.3.β.2_ |
-|         |     |         |     | ...     |
+
 
 
 **Bold denotes deployed release**  
