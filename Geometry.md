@@ -30,6 +30,7 @@ The other extends the applicability of the geometry-related methods to all objec
 | `IElement0D` | All classes represented by `Point` |
 | `IElement1D` | All classes represented by `ICurve` |
 | `IElement2D` | All classes represented by a planar set of closed `ICurves` (e.g. building panels) |
+| `IElement3D` | All classes represented by a closed volume (e.g. room spaces) - _not implemented yet_ |
 
 ### Tolerances
 There is a range of constants representing default tolerances depending on the tolerance type and scale of the model:
