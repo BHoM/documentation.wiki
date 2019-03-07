@@ -19,7 +19,7 @@ Contributors, as well as those who need a special version of a toolkit, may need
     * Any or all of the Toolkits, based on your needs.
     * At least one of the UIs below:
         * Dynamo_Toolkit
-        * Grasshopper_Toolkit
+        * Grasshopper_Toolkit (requires Rhinoceros_Toolkit to compile)
         * Excel_Toolkit
 4. Using Visual Studio, build the projects in the order listed above. The reference [[Using Visual Studio|Using-Visual-Studio]] has some useful tips on resolving compile errors.
 
