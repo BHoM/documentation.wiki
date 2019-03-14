@@ -20,7 +20,7 @@ If any of the above holds true the following process should be applied:
 
 1. Implement the new method _without_ removing the old.
 
-1. Put a `Deprecated` tag on the old method you want to update. In the tag link over to the new method.
+1. Put a [Deprecated](https://github.com/BHoM/documentation/wiki/Code-Attributes#deprecated) tag on the old method you want to update. In the tag link over to the new method.
 
 1. The method with the `Deprecated` tag can be removed when at least 2 minor releases have passed. (For example a method deprecated in version 2.2 should not be removed before version 2.4 at the earliest.)
 
