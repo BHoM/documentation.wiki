@@ -68,7 +68,7 @@ Used on methods that are not yet implemented. Method with this tag will not be e
 ```
 
 ### Deprecated
-Used on a method that is being deprecated and is to be deleted in coming versions. This attribute will hide the method from the method tree in the UIs as long as the `FromVersion` property is lower or equal to the assembly file version and thereby make it impossible to create any new instances of the method, but any existing scripts will still work and reference this method. To read more about method deprecation strategy [please see here](https://github.com/BHoM/documentation/wiki/Backwards-compatibility).
+Used on a method that is being deprecated and is to be deleted in coming versions. This attribute will hide the method from the method tree in the UIs as long as the `FromVersion` property is lower or equal to the assembly file version and thereby make it impossible to create any new instances of the method. Any existing scripts will still work and reference the method. To read more about method deprecation strategy [please see here](https://github.com/BHoM/documentation/wiki/Backwards-compatibility).
 
 The deprecated attribute has four properties:
 
