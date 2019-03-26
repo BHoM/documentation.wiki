@@ -26,7 +26,7 @@ For a `class`, an `Attribute`, and `Enum`, an `Interface`, the folder structure 
 
 - If a file is in a sub folder, the namespace of the entity must follow: if `Bar` is in a sub folder `Elements`, its namespace must suffix the `Elements` word `BH.oM.Structure.Elements`.
 
-- An `Enum` must be in a separate folder `Enums`. Although, the namespace remains unchanged. For example `BarFEAType` is in the sub folder `Elements`, and it is an enum. Its namespace respects A., so it contains the `Elements` word, but does not contain the `Enum` word: BH.oM.Structure.Elements. Although, since it is an `Enum` it is in an `Enums` folder.
+- An `Enum` must be in a separate folder `Enums`. Although, the namespace remains unchanged, and does not follow - i.e. `Enums` is appended as suffix. For example `BarFEAType` is in the sub folder `Elements`, and it is an `enum`. Its namespace respects A., so it contains the `Elements` word, but does not contain the `Enum` word: BH.oM.Structure.Elements. At the same time, since it is an `Enum` it is in an `Enums` folder.
 
 - The same rule as B. applies to:
   - `Attribute` => `Attributes`
