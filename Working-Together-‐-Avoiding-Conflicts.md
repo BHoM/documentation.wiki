@@ -1,4 +1,10 @@
-Clashes are when Two people have been working on the same repository and GitHub refuses to merge the pull request of the second person because it make changes in the same files as the first person. Not knowing how to automatically merge the two sets of changes, GitHub simply refuse to merge the second one. There is a way to fix that by manually editing the files but it is messy and allows for adding bugs just before merging the code.
+## Parallel working
+
+Since multiple people may be working on the codebase at the same time please remain aware of other branches on the same repository and keep an eye out for potential conflicts between them, this is especially true of open Pull Requests. If there are changes on parallel branches, and especially ones you know will cause conflicts, there is no substitute to reaching out to the author(s) of those changes and discussing the intent and goals behind yours and theirs and aligning the best way to resolve them. You may find that one of you may be making a change that will actually make the other's goals easier to achieve or even unnecessary and save some work. Someone pausing development may be the best resolution in some cases, in others continuing and dealing with the conflicts later may be, and in others there could be refactoring work that could be done now to save this effort being necessary.
+
+Be sure to regularly fetch and check that your branch integrates cleanly with master, if it does not please rectify these conflicts on your branch. See resolving conflicts.
+
+Core Contributors are expected to resolve conflicts on their PRs in order to have their PR accepted and merged. Maintainers should expect to assist external contributors with this process or otherwise handle them at merge time.
 
 
 ## Never Work on the Same Files
