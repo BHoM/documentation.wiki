@@ -13,7 +13,7 @@
 - _Use GitHub & Visual Studio_:     
 [**Using the SCRUM Board**](Using-the-SCRUM-Board)   
 [**Resolving an Issue**](Resolving-an-Issue)   
-[**Avoiding Clashes**](Working-Together-%E2%80%90-Avoiding-Clashes)   
+[**Avoiding Clashes**](Working-Together-‐-Avoiding-Conflicts)   
 [**Creating a new Repository**](Creating-a-New-Repo)   
 [**Using Visual Studio**](Using-Visual-Studio) 
   
