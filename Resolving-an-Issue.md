@@ -38,13 +38,13 @@ Board](Using-the-SCRUM-Board) - it's easy!
    working on that branch. Either work on the same branch if possible,
    expanding the pull request to cover more issues (make sure you link all
    issues in the conversation of the pull request), or [work
-   locally](Working-Together-%E2%80%90-Avoiding-Clashes#my-issue-is-super-urgent-but-someone-else-is-already-blocking-the-projectrepository)
+   locally](Working-Together-‐-Avoiding-Conflicts#my-issue-is-super-urgent-but-someone-else-is-already-blocking-the-projectrepository)
    on your machine until the other branch is merged.
    1. If you choose to work on the same pull request, make sure any
       conversation being done is done publicly on Github to ease to process of
       the reviewers.
    1. If ___Urgent___ and you cannot coordinate
-      [work locally, but do not branch yet](Working-Together-%E2%80%90-Avoiding-Clashes#my-issue-is-super-urgent-but-someone-else-is-already-blocking-the-projectrepository)
+      [work locally, but do not branch yet](Working-Together-‐-Avoiding-Conflicts#my-issue-is-super-urgent-but-someone-else-is-already-blocking-the-projectrepository)
 
 1. Select an __Issue__ from the _Project SCRUM Board_ or raise one. [see
    here](Submitting-an-Issue)
@@ -53,7 +53,7 @@ Board](Using-the-SCRUM-Board) - it's easy!
 1. Create a __Branch__ for the specific __Issue__ - using the correct [naming
    convention](#branch-naming-conventions)
    and considering [to branch or not to
-   branch?](Working-Together-%E2%80%90-Avoiding-Clashes)
+   branch?](Working-Together-‐-Avoiding-Conflicts)
 
 1. Push each individual __Commit__ - keeping commits as specific and frequent
    as possible. Always review what files you are committing. And make sure your
@@ -85,25 +85,13 @@ Board](Using-the-SCRUM-Board) - it's easy!
 1. High five the person next to you! :tada: 
 
 
-## Starting a New Sprint
 
-A bit of setup is required before you start writing the code for an issue
-assign to you. 
+## Branch naming conventions
 
-* First, go the _**Issues**_ page accessible from the top of the Github page
-  (between _**Pull requests**_ and _**Git**_) and click on the _**Assigned**_
-  button to limit the list of issues to the ones assigned to you.
+* Branch from `master`. In GitHub desktop, you should make sure you are on the master branch and refresh it to
+  ensure you have the latest version on your machine.
 
-[[/images/Issues_Assigned.png]]
-
-* Note the issue number on the second line of that issue card (starts with
-  **#**).
-
-* In GitHub desktop, make sure you are on the master branch and refresh it to
-  get the latest version on your machine.
-
-### Branch naming conventions
-* In Github desktop, create a new branch by clicking on the button on the top
+* Create a new branch by clicking on the button on the top
   left of the window. If you are modifying a _single project_, name that branch 
 
 _**ProjectName-IssueX-Description**_ where _**ProjectName**_ is the name of the
@@ -127,31 +115,50 @@ for the guidelines on when to create a branch and when not to.
   will be on that new branch.
 
 
-## Submitting the Pull Request
+## Breaking changes
 
-* Once you are happy with your code and want to submit it for review, go back
-  in Github desktop and click on the _**Pull request**_ button on the top right
-  part of the window. Fill in the details as you would do for a normal commit
-  but make sure your title specify you are closing the issue #X.
+A breaking change is one that will make your code incompatible with existing
+uses of it. That could be a dependent project within the BHoM or a user's use
+of it from one of the UIs. Any change to a Method's signature (name, parameter
+types and return type) will be a breaking change, as is anything that changes
+the method's contract, that is: the things that a method expects of its inputs,
+even without changing their type, especially if the range of valid inputs is
+being made narrower; what it returns, especially if the constraints placed on
+its outputs are made looser; and any changes in side-effects. Custom data
+entires on `BHoMObject`s may be considered part of a contract so changes to how
+they are used should be considered breaking in most cases. Changes to a
+Method's implementation that do not modify the expectations a user has on its
+inputs or outputs are not breaking. Adding new methods is not breaking.
 
-[[/images/Issues_PullRequest.png]]
+Breaking changes should be avoided, mitigated or postponed in order to align a
+number of breaking changes into a new major release. Methods should be
+deprecated instead of being removed and also instead of having their signatures
+modified, this includes renaming. In the case of a need to rename a Method or
+make a trivial change to its input or output types then you should create a new
+method with the change, move the implementation into the new method, deprecate
+the old one and have it forward to the new, e.g.
 
-* If you go on the Pull requests page on Github, you should now see your pull
-  request in the list.
 
+```cs
+[DeprecatedAttribute(...)]
+public static Point Misspelled(Vector a)
+{
+  return CorrectlySpelled(a);
+}
 
-## Review Process
+public static Point CorrectlySpelled(Vector a)
+{
+  // do the thing
+}
 
-* The reviewers either _**Comment**_ on your code asking you for some further
-  modifications or will _**merge the pull request**_ once they are happy with
-  what you have done. 
+[DeprecatedAttribute(...)]
+public static Line Foo(Vector a, Vector b)
+{
+  return Foo(a.ToPoint(), b.ToPoint());
+}
 
-[[/images/Issues_MergePullRequest.png]]
-
-* Once that is is done, the branch will be deleted.
-
-[[/images/Issues_DeleteBranch.png]]
-
-* And the issue will be closed
-
-[[/images/Issues_CloseIssue.png]]
+public static Line Foo(Point a, Point b)
+{
+  // do something
+}
+```
