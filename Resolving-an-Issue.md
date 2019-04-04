@@ -1,5 +1,3 @@
-**ATTENTION** This entry has been superseded by [another](Resolving-issues)
-
 ## Introduction
 
 Open issues are reviewed weekly and the most critical ones are assigned to
