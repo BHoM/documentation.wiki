@@ -86,30 +86,30 @@ Board](Using-the-SCRUM-Board) - it's easy!
 
 ## Branch naming conventions
 
-* Branch from `master`. In GitHub desktop, you should make sure you are on the master branch and refresh it to
+Branch from `master`. In GitHub desktop, you should make sure you are on the master branch and refresh it to
   ensure you have the latest version on your machine.
 
-* Create a new branch by clicking on the button on the top
+Create a new branch by clicking on the button on the top
   left of the window. If you are modifying a _single project_, name that branch 
 
-_**ProjectName-IssueX-Description**_ where _**ProjectName**_ is the name of the
-Visual Studio project you will be working on and _**X**_ is the issue number. 
+### _**RepoOrProjectName-#X-Description**_ 
+where _**X**_ is the base issue number you are solving. 
 
-If you will be modifying files across the _entire repo_ and not just on one VS
-project, then use 
+Both the Repo or Project name and the Issue number should refer to the _base issue being solved_. For instance if a change of the BHoM led to a change needed in some sub-repos, _**all those sub-repos should get the same branch name**._
 
-_**RepoName-IssueX-Description**_ where _**RepoName**_ is used instead of
-_**ProjectName**_. Make sure to check [this
+You should use the Repo name if the files modified will span across multiple projects in that base issue Repo.
+
+Make sure to check [this
 page](Working-Together-%E2%80%90-Avoiding-Clashes)
 for the guidelines on when to create a branch and when not to.
 
 [[/images/Issues_NewBranch1.png]]
 
-* You should see that your repo history has now switched to a new branch.
+You should see that your repo history has now switched to a new branch.
 
 [[/images/Issues_NewBranch2.png]]
 
-* From there you are ready to work on your code. Any commit that you will do,
+From there you are ready to work on your code. Any commit that you will do,
   will be on that new branch.
 
 
