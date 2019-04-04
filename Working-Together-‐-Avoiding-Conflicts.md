@@ -4,7 +4,7 @@ Since multiple people may be working on the codebase at the same time please rem
 
 Be sure to regularly fetch and check that your branch integrates cleanly with master, if it does not please rectify these conflicts on your branch.
 
-Core Contributors are expected to resolve conflicts on their PRs in order to have their PR accepted and merged. Maintainers should expect to assist external contributors with this process or otherwise handle them at merge time. Also see GitHub's about merge conflicts page](https://help.github.com/en/articles/about-merge-conflicts)
+Core Contributors are expected to resolve conflicts on their PRs in order to have their PR accepted and merged. Maintainers should expect to assist external contributors with this process or otherwise handle them at merge time. Also see GitHub's [about merge conflicts page](https://help.github.com/en/articles/about-merge-conflicts)
 
 
 ## Never Work on the Same Files
