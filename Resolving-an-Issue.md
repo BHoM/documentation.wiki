@@ -86,18 +86,20 @@ Board](Using-the-SCRUM-Board) - it's easy!
 
 ## Branch naming conventions
 
-Branch from `master`. In GitHub desktop, you should make sure you are on the master branch and refresh it to
-  ensure you have the latest version on your machine.
+Branch from `master`. 
 
-Create a new branch by clicking on the button on the top
-  left of the window. If you are modifying a _single project_, name that branch 
+If in GitHub desktop, you should make sure you are on the master branch and refresh it to ensure you have the latest version on your machine.
+
+Then create a new branch by clicking on the _Current branch_ button and select _New branch_. 
+
+Name that branch: 
 
 ### _**RepoOrProjectName-#X-Description**_ 
 where _**X**_ is the base issue number you are solving. 
 
-Both the Repo or Project name and the Issue number should refer to the _base issue being solved_. For instance if a change of the BHoM led to a change needed in some sub-repos, _**all those sub-repos should get the same branch name**._
+Both the Repo or Project name and the Issue number should refer to the _base issue being solved_. For instance if a change in the BHoM will lead to a change needed in some sub-repos, _**all of those sub-repos should get the same branch name**._
 
-You should use the Repo name if the files modified will span across multiple projects in that base issue Repo.
+You should use the Repo name if the files modified will span across multiple projects in that base issue Repo. If isolated to a single Project, using just the Project Name is helpful for others.
 
 Make sure to check [this
 page](Working-Together-%E2%80%90-Avoiding-Clashes)
