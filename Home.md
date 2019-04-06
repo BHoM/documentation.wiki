@@ -37,7 +37,7 @@ Much of the core code is written in C#. But we also have code in JavaScript, C++
 
 * [Using the SCRUM Board](Using-the-SCRUM-Board)
 * [Resolving an Issue](Resolving-an-Issue)
-* [Working Together - Avoiding Clashes](Working-Together-%E2%80%90-Avoiding-Clashes)
+* [Working Together - Avoiding Conflicts](Working-Together-%E2%80%90-Avoiding-Conflicts)
 * [Creating a new Repository](Creating-a-New-Repo)
 * [Using Visual Studio](Using-Visual-Studio)
 
