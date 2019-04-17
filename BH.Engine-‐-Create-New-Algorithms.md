@@ -1,24 +1,62 @@
+## What is the BHoM Engine
+
+The BHoM Engine repository contains all the functions and algorithms that process BHoM objects. 
+
+[As we saw earlier](https://github.com/BHoM/documentation/wiki/BH.oM-‐-Define-New-Objects#BHoM-object-functionality-constructors-and-methods), this structure gives us a few advantages, in particular:
+* we can see the BHoM object as a list of properties and their default values;
+* in the same way, **the BHoM Engine can be seen as a big collection of functions**.
+
+
 ## Repo Structure
 
-The BHoM Engine repo contains all the functions and algorithms that process BHoM objects. Looking into how the Visual Studio solution is organised, we can see that it contains multiple projects. 
+The BH.Engine repository is structured to reflect this strategy. The [Visual Studio Solution](https://docs.microsoft.com/en-us/visualstudio/ide/solutions-and-projects-in-visual-studio?view=vs-2019#solutions) contains several different [Projects](https://docs.microsoft.com/en-us/visualstudio/ide/solutions-and-projects-in-visual-studio?view=vs-2019#projects): 
 
-One of them is the BHoM_Engine project (we are not very imaginative with our naming conventions). This project contains everything that allow for basic direct processing of BHoM objects. The other projects are designed around a set of algorithms focused on a specific area such as geometry, form finding, model laundry or even a given discipline such as structure. 
-
-As for the BH.oM itself, the BHoM Engine is split in many projects. The reason behind this is to allow for a large number of people to be able to work simultaneously on different parts of the code. Indeed, every time a file is added, deleted or even moved, this changes the project file itself. Submitting code to Github can become really painful when [multiple people have modified the same files](Working-Together-%E2%80%90-Avoiding-Clashes). Splitting code per project therefore limit the need to coordinate changes to the level of each focus group. 
- 
 [[/images/Project_List.png]]
 
-## Folder Structure
+Each of those projects takes care of a different type of functionality. The "main" project however is the **BHoM_Engine project**: this contains everything that allows for basic direct processing of BHoM objects. The other projects are designed around a set of algorithms focused on a specific area such as geometry, form finding, model laundry or even a given discipline such as structure. 
 
-If we look inside each project, we can see that folders are organised per action. If we take the Geometry_Engine project for example, we then find the 5 sub-folders _**Compute**_, _**Convert**_, _**Create**_, _**Modify**_, and  _**Query**_. Those action names should be the same in all projects. We can then find in each folder C# files with names that correspond to the target of this action.
 
-For more detail see [Namespace Naming Conventions](BHoM_Engine-Namespaces)
+> **Why so many projects?**  
+> 
+> The main reason why the BHoM Engine is split in so many projects is to allow for a large number of people to be able to work simultaneously on different parts of the code.  
+> Keep in mind that every time a file is added, deleted or even moved, [this changes the project file itself](https://docs.microsoft.com/en-us/visualstudio/ide/solutions-and-projects-in-visual-studio?view=vs-2019#projects). Consequentially, submitting code to GitHub can become really painful when [multiple people have modified the same files](https://github.com/BHoM/documentation/wiki/Working-Together-‐-Avoiding-Conflicts).  
+Splitting code per project therefore limits the need to coordinate changes to the level of each focus group.
+
+Another benefit will be visible when we get to the "Toolkit" level: having different project makes it easier to manage Namespaces and make certain functionalities "extendable" in other parts of the code, such as in Toolkits.
+
+
+## Folder structure
+
+If we look inside each Engine project, we can see that there are some folders. Those folders help categorize the code into specific actions. 
+
+There are five possible **action types** that correspond to five different **folder names**: _**Compute**_, _**Convert**_, _**Create**_, _**Modify**_, and  _**Query**_. 
+
+Let's consider the Geometry_Engine project; we can see that it contains all of those folders:
 
 [[/images/Folder_Structure.png]] 
 
+Those five action names should be the same in all projects; however **it's not mandatory that an Engine project should have all of them**. 
+
+Each folder contains C# files; those files must be named as the target of this action. 
+
+### Engine actions
+
+> **What are those actions? How do I decide the right folder for my files?**  
+
+In most cases, what the actions are (and, consequently, what the folders should contain) should be self-explanatory. However, for an in depth look and for your reference, you can [have a look here](BHoM_Engine-Namespaces).  
+
+> For example, the files contained in the `Create` folder will be responsible for instantiating new objects of a certain type. On the other hand, files in the `Query` folder will be retrieving information, while those in the `Compute` will be calculating things.  
+
+If you are in doubt, try finding another file that does a similar thing in another project, and see where that is placed.
+
+
+For example, in the Geometry_Engine project there is a `Query` folder that contains, among others, a `Length.cs` file. This file contains methods that take care of Querying the Length for geometric objects. Consider that another equally named `Length.cs` file might be present in the `Query` folder of other Engine projects; this is the case, for example, of the Structure_Engine project, where the file contains method to compute the link of `Bars` (structural objects).
+
+
+
 ## File Structure 
 
-If we now look into a file, we can see that the namespace always starts with `BH.Engine` followed by the project name (without the __Engine_ obvioulsy). The folder name is then used as the name for the class. The name of the file is not directly used per se but will generally reflect the name of the methods defined in it. This is a bit of an unusual structure for those used to object-oriented programming so let's look at this in a bit more details.
+The file is structured in a slightly unusual way for people used to classic object-oriented programming, so let's look at an example. The following is an extract from the `ClosestPoint.cs` file of the `Geometry_Engine` project.
 
 ```c#
 namespace BH.Engine.Geometry
@@ -57,14 +95,34 @@ namespace BH.Engine.Geometry
 }
 ```
 
-As stated before, the BHoM Engine is nothing more than a big collection of functions. You can compare them to the collection of components you find in Grasshopper. As such, we do not need class definitions. Since C# doesn't provide the possibility to declare functions outside a class, we define them as static partial classes. That way, they can be treated as the last part of the namespace. For those that are not fluent in C#, _static_ means that the content of the class is available without the need to create an object of that class. _partial_ means that the full content of that class can be spread between multiple files. Inside that class, we can now define all the functions we need as long as we declare them as _static_ as well.  
+A few things should be noted:
+
+* The Namespace always starts with `BH.Engine` followed by the project name (without the suffix "__Engine_", obviously). 
+
+* The file should contain **one and only one class, named like the containing folder**. For example, any C# file contained in the "Query" folder will contain only one class called `Query`.
+
+* Consequently, the name of the file itself will not correspond to the name of the class, as it is usually recommended in Object Oriented Programming. The file name will generally only reflect the name of the methods defined in it. 
+
+* Note that the class is declared as a [partial class](https://docs.microsoft.com/en-us/dotnet/csharp/programming-guide/classes-and-structs/partial-classes-and-methods). Also note that the class is declared as [static](https://docs.microsoft.com/en-us/dotnet/csharp/programming-guide/classes-and-structs/static-classes-and-static-class-members). 
+
+> **Static and partial** 
+>
+> The last point might be a bit cryptic for those that are not fluent in C#. Here is a brief explanation that should be enough to move on the next topics.
+> 
+> _static_ means that the content of the class is available without the need to create (instantiate) an object of that class. However, that requires that all the functions contained in the class are declared _static_ as well. 
+> 
+> On the other hand, _partial_ means that the full content of that class can be spread between multiple files. 
+> 
+> Having the engine action classes declared as static and partial helps us simplifying the structure of the code and expose only the relevant bits to the average contributors.
 
 ## Class Structure
 
-For those that want to get stuck in but find the following sections a bit too technical, here's the general rules of how a class is organised:
-* As mentioned above, a class is always partial and static
-* Inside that class, create a function for each type of object you want to be able to handle. Notice that all the methods have the same name and possibly additional parameters, the only difference is the type of the first argument and possibly the return type. 
-* Write _**this**_ in front of the first argument of each function. This will for example allow to call the methods shown above using **_myArc.ClosestPoint(refPoint)_**. This will be discussed in further details in the next section.
+Fluent C# users should have no problem understanding the structure of Engine classes. 
+
+For those that want to get stuck without too many technical details, here are a few instructions on how to edit the action classes.
+
+* Inside the class, create a function for each type of object you want to be able to handle. Notice that all the methods have the same name and possibly additional parameters, the only difference is the type of the first argument and possibly the return type. 
+* Write _**this**_ in front of the first argument of each function. This will for example allow to call the methods shown above using the dot `.` notation. For example, if you have an instance of an `Arc` type called `myArc`, you will be able to do `myArc.ClosestPoint(refPoint)`. This way of defining functions is called _Extension Methods_ and will be better explained below.
 * If you find yourself typing the same code for multiple functions (or even inside the same function), you can still create private static methods. Just make sure you place them in a separate _private_ section (use same 3 line comment) after the public methods. In rare cases, you might also want to have your own private data structure for convenience. If that data structure will never be used elsewhere, just define it at the end of the class.
 
 ```c#
@@ -94,8 +152,10 @@ namespace BH.Engine.Geometry
     }
 }
 ```
-
-While you might be able to write code in the BHoM Engine for a time without needing more than what has been explained so far, you should try to read the rest of the page. The concepts presented there are a bit more advanced but will however allow you to provide a better experience to those using your code. The keyword _**dynamic**_ will also likely get you out of problematic situations when you are using code from people that have not read the rest of this page.
+> **Advanced topics**
+>
+> While you might be able to write code in the BHoM Engine for a time without needing more than what has been explained so far, you should try to read the rest of the page.  
+> The concepts presented below are a bit more advanced; if you follow them, however, you will be able to provide a better experience to those using your code. Knowing what **Polymorphism** is and what the C# `dinamic` type is will also likely get you out of problematic situations, especially when you are using code from people that have not read the rest of this page.
 
 
 ## Extension Methods
@@ -208,7 +268,7 @@ Alright. Let's summarize what we have learnt from the last two sections:
 
 - Thanks to extension methods, we can choose to call a method like **Bound** by either calling **Query.Bounds(obj)** or **obj.Bounds()**. 
 
-- Thanks to the keyword **dynamic**, we can call a method providing an interface type that has not been explicitly covered by a method definition. For example, We can call **Bounds** on an ICurve even if **Bounds(ICurve)** is not defined. 
+- [Thanks to the `dynamic` type](https://docs.microsoft.com/en-us/dotnet/csharp/programming-guide/types/using-type-dynamic), we can call a method providing an interface type that has not been explicitly covered by a method definition. For example, We can call **Bounds** on an ICurve even if **Bounds(ICurve)** is not defined. 
 
 Great! We are still missing one case though: what if we want to call obj.Bounds() when obj is an ICurve? So on the example of the PolyCurve provided above, what if we wanted to replace 
 
