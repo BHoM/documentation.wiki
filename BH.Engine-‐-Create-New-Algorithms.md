@@ -155,7 +155,7 @@ namespace BH.Engine.Geometry
 > **Advanced topics**
 >
 > While you might be able to write code in the BHoM Engine for a time without needing more than what has been explained so far, you should try to read the rest of the page.  
-> The concepts presented below are a bit more advanced; if you follow them, however, you will be able to provide a better experience to those using your code. Knowing what **Polymorphism** is and what the C# `dinamic` type is will also likely get you out of problematic situations, especially when you are using code from people that have not read the rest of this page.
+> The concepts presented below are a bit more advanced; if you follow them, however, you will be able to provide a better experience to those using your code. Knowing what **Polymorphism** is and what the C# `dynamic` type is will also likely get you out of problematic situations, especially when you are using code from people that have not read the rest of this page.
 
 
 ## Extension Methods
