@@ -27,31 +27,17 @@ namespace BH.oM.Acoustic
 }
 ```
 
-Everything in the BHoM will be a BHoM object to the exception of the geometry definition. Here's an example of one of those:
+In general, everything in the BHoM will be a BHoM object. 
+The **only exceptions** to this rule are **Geometries** and **Results**.
 
-```c#
-namespace BH.oM.Geometry
-{
-    public class Pipe : ISurface
-    {
-        /***************************************************/
-        /**** Properties                                ****/
-        /***************************************************/
+The reason for this is both conceptual and to aid performance. Geometries and Results are not "objects" in the strict sense of the term. In addition, separating those types from actual `BHoMObject` objects greatly helps with performance down the line.
 
-        public ICurve Centreline { get; set; } = new Line();
-
-        public double Radius { get; set; } = 0;
-
-        public bool Capped { get; set; } = true;
-
-        /***************************************************/
-    }
-}
-```
 
 ## Inheritance from BHoMObject
 
-Note that the name of a class in a new object definition is followed by ` : BHoMObject`. This is to say that this object inherits from BHoMObject (geometrical objects are an exception to this). This is important if you want your new class to benefit from the properties and functionalities a BHoM object provides. Here is a part of the BHoMObject class definition.
+Note that the name of a class in a new object definition is followed by ` : BHoMObject`. This is to say that this object inherits from `BHoMObject`. This is important if you want your new class to benefit from the properties and functionalities a BHoM object provides. 
+
+Here is a part of the BHoMObject class definition:
 
 ```c#
 namespace BH.oM.Base
@@ -74,11 +60,42 @@ namespace BH.oM.Base
 }
 ```
 
-As for any other class in the BHoM, the BHoMObject only contains a set of properties (to small exception for practical efficiency and technical reasons). Its functionality is coming from the BHoM_Engine.
+As you can see, **the `BHoMObject` only contains a set of properties**. 
+
+As for any other class in the BHoM framework, we try to keep behaviour (functions, methods) and properties separated. Minor exceptions to this separation are seldom made for for practical efficiency and technical reasons. 
+The functionalities of the `BHoMObject`, as well as of the other BHoM framework types, are defined in the [BHoM_Engine](https://github.com/BHoM/documentation/wiki/BH.Engine-‐-Create-New-Algorithms).
 
 ## Everything is an IObject
 
-You noticed above that not everything is an BHoMObject. To easily identify objects coming from the BHoM, everything has to be an IObject though. You can see above that all BHoMObjects will always be an IObject since BHoMObject is itself one. Everything else must be too through the chain of interfaces. To reuse the example of the pipe geometry:
+As we said before, not everything is an `BHoMObject`: exceptions are Geometry and Results objects.
+
+However, in order to easily identify all the types coming from the BHoM framework, a basic type, or `interface`, is needed. 
+
+That's why everything is defined to be an `IObject` at its root. All BHoM objects will always be an `IObject`, as  `BHoMObject` is itself inheriting from `IObject`. Everything else will be too through the chain of interfaces.
+
+Let's have a look at one of the Geometry objects, `Pipe`. As you can see, it inherits from ISurface, one of the base `Geometry` types.
+
+```c#
+namespace BH.oM.Geometry
+{
+    public class Pipe : ISurface
+    {
+        /***************************************************/
+        /**** Properties                                ****/
+        /***************************************************/
+
+        public ICurve Centreline { get; set; } = new Line();
+
+        public double Radius { get; set; } = 0;
+
+        public bool Capped { get; set; } = true;
+
+        /***************************************************/
+    }
+}
+```
+
+The interface `ISurface` inherits from another interface, `IGeometry`:
 
 ```c#
 namespace BH.oM.Geometry
@@ -86,6 +103,7 @@ namespace BH.oM.Geometry
     public interface ISurface : IGeometry {}
 }
 ```
+And finally, `IGeometry` inherits from `IObject`, which as we said will always be the top-level of any type defined in the BHoM framework:
 
 ```c#
 namespace BH.oM.Geometry
@@ -98,7 +116,7 @@ namespace BH.oM.Geometry
 
 Properties correspond to the information you need to define your object (to the exception of the properties the BHoMObject class already provides). A few things to keep in mind when you create those:
 
-- All properties must be public and have a public get and set methods (written "{get; set}" for short).
+- All properties must be public and have a public get and set methods, written `{get; set;}`. (This means that `readonly` properties are not directly allowed - see paragraph below "Immutable Objects" if you want to know more).
 - Make sure you provide a default value X for your properties by using `= X;` at the end of their definition; If a properties is too complex to be defined that way, simply set it to null (write `= null;` at the end).
 
 As objects grow in complexity, it is useful to think in terms of splitting an object's properties into categories:
@@ -106,9 +124,10 @@ As objects grow in complexity, it is useful to think in terms of splitting an ob
 These should generally be the properties of the objects defined in the BHoM
 
 2. _**Derived**_ properties. 
-Any property that could be calculated from the other properties. These should generally be handled by the BHoM_Engine using extension methods.
+Any property that could be calculated from the other properties. These should generally be handled by the BHoM_Engine using extension methods. This choice allows to  calculate and obtain those properties only when needed; however, it also mean that you will have to write an explicit "get" method that users will be able to access through the dot `.` accessor.
 
-3. _**Software specific**_ properties. Software ids etc. These should be handled as CustomData thus ensuring the BHoM is software agnostic.
+3. _**Software specific**_ properties such as Software IDs, etc. To ensure that the BHoM is software agnostic, we resorted to store this information in a dynamic (not statically typed) way. That's why we're using a `Dictionary` (list of key-value pairs) property of the BHoMObject called `CustomData`.
+For example, the ID assigned to an object for a certain software will be stored as a value of the Key `softwareName_id`. 
 
 4. _**Results**_ from analysis. These are to be generally stored as a completely different set of classes, as you can have thousands of results per object.
 
@@ -126,9 +145,11 @@ Anything that manipulates data should generally be in the [BHoM Engine](BH.Engin
 
 For those of you coming from object oriented programming, it might seems quite unnatural to take functionality outside a class as much as possible. There is a few reasons why we have gone that direction:
 
-* Nearly every other repo is depending on the BHoM. This means that every modification on it has a large ripple effect. Properties of an object are unlikely to change frequently and it is reasonable to expect a list of properties to converge quickly to a final solution, never to be touched again. The methods, on the other hand are always growing, improving or being debugged. Keeping them in more isolated packages will reduce the impact of their change.
+* Properties of an object are unlikely to change frequently and it is reasonable to expect a list of properties to converge quickly to a final solution, never to be touched again. The methods, on the other hand are always growing, improving or being debugged. Keeping them in more isolated packages will reduce the impact of their change.
 * We want as many people to be able to contribute as possible. While not everyone will be able to write complex algorithms, we expect every engineer to be able to define what properties should be found in an object he/she is using regularly. By separating the complexity levels in different repos, people are enabled to participate by focusing on the part they are comfortable with.
 * Some of the contributors to the BHoM might wish to keep a few methods and algorithms related to a BHoM object private. By limiting the BHoM to object definitions, we are making it easier to share the object models without being forced to share anything else. Do not worry though, the Engine already contains plenty of useful methods and is constantly growing.
+
+The main disadvantage is that the hierarchical structure of the repositories makes mandatory to update/rebuild any other repository that comes down. For example, any change to the BHoM repository means there is large ripple effect on nearly every other repository.
 
 ## Namespace and Folder Structure
 
