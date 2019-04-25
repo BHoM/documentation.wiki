@@ -102,7 +102,7 @@ Both the Repo or Project name and the Issue number should refer to the _base iss
 You should use the Repo name if the files modified will span across multiple projects in that base issue Repo. If isolated to a single Project, using just the Project Name is helpful for others.
 
 Make sure to check [this
-page](Working-Together-%E2%80%90-Avoiding-Clashes)
+page](Working-Together-‐-Avoiding-Conflicts)
 for the guidelines on when to create a branch and when not to.
 
 [[/images/Issues_NewBranch1.png]]
