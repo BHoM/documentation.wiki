@@ -34,6 +34,8 @@
 [**Coding Style**](Coding-Style)   
 [**Creating Icons**](Icons)                    
 [**Changelog**](Changelog)
+[**Releases and Versioning**](https://github.com/BHoM/documentation/wiki/Releases-and-Versioning)
+
 
 - _Further Reading_:   
 [**FAQ**](FAQ)            
