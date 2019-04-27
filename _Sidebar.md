@@ -33,7 +33,7 @@
 [**Wiki Style**](Wiki-Style)      
 [**Coding Style**](Coding-Style)   
 [**Creating Icons**](Icons)                    
-[**Changelog**](Changelog)
+[**Changelog**](Changelog)  
 [**Releases and Versioning**](https://github.com/BHoM/documentation/wiki/Releases-and-Versioning)
 
 
