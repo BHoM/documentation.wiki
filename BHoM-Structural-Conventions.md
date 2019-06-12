@@ -15,7 +15,7 @@ For **non-vertical** members local z is aligned with global z and rotated with t
 
 For **vertical** members the local y is aligned with the global y and rotated with the orientation angle around the local x.
 
-A bar is vertical if the distance between end points projected to a horizontal plane is less than 0.0001
+A bar is vertical if it's projected length to the horizontal plane is less than 0.001, i.e. a tolerance of 0.1mm on versatility.
 
 **Curved planar elements**
 
