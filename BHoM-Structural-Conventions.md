@@ -19,7 +19,7 @@ A bar is vertical if the distance between end points projected to a horizontal p
 
 **Curved planar elements**
 
-For curved elements the normal is aligned with the plane that the curve fits in and rotated around the curve axis with the orientation angle.
+For curved elements the local z is aligned with the normal of the plane that the curve fits in and rotated around the curve axis with the orientation angle.
 
 ## Section property nomenclature
 
