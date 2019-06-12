@@ -1,11 +1,11 @@
 # 1D-elements
 
 ## Coordinate system
-The following local coordinate system is adopted for 1D-elements such as beams and cables:
+The following local coordinate system is adopted for 1D-elements e.g. beams, columns etc:
 
 [[/images/Coordinate axis bar.PNG]]
 
-* x-axis along the centre line of the element  
+* x-axis along the centre line of the element from start to end
 * z-axis as the normal direction of the element  
 * y-axis transverse to the normal  
 
@@ -42,7 +42,7 @@ A<sub>s,y</sub> - Shear area, minor axis
 
 ## Signs of section forces
 
-All forces in the BHoM needs to be in SI units. That is:
+All forces in the BHoM are in SI units. That is:
 - Newtons [N] for forces
 - Newton meters [Nm] for moments
 
