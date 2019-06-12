@@ -9,11 +9,17 @@ The following local coordinate system is adopted for 1D-elements such as beams a
 * z-axis as the normal direction of the element  
 * y-axis transverse to the normal  
 
+**Linear elements**
+
 For **non-vertical** members local z is aligned with global z and rotated with the orientation angle around the local x.
 
 For **vertical** members the local y is aligned with the global y and rotated with the orientation angle around the local x.
 
 A bar is vertical if the distance between end points projected to a horizontal plane is less than 0.0001
+
+**Curved planar elements**
+
+For curved elements the normal is aligned with the plane that the curve fits in and rotated around the curve axis with the orientation angle.
 
 ## Section property nomenclature
 
