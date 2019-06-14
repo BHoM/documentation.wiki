@@ -16,6 +16,7 @@ Contributors, as well as those who need a special version of a toolkit, may need
         * BHoM_Engine
         * BHoM_Adapter
         * BHoM_UI
+        * BHoM_DataSets
     * Any or all of the Toolkits, based on your needs.
     * At least one of the UIs below:
         * Dynamo_Toolkit
