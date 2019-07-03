@@ -5,7 +5,7 @@ For geometrical/structural conventions, refer to [this page](https://github.com/
 # General philosophy
 The BHoM framework strives to adhere as much as possible to the conventions of the [SI system](https://en.wikipedia.org/wiki/International_System_of_Units).
 
-When some units (derived or not) are not explicitly covered by this Wiki page, it is generally safe to assume that BHoM will not apply any conversion if sticking to the SI.
+When some units (derived or not) are not explicitly covered by this Wiki page, it is generally safe to assume that measures expressed in SI units will not be converted by the BHoM.
 
 
 # Forces and constraints
