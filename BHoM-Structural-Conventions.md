@@ -1,9 +1,14 @@
+This page covers Structural and Geometrical conventions for the BHoM framework.
+
+For Unit conventions, see [this page](https://github.com/BHoM/documentation/wiki/BHoM-Units-conventions).
+
+
 # 1D-elements
 
 ## Coordinate system
 The following local coordinate system is adopted for 1D-elements e.g. beams, columns etc:
 
-[[/images/Coordinate axis bar.PNG]]
+<img src="https://github.com/BHoM/documentation/wiki/images/Coordinate axis bar.PNG" width=350>
 
 * x-axis along the centre line of the element from start to end
 * z-axis as the normal direction of the element  
@@ -42,13 +47,9 @@ A<sub>s,y</sub> - Shear area, minor axis
 
 ## Signs of section forces
 
-All forces in the BHoM are in SI units. That is:
-- Newtons [N] for forces
-- Newton meters [Nm] for moments
-
 The directions for the section forces in a cut of a beam can be seen in the image below:
 
-[[/images/BHoM Structual conv BeamForceConvArrows.png]]
+<img src="https://github.com/BHoM/documentation/wiki/images/BHoM Structual conv BeamForceConvArrows.png" width=550>
 
 This is:
 * Normal force positive along the local x-axis
@@ -61,21 +62,26 @@ This leads to the following:
 Positive (+) =  Tension  
 Negative (-) =  Compression  
   
-### Major axis bending moment M<sub>y</sub> and shear force F<sub>z</sub>  
-[[/images/BHoM Structual conv Moment and shear dir.PNG]]
+### Major axis bending moment M<sub>y</sub> and shear force F<sub>z</sub> 
+As shown in the following diagram.
+
+<img src="https://github.com/BHoM/documentation/wiki/images/BHoM Structual conv Moment and shear dir.PNG" width=500> 
   
 ### Minor axis bending moment M<sub>z</sub> and shear force F<sub>y</sub>  
 Same sign convention as for major axis.  
   
 ### Torsional moment M<sub>x</sub>  
-Right hand rule applied.  
+The torsional moment follows the [Right-hand rule](https://en.wikipedia.org/wiki/Right-hand_rule) convention.
 
-[[/images/BHoM Structual conv Torsion.PNG]]
+<img src="https://github.com/BHoM/documentation/wiki/images/BHoM Structual conv Torsion.PNG" width=250> 
 
+<!--- THIS HAS TO BE UPDATED 
 ### Test file
 
 A test file to use on the adapters to check that the forces extracted matches the BHoM conventions can be [found here](NEED NEW LINK)
-
+--->
 
 ## Bar offsets 
-Bar offsets are specified in the local coordinate system. Eg. extension at start node is negative X, extension at end node is positive X.
+Bar offsets are specified in the local coordinate system. 
+
+In other words, the extension at start node is negative X; the extension at end node is positive X.
