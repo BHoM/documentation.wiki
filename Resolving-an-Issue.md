@@ -20,19 +20,19 @@ Board](Using-the-SCRUM-Board) - it's easy!
 
 
 ## Overview of important steps to successful coding in the BHoM 
-
-1. Before doing anything _review activity_ in relevant repos and speak to team
+### A. Preparatory work
+**Preparatory work is mandatory**. Before doing anything _review the activity_ in relevant repos and speak to team
    working in similar areas of the code. You can not start working on any part
    of the code before you have:
    1. Checked that there are no Pull Requests open for the _Project_ or for the
       entire repo you want to modify. See [naming
       convention](Resolving-an-Issue#branch-naming-conventions)
-   1. Checked that there is no card in the "In Progress" or "For Review"
+   1. Checked that there is no card in the "In Progress", "Review in Progress" or "Reviewer accepted"
       columns of the [Project SCRUM
       board](https://github.com/orgs/BHoM/projects/3)
       blocking the _Project_
 
-1. If any of the above steps is not fulfilled, _coordinate_ with the person
+**If any of the above steps is not fulfilled**, _coordinate_ with the person
    working on that branch. Either work on the same branch if possible,
    expanding the pull request to cover more issues (make sure you link all
    issues in the conversation of the pull request), or [work
@@ -41,30 +41,26 @@ Board](Using-the-SCRUM-Board) - it's easy!
    1. If you choose to work on the same pull request, make sure any
       conversation being done is done publicly on Github to ease to process of
       the reviewers.
-   1. If ___Urgent___ and you cannot coordinate
+   2. If ___Urgent___ and you cannot coordinate
       [work locally, but do not branch yet](Working-Together-‐-Avoiding-Conflicts#my-issue-is-super-urgent-but-someone-else-is-already-blocking-the-projectrepository)
 
+
+### B. Solving the issue
 1. Select an __Issue__ from the _Project SCRUM Board_ or raise one. [see
-   here](Submitting-an-Issue)
-   and move it to the _In Progress_ column on the _Project SCRUM Board_.
+   here](Submitting-an-Issue). If you raised a new issue, and [add the card to the _Project SCRUM Board_](https://github.com/BHoM/documentation/wiki/Using-the-SCRUM-Board#creating-a-card), the `automation` will move the card into the "Priority this Sprint" column.
 
 1. Create a __Branch__ for the specific __Issue__ - using the correct [naming
    convention](#branch-naming-conventions)
    and considering [to branch or not to
    branch?](Working-Together-‐-Avoiding-Conflicts)
 
+1. As soon as you pushed your first commit, open a _Draft Pull Request_, and [add the card to the _Project SCRUM Board_](https://github.com/BHoM/documentation/wiki/Using-the-SCRUM-Board#creating-a-card). This action will communicate to others that the repo is now _locked_ and [avoids conflicts](Working-Together-‐-Avoiding-Conflicts). 
+
 1. Push each individual __Commit__ - keeping commits as specific and frequent
    as possible. Always review what files you are committing. And make sure your
    sprint is not drifting from the original issue.
 
-1. When sprint is complete - check again the _In Progress_ column and all other
-   open __Pull Requests__
-
-1. Pick who your __Reviewer__ and __Testers__ are going to be - no substitute
-   for reaching out directly through messaging or speaking :smiley:  
-
-1. Raise __Pull Request__ referencing related __Issue(s)__ and/or __Pull
-   Requests__ in the description.  Also remember to:
+1. When your code is ready to be reviewed, [change the stage of the pull request](https://help.github.com/en/articles/changing-the-stage-of-a-pull-request). Also remember to:
    1. use the [fixes
       keyword](https://help.github.com/articles/closing-issues-using-keywords/)
       to reference your issue
