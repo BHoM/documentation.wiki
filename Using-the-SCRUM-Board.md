@@ -4,12 +4,12 @@ To keep things organised and avoid stepping on each other's toes, we are relying
 
 [[/images/ScrumBoard.png]].
 
-Each card that you see there corresponds to an [issue raised in one of the repos](Submitting-an-Issue). From the moment it is created to the time when that issue has been completely resolved, the corresponding card will go through the different columns of this board. 
+Each card that you see there corresponds to an [issue raised in one of the repos](Submitting-an-Issue). From the moment it is created to the time when that issue has been completely resolved, the corresponding cards, i.e. the issue card and the associated pull-request card, will go through the different columns of this board. 
 
 ## Creating a Card
-To create a card in any column, click on the **+** symbol at the top left of the column and write a name for the issue/card. The name should be **RepoName - Description** or **ProjectName - Description** depending on whether the issue needs changes in the entire repo or in a specific Visual studio project. If you don't know which one it is, just use the repository name. Once the card is created, click on the 3 dots at the top right and select _Convert to issue_. You can then click on the card name to open the issue and complete the form [like you would normally do](Submitting-an-Issue).
+The best way to create a card is to [create an issue in the corresponding repository](Submitting-an-Issue) and add it to "SCRUM Development Board Planning" project. The card will automatically appear in the most appropriate column.
 
-Not that cards might be created from outside of this board. They are then available in the _**Add Card**_ section on the top right of the page (just above the board).
+If you want to create the card from the project board itself, see the GitHub's help page [Adding issues and pull requests to a project board](https://help.github.com/en/articles/adding-issues-and-pull-requests-to-a-project-board). Be mindful that when you convert the card to issue, it should follow the guidelines described in [Submitting an Issue](Submitting-an-Issue)
 
 ## SCRUM Board Columns
 
