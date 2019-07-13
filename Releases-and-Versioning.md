@@ -23,7 +23,7 @@ i.e. `major.minor.β.0`.
 A new minor development cycle will therefore then start.  
   
 Hotfixes to beta releases are made only in exceptional circumstances.  
-That is if and only if a _critical_ issue is found and it is deemed necessary to include in the previous minor version, in advance of the release of the current cycle. If this happens, the last digit of the beta release will be incremented, i.e. `major.minor.β.1` etc.  
+That is if and only if a _**critical**_ issue is found _**and**_ it is deemed necessary to include in the previous minor version, in advance of the release of the current cycle. If this happens, the last digit of the beta release will be incremented, i.e. `major.minor.β.1` etc.  
   
   
 
