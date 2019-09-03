@@ -23,7 +23,6 @@ For example:
 ```
 ### Changelog
 
-#### Added:
 - `Query.Tangent()` Query method added in the `Structure_Engine` for `Bar` class
 ```
 
