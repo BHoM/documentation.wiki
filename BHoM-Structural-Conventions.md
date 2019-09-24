@@ -82,6 +82,12 @@ A test file to use on the adapters to check that the forces extracted matches th
 --->
 
 ## Bar offsets 
-Bar offsets are specified in the local coordinate system. 
+Bar offsets specify a local vector from the bars node to where the bar is calculated from, with a rigid link between the Node object and the analysis bars end point.
 
-In other words, the extension at start node is negative X; the extension at end node is positive X.
+Hence:
+* a BHoM bars nodes are where it attaches to other nodes,
+* offsets are specified in the local coordinate system and is a translation from the node,
+* local x = bar.Tangent();
+* local z = bar.Normal();
+* node + offset is where the bar node is analytically
+* the space between is a rigid link
