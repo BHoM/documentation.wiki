@@ -1,56 +1,70 @@
 **Important** - If you haven't read the general idea behind the design of the Adapter interface you can read about it [here](The-Adapter-Interface)
 
-Otherwise you can follow the steps below to implement a BHoM_Adapter that will enable you to
-Push and Pull using Create and Read objects in your chosen local software.
+The steps below are to create a new **Toolkit**.
 
-[A. Creating an Adapter using the BHoM_Adapter Template](BH.Adapter-%E2%80%90-Linking-to-Commercial-Software#a-creating-a-new-software-toolkit-with-the-template)
+A Toolkit is a Visual Studio solution that can contain one or more of the following:
+- A BHoM_Adapter implementation, that allows to implement the Push and Pull to/from your chosen local software.
+- A BHoM_Engine implementation, that will contain the Engine methods specific to your Toolkit.
+- A BHoM_oM implementation, that will contain any oM class specific to your Toolkit.
 
-[B. Adding the Core Methods](BH.Adapter-%E2%80%90-Linking-to-Commercial-Software#b-implementing-the-core-methods)
+In order to implement a new Toolkit, you can use the Toolkit Template that does all the scaffolding for you: [create an new Toolkit using the BHoM Toolkit Template](https://github.com/BHoM/documentation/wiki/BH.Adapter-%E2%80%90-Linking-to-Commercial-Software/_edit#create-a-new-software-toolkit-using-the-bhom-toolkit-template).
 
-Some details [here](#x-set-up-a-repo-without-using-the-template-not-recommended) on creating an Adapter without the template _(Not really recommended. Is a lot more painful!!)_
+Once that is done, you only need to [implement the Adapter](https://github.com/BHoM/documentation/wiki/BH.Adapter-%E2%80%90-Linking-to-Commercial-Software/_edit#implement-the-adapter).
 
-For more details on the theory and concepts behind the BHoM_Adapter go [here](The-Adapter-Interface)
+# Create a new software Toolkit using the BHoM Toolkit Template
 
-# A. Creating a new software toolkit with the template
+## Installing the BHoM Toolkit Template
+This will install the Template in the system and it is required only once per machine.
 
-1. Make sure you have cloned and built [BHoM](https://github.com/BHoM/BHoM), [BHoM_Engine](https://github.com/BHoM/BHoM_Engine) and [BHoM_Adapter](https://github.com/BHoM/BHoM_Adapter) from github. For guidance see [Using Visual Studio](Using-Visual-Studio)
+Take SoftwareName_Toolkit.zip from the `documentation` repo (`documentation\templates\Toolkit template`) and copy it over to your Visual Studio `ProjectTemplates` folder, generally in: `C:\userName\Documents\Visual Studio 20xx\Templates\ProjectTemplates`
 
-1. Build the above toolkits in the order of BHoM, BHoM_Engine, BHoM_Adapter
+Reboot Visual Studio. 
 
-1. Download the [BHoM Adapter Template](https://github.com/BHoM/documentation/blob/master/templates/BHoM%20Adapter%20Template.zip)
+## Create the Toolkit using the Template
 
-1. Place the template zip-file in the Visual Studio templates folder. This is usually located at: C:\Users\ _USERNAME_ \Documents\Visual Studio _VERSION_ \Templates\ProjectTemplates
+0. Open Visual Studio. Do File --> New Project and search for "BHoM". Select the template "BHoM Toolkit Template".
 
-1. Create Repo for your software named _SoftwareName_ _Toolkit
+1. If Visual Studio displays the checkbox "_Place solution and project in the same directory_" (VS version 2019 onwards), select it. 
 
-1. Create a new project in Visual Studio and locate template file (example given for SAP2000):
-[[/images/BHoM_Adapter template new Project.png]]
+   (For all other VS versions, just make sure that the checkbox "Create directory for solution" is ticked). 
 
-1. Once the template file has been found create a new project with the following parameters:
-   1. Name: _SoftwareName_. Name of the software you are implementing an adapter for. 
-   1. Location: Make sure to place the project in the same folder as your other repos. If you have already created a repo folder for your toolkit, placed in the same location as the other repos, choose that folder and untick "Create directory for solution".
-   1. Solution name: _SoftwareName_ _Toolkit. Name of the software _Toolkit
+2. Specify your "SoftwareName" as the name of the solution. CamelCase, no spaces.
 
-1. A screen like this should now appear:
-[[/images/BHoM_Adapter template created project.PNG]]
+3. As parent root folder, specify the folder where you keep all other BHoM repos (generally, your GitHub folder `C:\Users\userName\GitHub\`). 
 
-1. _The template currently create an extra folder that needs to be deleted. This will hopefully be fixed in future templates. In the meantime please follow the steps outlined below_:
+4. Select "Create" to create the new Toolkit solution.
 
-   1.  Go to the folder of your solution and locate the folder named the _SoftwareName_. [[/images/Extra folder.PNG]]
+This will result in a folder under your GitHub folder, such as `...\GitHub\SoftwareName`, with the template code inside, and the solution will open in Visual Studio.
 
-   1. Take all the content inside this folder [[/images/Final corrected folderstructure.PNG]]
+Once the solution is created:
 
-   1. Step back into Visual Studio and remove the two projects in the solution file: [[/images/Remove projects.PNG]]
-   1. Re-add the two projects again from their new location: [[/images/Locate existing project.PNG]]
+5. Close Visual Studio.
 
-1. You can now test that all the above steps have worked by building the solution. If the projects the adapter is dependent on (BHoM, BHoM_Engine and BHoM_Adapter) has been built and the folder structure is correct, everything should build with no errors. If not, make sure all the steps above have been followed correctly.
+6. (Applies only if you couldn't do step 1. "_Place solution and project in the same directory_")
 
+   Go in the repo folder, which will be called "SoftwareName". It will contain only the solution file "SoftwareName.sln" and another folder "SoftwareName".
+   
+   Enter in this "SoftwareName" folder, take all the folders and files and move them one folder up, so they sit together with the .sln file. 
+   
+   Delete the resulting empty folder "SoftwareName".
 
-Note: Step 1-4 only has to be done once per computer. After that, the template can be used to create any number of adapters.
+7. Rename the solution name and the folder name: 
+   
+   7.1. Add "_Toolkit" to the solution name
+   
+   7.2. Add "_Toolkit" to the toolkit containing folder name.
 
------------------------------------------------------------------------------------------------
+8. Open the solution again.
 
-# B. Implementing the core methods
+   If you could do step 1. "_Place solution and project in the same directory_", everything will be working and you are good to go.
+
+   Otherwise, if you couldn't do step 1, you will get "Project loading errors" due to the folder renaming of step 7. To correct:
+   
+     In Solution Explorer, right click each project and do "Remove".
+     Then right-click on the Solution name and do "Add Existing Project". 
+     Browse and select the `SoftwareName_Adapter`, `SoftwareName_Engine` and `SoftwareName_oM` projects in their new location.
+
+# Implement the Adapter
 
 The template creates the correct file names, class names and namespaces to be used for you. To get started there are four files to have a first look at:
 
@@ -71,54 +85,19 @@ Main file for reading out objects from the software. Example methods in place fo
 Contains a method for returning a free index that can be used in the creation process. Important method to implement to get pushing of dependant properties working correctly. Some more info given in the template. For example see: [GSA Next Index](https://github.com/BHoM/GSA_Toolkit/blob/master/GSA_Adapter/CRUD/NextId.cs) and _Add link to robot file_.
 
 
------------------------------------------------------------------------------------------------------------
+## Implementation
 
-# X. Set up a repo without using the template (_NOT RECOMMENDED_)
-
-
-## Set up a new visual studio solution
-* The name of the visual studio **solution** and also the repository should be 'SoftwareName'_Toolkit. 
-* For the general case this solution will contain one or two **projects**:
-  * 'SoftwareName'_Adapter - Main project that will contain all methods for communication with the software.
-  * 'SoftwareName'_Engine - Optional project to host helper methods not requiring any connection with the application. Could be thing as converters and queries to get out specific information required for the software.
-
-## Content of the projects:
-
-### Adapter project
-The _Adapter project should have the following folder and file structure (Example from the GSA_Adapter):
-[[/images/Filestructure GSA_Adapter.PNG]]
-
-All files in this project should be part of a partial class called 'SoftwareName'Adapter. The main file .cs in the project called the same thing should be inheriting from the `BHoMAdapter`. The namespace used should be `BH.Adapter.'SoftwareName'` (Example from gsa adapter):
-
-```
-namespace BH.Adapter.GSA
-{
-    public partial class GSAAdapter : BHoMAdapter
-    {
-         //Basic code for the adapter constructor, local fields and properties in this file
-    }
-}
-
-```
-### Engine project
-
-The engine project should follow the guidlines outlined here: [the Engine](BH.Engine-%E2%80%90-Create-New-Algorithms)
-
-Namespace for this repo should be `BH.Engine.'SoftwareName'`
-
-# Implementing the methods
-
-## Core methods
+### Core methods
 
 The BHoMAdapter has two abstract method needed to be implemented by each adapter:
 * Create
 * Read
 
-### Create
+#### Create
 
 As the name suggests this is the method responsible for creating the objects in the software. The methods for creating objects should sit in the .cs file called Create in the CRUD folder and be part of the same partial class as the main adapter as well as under the same namespace:
 
-```
+```cs
 namespace BH.Adapter.GSA
 {
     public partial class GSAAdapter
@@ -137,11 +116,11 @@ If com calls are required for the conversion, the conversion should generally be
  
 See the [GSA_Toolkit](https://github.com/BHoM/GSA_Toolkit) for an example of the former and the [Robot_Toolkit](https://github.com/BHoM/Robot_Toolkit) for an example of the latter.
 
-### Read
+#### Read
 
 The read method is responsible for returning all objects of an specific type. The methods for reading objects should sit in the .cs file called Read in the CRUD folder and be part of the same partial class as the main adapter as well as under the same namespace:
 
-```
+```cs
 namespace BH.Adapter.GSA
 {
     public partial class GSAAdapter
@@ -156,7 +135,7 @@ namespace BH.Adapter.GSA
 
 The general implementation for this is to use the overrided read method as a dispatcher depending on the type that then calls the correct read method depending on the requested type. See [GSA_Toolkit](https://github.com/BHoM/GSA_Toolkit) and [Robot_Toolkit](https://github.com/BHoM/Robot_Toolkit) 
 
-## Utilising the helper methods in the BHoMAdapter
+### Utilising the helper methods in the BHoMAdapter
 
 A lot of functionality for Pushing as well as Pulling objects from a software has been implemented as helper methods in the BHoMAdapter base class. Some functionality implemented that can be utilised are:
 * Merging objects deemed to be the same
@@ -179,7 +158,7 @@ Then the following method needs to be implemented:
 
 For the example case of the bar, where we want to first push nodes and section properties this could be implemented as (a slightly more general implementation for several types will be given lower down):
 
-```
+```cs
 namespace BH.Adapter.GSA
 {
     public partial class GSAAdapter 
@@ -212,14 +191,14 @@ The BHoMAdapter is if set up to do so, making use of [IEqualityComparers](https:
 
 To make use of these comparers and get the BHoMAdapter to merge for example nodes that are in the same position one need to make sure two settings in the Config are set:
 
-```
+```cs
             Config.MergeWithComparer = true;
             Config.ProcessInMemory = false;
 ```
 
 On top of this You will need to override the method called `Comparer<T>()`. For the example of merging nodes based on the position an implementation of this method could look like:
 
-```
+```cs
 namespace BH.Adapter.GSA
 {
     public partial class GSAAdapter
@@ -248,3 +227,39 @@ If merging has been implemented according to the above, the method called Update
 
 ### Applying software specific id
 The adapter has a mechanism in place to apply an software specific Id to the objects being pushed. 
+
+<br/><br/>
+<br/><br/>
+-----------------------------------------------------------------------------------------------------------
+> ## Additional note: set up a repo without using the template (not recommended)
+>
+> ### Set up a new visual studio solution
+> * The name of the visual studio **solution** and also the repository should be 'SoftwareName'_Toolkit. 
+> * For the general case this solution will contain one or two **projects**:
+> * 'SoftwareName'_Adapter - Main project that will contain all methods for communication with the software.
+> * 'SoftwareName'_Engine - Optional project to host helper methods not requiring any connection with the application. 
+> Could be thing as converters and queries to get out specific information required for the software.
+> 
+> ### Content of the projects
+>
+> #### Adapter project
+> The _Adapter project should have the following folder and file structure (Example from the GSA_Adapter):
+> <img src="https://user-images.githubusercontent.com/6352844/66329918-4741c600-e927-11e9-9d30-a5f828669c4c.png" width=200>
+> 
+> All files in this project should be part of a partial class called 'SoftwareName'Adapter. The main file .cs in the project called the same thing should be inheriting from the `BHoMAdapter`. The namespace used should be `BH.Adapter.'SoftwareName'` (Example from gsa adapter):
+>
+> ```cs
+> namespace BH.Adapter.GSA
+> {
+>     public partial class GSAAdapter : BHoMAdapter
+>     {
+>         //Basic code for the adapter constructor, local fields and properties in this file
+>     }
+> }
+> 
+> ```
+> #### Engine project
+> 
+> The engine project should follow the guidlines outlined here: [the Engine](BH.Engine-%E2%80%90-Create-New-Algorithms)
+> 
+> Namespace for this repo should be `BH.Engine.'SoftwareName'`
