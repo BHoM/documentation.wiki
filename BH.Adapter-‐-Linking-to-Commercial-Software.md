@@ -3,13 +3,15 @@
 The steps below are to create a new **Toolkit**.
 
 A Toolkit is a Visual Studio solution that can contain one or more of the following:
-- A BHoM_Adapter implementation, that allows to implement the Push and Pull to/from your chosen local software.
-- A BHoM_Engine implementation, that will contain the Engine methods specific to your Toolkit.
-- A BHoM_oM implementation, that will contain any oM class specific to your Toolkit.
+- A BHoM_Adapter project, that allows to implement the Push and Pull to/from your chosen local software.
+- A BHoM_Engine project, that should contain the Engine methods specific to your Toolkit.
+- A BHoM_oM project, that should contain any oM class (types) specific to your Toolkit.
 
-In order to implement a new Toolkit, you can use the Toolkit Template that does all the scaffolding for you: [create an new Toolkit using the BHoM Toolkit Template](https://github.com/BHoM/documentation/wiki/BH.Adapter-%E2%80%90-Linking-to-Commercial-Software/_edit#create-a-new-software-toolkit-using-the-bhom-toolkit-template).
+In order to implement a new Toolkit, we prepared a Toolkit Template that does all the scaffolding for you: [create an new Toolkit using the BHoM Toolkit Template](https://github.com/BHoM/documentation/wiki/BH.Adapter-%E2%80%90-Linking-to-Commercial-Software/_edit#create-a-new-software-toolkit-using-the-bhom-toolkit-template).
 
-Once that is done, you only need to [implement the Adapter](https://github.com/BHoM/documentation/wiki/BH.Adapter-%E2%80%90-Linking-to-Commercial-Software/_edit#implement-the-adapter).
+Once you have created the Visual Studio solution using the template, you only need to [implement the Adapter](https://github.com/BHoM/documentation/wiki/BH.Adapter-%E2%80%90-Linking-to-Commercial-Software/_edit#implement-the-adapter), and any Engine method and/or oM class that the Adapter should be using.
+
+Let's get started!
 
 # Create a new software Toolkit using the BHoM Toolkit Template
 
