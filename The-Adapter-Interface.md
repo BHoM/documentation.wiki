@@ -1,6 +1,6 @@
 Below you will find the theory about the **BHoM Adapter**.
 
-To attach a new software to the BHoM framework, you can have a look at our [guide to build a **BHoM Toolkit**](BH.Adapter-%E2%80%90-Linking-to-Commercial-Software).
+To attach a new software to the BHoM framework, you can have a look at our [guide to build a **BHoM Toolkit**](The-BHoM-Toolkit).
 
 <!-- Start Document Outline -->
 
