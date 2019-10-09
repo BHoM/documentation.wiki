@@ -26,15 +26,18 @@ Reboot Visual Studio.
 
 0. Open Visual Studio. Do File --> New Project and search for "BHoM". Select the template "BHoM Toolkit Template".
 
-1. If Visual Studio displays the checkbox "_Place solution and project in the same directory_" (VS version 2019 onwards), select it. 
+1. If Visual Studio displays the checkbox "_Place solution and project in the same directory_" (VS version 2019 onwards), select it:
 
-   (For all other VS versions, just make sure that the checkbox "Create directory for solution" is ticked). 
+   ![image](https://user-images.githubusercontent.com/6352844/66499525-e7c6f000-eab7-11e9-98da-bd5b82c0b2c4.png)
+
+   
+   (For all other VS versions, just make sure that the checkbox ["Create directory for solution" is ticked](https://user-images.githubusercontent.com/6352844/66499935-a256f280-eab8-11e9-8378-4fae4acf6793.png)))
 
 2. Specify your "SoftwareName" as the name of the solution. [PascalCase](https://en.wiktionary.org/wiki/Pascal_case), no spaces.
 
 3. As parent root folder, specify the folder where you keep all other BHoM repos (generally, your GitHub folder `C:\Users\userName\GitHub\`). 
 
-4. Select "Create" to create the new Toolkit solution.
+4. Confirm to create the new Toolkit solution.
 
 This will result in a folder under your GitHub folder, such as `...\GitHub\SoftwareName`, with the template code inside, and the solution will open in Visual Studio.
 
