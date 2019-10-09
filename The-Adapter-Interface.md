@@ -38,7 +38,7 @@ More exactly, the Adapter takes care of the translation between a specific softw
 
 The [BHoM_Adapter](https://github.com/BHoM/BHoM_Adapter) is yet another repository containing a Visual Studio solution, with one main Project called `BHoM_Adapter`.
 
-![](bhom_Adapter-sln.png)
+![image](https://user-images.githubusercontent.com/6352844/66472698-b6353100-ea85-11e9-8f4a-bbc9cc7abea3.png)
 
 This project takes care of the **backing actions** needed to link a software to another software. It's the core communication interface that the BHoM exposes to allow for information interchange between different software packages.
 
@@ -65,8 +65,7 @@ The Public Adapter Methods correspond to the front-end methods available to the 
 
 For example, in Grasshopper, there will be a component representing each of the adapter method, so as in Dynamo; in the same way, in Excel you will find formulas corresponding to these methods. To see them in their UI context, taking the example of Grasshopper, you can find these methods in the *Adapter* subcategory:
 
-![](GH-adapterMethods.png)
-
+![image](https://user-images.githubusercontent.com/6352844/66472723-c4834d00-ea85-11e9-898c-a2345a2c09bf.png)
 
 So what are the Public Adapter Methods? 
 
