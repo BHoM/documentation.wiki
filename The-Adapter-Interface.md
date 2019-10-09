@@ -6,22 +6,26 @@ To attach a new software to the BHoM framework, you can have a look at our [guid
 
 * [Main Concepts](#main-concepts)
 	* [What is an adapter?](#what-is-an-adapter)
-	* [Adapters and Toolkits](#adapters-and-toolkits)
 	* [The Adapter Interface](#the-adapter-interface)
-	* [Adapter methods](#adapter-methods)
-		* [Adapter methods description](#adapter-methods-description)
-			* [Execute](#execute)
-			* [Delete](#delete)
-			* [UpdateProperty](#updateproperty)
-			* [Pull](#pull)
-			* [Push](#push)
-		* [The Methods You Actually Have to Implement](#the-methods-you-actually-have-to-implement)
-* [Advanced concepts](#advanced-concepts)
-	* [Adapter actions](#adapter-actions)
-	* [Data Tags](#data-tags)
-	* [Queries](#queries)
-	* [Config](#config)
+	* [Your Toolkits' Adapter extends the base BHoM_Adapter](#your-toolkits-adapter-extends-the-base-bhom_adapter)
+	* [Adapter actions (Public Adapter methods)](#adapter-actions-public-adapter-methods)
+	* [Adapter actions simple description](#adapter-actions-simple-description)
+	* [The Core Adapter Methods](#the-core-adapter-methods)
+* [Advanced BHoM_Adapter topics](#advanced-bhom_adapter-topics)
+	* [Public Adapter Methods - advanced parameters description](#public-adapter-methods---advanced-parameters)
+		* [Requests](#requests)
+		* [Config](#config)
+		* [Data Tags](#data-tags)
+	* [How the Public Adapter Methods work](#how-the-public-adapter-methods-work)
+		* [Execute](#execute)
+		* [Delete](#delete)
+		* [UpdateProperty](#updateproperty)
+		* [Pull](#pull)
+		* [Push](#push)
+	* [The CRUD paradigm](#the-crud-paradigm)
+	* [Adapter actions: description in terms of CRUD](#adapter-actions-description-in-terms-of-crud)
 * [How to Create Your Own Adapter?](#how-to-create-your-own-adapter)
+* [Notes](#notes)
 
 <!-- End Document Outline -->
 
@@ -57,17 +61,19 @@ A Toolkit can be seen as the *a concrete implementation of the BHoM_Adapter*, me
 You can read more on the Toolkit [here](The-BHoM-Toolkit).
 
 
-## Public Adapter methods
+## Adapter actions (Public Adapter methods)
  
-First and foremost feature of the BHoM_Adapter are the *Public Adapter methods*. Those methods are first defined in the `BHoMAdapter.cs` file.
+First and foremost feature of the BHoM_Adapter are the its **Adapter Actions**, or *Public Adapter methods*. Those methods are first defined in the `BHoMAdapter.cs` file.
 
-The Public Adapter Methods correspond to the front-end methods available to the end-user to connect BHoM with any external software. 
+The Actions correspond to the front-end methods available to the end-user to connect BHoM with any external software. 
 
-For example, in Grasshopper, there will be a component representing each of the adapter method, so as in Dynamo; in the same way, in Excel you will find formulas corresponding to these methods. To see them in their UI context, taking the example of Grasshopper, you can find these methods in the *Adapter* subcategory:
+For example, in Grasshopper, there will be a component representing each action, so as in Dynamo; in the same way, in Excel you will find formulas corresponding to these methods. To see them in their UI context, taking the example of Grasshopper, you can find these methods in the *Adapter* subcategory:
 
 ![image](https://user-images.githubusercontent.com/6352844/66472723-c4834d00-ea85-11e9-898c-a2345a2c09bf.png)
 
-So what are the Public Adapter Methods? 
+So what are the Adapter actions?
+
+## Adapter actions simple description
 
 They are actually an advanced concept, of which for now you just need to know the existence and some general things. Let's have a first overview of them all:
 
@@ -79,53 +85,16 @@ They are actually an advanced concept, of which for now you just need to know th
 
 An important thing to notice and understand – as you might have guessed from their description – is that **these methods take care of basic, fundamental things, like ID assignment, avoiding object duplication, distinguishing which object needs updating versus replacing, etc.** 
 
-> **Side note: why have we chosen this strategy? Why using 5 different methods, and not something simpler, like "Export" and "Import"?**
->
-> We have tailored the Public Adapter Methods to balance two competing aspects:
-> 1) Maximise code scalability[^1];
-> 2) Maximise ease of use.
-> 
-> To know more, just keep reading.
 
 
-Let's have a look at the Public Adapter Methods in their code context. The following is an excerpt of the `BHoMAdapter.cs` file contained in the "BHoM_Adapter" project.
 
- ```c#
-namespace BH.Adapter
-{
-    public abstract partial class BHoMAdapter 
-    {
-        ...
 
-        /***************************************************/
-        /**** Public Adapter Methods                    ****/
-        /***************************************************/
 
-        public virtual List<IObject> Push(IEnumerable<IObject> objects, string tag = "", Dictionary<string, object> config = null) {...}
 
-        public virtual IEnumerable<object> Pull(IQuery query, Dictionary<string, object> config = null) {...}
+The following is an excerpt of the `BHoMAdapter.cs` file contained in the "BHoM_Adapter" project.
 
-        public virtual int UpdateProperty(FilterQuery filter, string property, object newValue, Dictionary<string, object> config = null) {...}
-
-        public virtual int Delete(FilterQuery filter, Dictionary<string, object> config = null) {...}
-
-        public virtual bool Execute(string command, Dictionary<string, object> parameters = null, Dictionary<string, object> config = null) {...}
-
-        /***************************************************/
-
-        ....
-    }
-}
-```  
 
 The Public Adapter Methods have been designed to be as useful and flexible as they can possibly be. Their definition has been *abstracted* as much as possible, so *they can be validly applied across any kind of implementation*, with a minimum required effort. If you need to, you can also *override* them.
-
-> **Side note: overriding the Public Adapter Methods**
->
-> If you *need to* re-implement one or more of the adapter methods for some specific reason, you are always able to do so.  
-That is because all those methods are [defined as `virtual`](https://docs.microsoft.com/en-us/dotnet/csharp/language-reference/keywords/virtual), so [you can `override` them](https://docs.microsoft.com/en-us/dotnet/csharp/language-reference/keywords/override).  
-> 
-> This might be required only in very particular cases.
 
 This means that when you want to contribute to the BHoM and create a new software connection, **you will not need to implement the Public Adapter Methods**, at least in most of the cases.
 
@@ -133,20 +102,31 @@ So what is it that you need to implement?
 
 The answer is: the so called ***Core** Adapter Methods*.
 
+> **Additional note: overriding the Public Adapter Methods**
+>
+> If you *need to* re-implement one or more of the adapter methods for some specific reason, you are always able to do so.  
+That is because all those methods are [defined as `virtual`](https://docs.microsoft.com/en-us/dotnet/csharp/language-reference/keywords/virtual), so [you can `override` them](https://docs.microsoft.com/en-us/dotnet/csharp/language-reference/keywords/override).  
+> 
+> This might be required only in very particular cases.
 
-## Introducing the *Core Adapter Methods*
+> **Additional note: why have we chosen the "Adapter Actions" strategy? Why using 5 different methods, and not something simpler, like "Export" and "Import"?**
+>
+> We have tailored the Public Adapter Methods to balance two competing aspects:
+> 1) Maximise code scalability[^1];
+> 2) Maximise ease of use.
+> 
+> You will find more information in the advanced parts of the wiki below.
 
-At the cost of repetition, it's important to understand that **<u>Public</u> Adapter Methods** introduced above, i.e. the `Push`, `Pull`, `UpdateProperty`, etc., are ready to be used for any new software connection you might want to implement. 
- 
 
- *(The only exception is the `Execute` method, which in general is too software-specific and needs a ad-hoc implementation, but in most cases it might just not be needed. That's not important now. Further explanation of the Public Adapter Methods is left as an advanced topic for later on in this wiki page.)* 
+## The *Core Adapter Methods*
 
-As we said, the <u>Public</u> Adapter Methods take care of all the background mechanisms that involve object IDs, object duplication checking, etc.
+Again, remember that the Adapter Actions introduced above (i.e. the `Push`, `Pull`, etc.) are ready to be used for any new software connection you might want to implement. 
 
-The point we need to make here then becomes:
-**all the work of ID checking, duplication checking, replacing, etc. is already done for you!** 
+> *(The only exception is the `Execute` method, which in general is too software-specific and needs a ad-hoc implementation, but in most cases it might just not be needed. That's not important here. Further explanation can be found in a later section.)* 
 
-This way you can care about only the part related to the specific software you want to connect - basically, you don't need to now much more than that specific software's API. **You can focus on *what makes your implementation of the BHoM_Adapter unique* instead of worrying about all the background operations**.
+This means that **the ID assignment, duplication checking, replacing/updating, etc. will be done for you** when using the Adapter Actions. You can focus on the part related to the specific software you want to connect - basically, you don't need to now much more than that specific software's API.
+
+*You can focus on what makes your implementation of the BHoM_Adapter unique instead of worrying about all the background operations*.
 
 Introducing the **<u>Core</u> Adapter Methods**. These methods are what make *your implementation of the BHoM_Adapter* unique. For example, any COM call (calls to the Software API) go in those methods. When you develop or newly implement a software connection, you will mostly write your code in the Core Adapter methods.
 
@@ -161,19 +141,21 @@ This is why you should now head to the Wiki page dedicated to the Toolkits. You 
 > 
 > The rest of the topics on this page can be considered advanced, and skipped by people who wish to quickly get their hands on the BHoM and start contributing. You can always read on later when you have doubts.  
 > 
-> Make sure that you <u>have read the wiki of the Toolkits before proceeding</u>.
+> You can safely go to <u>[the **Toolkit** wiki page](https://github.com/BHoM/documentation/wiki/The-BHoM-Toolkit)</u>.
 
 
-# Intermediate BHoM_Adapter topics
+# Advanced BHoM_Adapter topics
 
-> **Note: intermediate topics**  
-> The following part takes for granted that you know what a **Toolkit** is and have read the Wiki page that illustrates them.
+> **Advanced topics**  
+> The following part takes for granted that you have an understanding of what a **Toolkit** is.
 >
-> Before proceeding, be sure you have read that!
+> Before proceeding, have a look at <u>[the **Toolkit** wiki page](https://github.com/BHoM/documentation/wiki/The-BHoM-Toolkit)</u>.
 
 
-## Public Adapter Methods - parameters description
-Let's observe the code of the Public Adapter Methods again: 
+## Public Adapter Methods - advanced parameters
+
+As we said, to each Adapter Action corresponds a *Public Adapter Method*. Let's have a look at them in their context.
+
  ```c#
 namespace BH.Adapter
 {
@@ -187,11 +169,11 @@ namespace BH.Adapter
 
         public virtual List<IObject> Push(IEnumerable<IObject> objects, string tag = "", Dictionary<string, object> config = null) {...}
 
-        public virtual IEnumerable<object> Pull(IQuery query, Dictionary<string, object> config = null) {...}
+        public virtual IEnumerable<object> Pull(IRequest request, Dictionary<string, object> config = null) {...}
 
-        public virtual int UpdateProperty(FilterQuery filter, string property, object newValue, Dictionary<string, object> config = null) {...}
+        public virtual int UpdateProperty(FilterRequest filter, string property, object newValue, Dictionary<string, object> config = null) {...}
 
-        public virtual int Delete(FilterQuery filter, Dictionary<string, object> config = null) {...}
+        public virtual int Delete(FilterRequest filter, Dictionary<string, object> config = null) {...}
 
         public virtual bool Execute(string command, Dictionary<string, object> parameters = null, Dictionary<string, object> config = null) {...}
 
@@ -206,9 +188,20 @@ As it can be noted, all Public Adapter Method take some kind of input parameter.
 
 Some of those parameters are quite self-explanatory. For example, the `Push` method takes a `IEnumerable<IObject> objects`, representing the object you want to push. The `Execute` method takes a `string` called `command` representing the command to be executed.
 
-That leaves us with some other parameters that need an explanation: The **Data Tags** (`string tag`) the **Queries** (`IQuery` and `FilterQuery`) and the **Config** (`Dictionary<string, object> config`). We will now go through them.
+That leaves us with some other parameters that need an explanation: the **Requests** (`IRequest` and `FilterRequest`), the **Config** (`Dictionary<string, object> config`) and the **Data Tags** (`string tag`). We will now go through them.
 
-## Data Tags
+### Requests
+
+Requests (formerly called Queries) are used to define the results you want to receive from the external software. Those can range from simple filters to define the object you want to be sent, to elaborated ones where you are asking the external tool to run a series of complex data manipulation and calculation before sending you the result. For those that use Mongo already, you might have noticed how much faster and convenient it is to let the database do the work for you instead doing that in Grasshopper. It also speeds up the data transfer in cases where the result is small in bytes but involves a lot of data to be calculated.
+
+For most of the adapters though, the queries will probably be kept to their simplest form: The filter query. The most common one will probably be the one where you want to select all the object of a specific type and with a given tag.
+
+
+### Config
+
+The config parameters are there in case your adapter provides extra options to the user. Most of the adapters will probably not need this so this is an optional parameter by default.
+
+### Data Tags
 
 When objects are pushed, it is important to have a way to know which objects they are replacing (if any). If the number of objects changes between pushes, you cannot rely on unique identifiers or other solutions that match the objects one-to-one. The problem is especially clear when you are pushing less objects than the last push. Attaching a unique tag to all the objects being pushed as a group is a lightweight and flexible way to find those objects later. For those using D3.js, it is equivalent to attaching a class to html elements. For those using Mongo or Flux, this is similar to the concept of key. 
 
@@ -217,24 +210,6 @@ Keep in mind that some objects might end up with multiple tags. For example, if 
 At the moment, each external software will likely require a different solution to attach those tags to the objects. If the software doesn't provide any solution to group objects or tag them, most of them provide a _Name_ that can be used to save both the BHoM name of the object followed by the tags. The convention we are using for that is "Name __Tags__:tag1_/_tag2_/_tag3" for an object that has 3 tags attached to it. This is obviously a bit of a hack and will be replaced by a more permanent solution when databases (i.e. Mongo) become more mainstream as a workflow. Tags will then be stored on a database along with other relevant information such as object's history every time an object is being pushed to any adapter.  
 
 
-## Queries
-
-Queries are used to define the results you want to receive from the external software. Those can range from simple filters to define the object you want to be sent, to elaborated ones where you are asking the external tool to run a series of complex data manipulation and calculation before sending you the result. For those that use Mongo already, you might have noticed how much faster and convenient it is to let the database do the work for you instead doing that in Grasshopper. It also speeds up the data transfer in cases where the result is small in bytes but involves a lot of data to be calculated.
-
-For most of the adapters though, the queries will probably be kept to their simplest form: The filter query. The most common one will probably be the one where you want to select all the object of a specific type and with a given tag.
-
-
-## Config
-
-The config parameters are there in case your adapter provides extra options to the user. Most of the adapters will probably not need this so this is an optional parameter by default.
-
-
-
-# Advanced BHoM_Adapter topics
-
-> **Note: advanced topics**  
-> The adapter is by far the most complex part of the whole BHoM framework.  
-For the average contributors, it will be enough to know the previous topics; the following parts can be left to more advanced programmers. 
 
 ## How the Public Adapter Methods work
 
@@ -242,7 +217,7 @@ Now that we have covered all the basics, we can go in more detail for all of the
 
 ### Execute
 
-The execute method is defined as follows:
+The Execute action is the simplest to explain. It is defined as follows:
 
 ```c#
 bool Execute(string command, Dictionary<string, object> parameters = null, Dictionary<string, string> config = null);
@@ -255,9 +230,9 @@ The method returns _true_ if the command was executed successfully.
 
 ### Delete
 
-The delete method is defined as follows:
+The Delete action is defined as follows:
 ```c#
-int Delete(FilterQuery filter, Dictionary<string, string> config = null);
+int Delete(FilterRequest filter, Dictionary<string, string> config = null);
 ```
 
 This method deletes every object that matches the filter. As discuss earlier, a frequent filter will be the type of object (i.e. BHoM object class) and the tag used to push it. Keep in mind that an object with multiple tags on it will only see that tag removed from it but will not be deleted until the tag provided by the filter is the only one on the object. This guaranties that elements created by other people/teams will not be damaged by your delete.
@@ -267,9 +242,9 @@ The method return the number of elements that have been deleted.
 
 ### UpdateProperty
 
-The update method is defined as follows:
+The UpdateProperty action is defined as follows:
 ```c#
-int UpdateProperty(FilterQuery filter, string property, object newValue, Dictionary<string, string> config = null);
+int UpdateProperty(FilterRequest filter, string property, object newValue, Dictionary<string, string> config = null);
 ```
 
 This method allows to modify existing objects by changing one of their property. The filter is used to define the objects that will be updated similarly to the filter used in _Delete_. The _property_ parameter corresponds to the name of the property the user wants to modify on all the objects matching the filter. Finally, the _newValue_ parameter is defining the new value that needs to be assigned to the corresponding property on all those objects.
@@ -295,19 +270,19 @@ The UpdateProperty method returns the number of objects that have been updated s
 
 ### Pull
 
-The pull method is defined as follows:
+The Pull action is defined as follows:
 ```c#
 IEnumerable<object> Pull(IQuery query, Dictionary<string, string> config = null);
 ```
 
-This method provides a way to query objects from the external software. As discussed in the section on Queries, the query can be quite complex although it will generally be a simple `FilterQuery`. For the case of complex queries that need to be executed batched together without returning intermediate results, you can also use a `BatchQuery`. The obvious user case is when the adapter is providing a link to a database such as Mongo. For example you could ask Mongo to select a group of objects matching a specific filter, extract a specific property out of each of them and then return the average value of that property. For those implementing adapters, don't panic, we don't expect you to provide more than the basic pull of object matching a filter for type and tag.
+This method provides a way to query objects from the external software. As discussed in the section on Queries, the query can be quite complex although it will generally be a simple `FilterRequest`. For the case of complex queries that need to be executed batched together without returning intermediate results, you can also use a `BatchQuery`. The obvious user case is when the adapter is providing a link to a database such as Mongo. For example you could ask Mongo to select a group of objects matching a specific filter, extract a specific property out of each of them and then return the average value of that property. For those implementing adapters, don't panic, we don't expect you to provide more than the basic pull of object matching a filter for type and tag.
 
 The method returns the list of objects generated by the query. Those objects could be BHoM object but could also be a list of property values that are not necessarily BHoM object (such as strings, numbers,...).
 
 
 ### Push
 
-The push method is defined as follows:
+The Push action is defined as follows:
 ```c#
 List<IObject> Push(IEnumerable<IObject> objects, string tag = "", Dictionary<string, string> config = null);
 ```
@@ -338,7 +313,7 @@ In practice, things are a bit more complicated since we also need to take care o
 
 
 
-## In-depth: the CRUD paradigm
+## The CRUD paradigm
 
 There is a whole series of issues that the BHoM takes care of behind the curtains. For example, the BHoM checks for whether an object has been created already in the connected software, for ID duplication, if a certain action is allowed, etc.
 
@@ -366,20 +341,25 @@ This is why we settled for the current intermediate solution, which we will furt
 This is what we used in an earlier version of the BHoM, the 1.0.  
 While this might be sufficient in a lot of cases, and might simplify the overall code structure quite a lot, it doesn't always leave the user with enough control on what is going on, so we opted for the current solution.
 
-## Adapter actions
+## Adapter actions: description in terms of CRUD
+
+ * **Push**: this covers both Create and Replace. If objects don't exist yet, they are created, if they do, they are being replaced. It will also handle the case where the number of objects changes between pushes. This is by far the most complicated operation so it will be presented in more details later.
+ 
+* **Pull**: This is essentially a simple call to _Read_ and that grab all the objects corresponding to a query (`IRequest`). There is some additional logic related to technicalities, for instance how we deal with different IRequests and different object types (IBHoMObject vs IObjects vs IResults, etc).
+
+* **Move**: Move performs a Pull and then a Push. It's greatly helpful in converting a model from a software to another without having to load all the data in the UI (i.e., doing separately a Pull and then a Push), which would prove too computationally heavy for larger models.
+
+* **UpdateProperty**: Instead of replacing/modifying entire objects, this will update one of their property with a new value. This is not much used, but it can be useful to override only the minimum required amount of information from the objects.
 
 
- **Push**: this covers both Create and Replace. If objects don't exist yet, they are created, if they do, they are being replaced. It will also handle the case where the number of objects changes between pushes. This is by far the most complicated operation so it will be presented in more details later.
-* **Pull**: This is equivalent to _Read_ and simply grab all the objects corresponding to a query.
-* **UpdateProperty**: Instead of replacing/modifying entire objects, this will update one of their property with a new value.
-* **Delete**: This will delete all the objects that match a specific filter.
+* **Delete**: This will delete all the objects that match a specific filter. It is essentially a call to Delete.
 * **Execute**: This is used to ask the external software to execute a specific command such as _Run_.
 
 
 
 # How to Create Your Own Adapter?
 
-In order to simplify the task of creating a new adapter we provide a template that you can use to give you a solid starting point. You can find more information about [here](BH.Adapter-%E2%80%90-Linking-to-Commercial-Software).
+In order to simplify the task of creating a new adapter we provide a template that you can use to give you a solid starting point. You can find more information on our [guide to build a **BHoM Toolkit**](The-BHoM-Toolkit).
 
 # Notes
 
