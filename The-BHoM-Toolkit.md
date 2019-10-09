@@ -30,7 +30,7 @@ Reboot Visual Studio.
 
    (For all other VS versions, just make sure that the checkbox "Create directory for solution" is ticked). 
 
-2. Specify your "SoftwareName" as the name of the solution. CamelCase, no spaces.
+2. Specify your "SoftwareName" as the name of the solution. [PascalCase](https://en.wiktionary.org/wiki/Pascal_case), no spaces.
 
 3. As parent root folder, specify the folder where you keep all other BHoM repos (generally, your GitHub folder `C:\Users\userName\GitHub\`). 
 
