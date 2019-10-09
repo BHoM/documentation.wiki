@@ -194,9 +194,7 @@ That leaves us with some other parameters that need an explanation: the **Reques
 
 Requests (formerly called Queries) are used to define the results you want to receive from the external software. 
 
-The Request will generally be a simple filtering request, that basically filters out by object type (an example is the `FilterRequest`).
-
-https://github.com/BHoM/BHoM/blob/51113dbafd41c1afa11916ce98348641bae884ab/Data_oM/Requests/FilterRequest.cs#L28-L41
+The Request will most commonly be a simple filtering request, that basically filters out by object type. An example of this is the [`FilterRequest`](https://github.com/BHoM/BHoM/blob/51113dbafd41c1afa11916ce98348641bae884ab/Data_oM/Requests/FilterRequest.cs#L28-L41).
 
 This kind of Request contains a Tag field and a Type field. It means that if any match is found between objects that have the same Tag or Type specified in the Request, the Pull will return those objects.
 
@@ -204,7 +202,7 @@ In general, however, Requests can range from simple filters to define the object
 
 > **Additional note: batch requests**
 >
-For the case of complex queries that need to be executed batched together without returning intermediate results, you can use a `BatchRequest`. 
+> For the case of complex queries that need to be executed batched together without returning intermediate results, you can use a `BatchRequest`. 
 
 > **Additional note: Mongo requests**
 > 
