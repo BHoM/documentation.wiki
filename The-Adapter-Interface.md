@@ -12,7 +12,7 @@ To attach a new software to the BHoM framework, you can have a look at our [guid
 	* [Adapter actions simple description](#adapter-actions-simple-description)
 	* [The Core Adapter Methods](#the-core-adapter-methods)
 * [Advanced BHoM_Adapter topics](#advanced-bhom_adapter-topics)
-	* [Public Adapter Methods - advanced parameters description](#public-adapter-methods---advanced-parameters)
+	* [Public Adapter Methods - advanced parameters](#public-adapter-methods---advanced-parameters)
 		* [Requests](#requests)
 		* [Config](#config)
 		* [Data Tags](#data-tags)
