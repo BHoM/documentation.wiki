@@ -47,16 +47,14 @@ It's important to keep in mind that the **BHoM_Adapter should be seen as the *ba
 This is because when you actually want to implement a new software connection, or work on an existing one, you will have to create and work not on the BHoM_Adapter, but on a specific **Toolkit**.
 
 
-## Adapters and Toolkits
-At the cost of repetition, one important aspect needs to be understood here:
+## Your Toolkits' Adapter extends the base BHoM_Adapter
+This important aspect needs to be understood here:
 
-> when you want to create the connection between the BHoM and another software, you will have to create what is called a **Toolkit**.  
+> when you want to create the connection between the BHoM and another software, you will have to create what is called a **Toolkit**. A **Toolkit** is yet another repository that contains a Visual Studio solution. **A Toolkit is backed by (meaning that it contains, or better, *extends*) the BHoM_Adapter**. 
 
-A **Toolkit** is yet another repository that contains a Visual Studio solution. What you need to know now is that **a Toolkit is backed by (meaning that it contains, or better, *extends*) the BHoM_Adapter**. 
+A Toolkit can be seen as the *a concrete implementation of the BHoM_Adapter*, meaning that it's the piece of code that actually implements the connection between different software.
 
-A Toolkit can be seen as the *the actual implementation of the BHoM_Adapter*, meaning that it's the piece of code that actually implements the connection between different software.
-
-We will go through Toolkits more in detail later on.
+You can read more on the Toolkit [here](The-BHoM-Toolkit).
 
 
 ## Public Adapter methods
