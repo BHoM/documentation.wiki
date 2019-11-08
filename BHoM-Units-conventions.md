@@ -7,16 +7,12 @@ The BHoM framework strives to adhere as much as possible to the conventions of t
 
 When some units (derived or not) are not explicitly covered by this Wiki page, it is generally safe to assume that measures expressed in SI units will not be converted by the BHoM.
 
-
-# Forces and constraints
+- Weight: kilograms [kg]
+- Length: meters [m]
+- Force: Newtons [N]
+- Moments: [N*m]
+- Stress/Pressure: [N/m²]
+- Spring constraints: [N/m]
+- Rotational constraints: [N*m/rad]
 
 For conventions on forces and constraints directions, see [this page](https://github.com/BHoM/documentation/wiki/BHoM-Structural-Conventions).
-
-## Forces
-All forces in the BHoM are in SI units. That is:
-- Newtons [N] for forces
-- Newton meters [Nm] for moments
-
-## Constraints
-- Spring constraints are in [N/m].
-- Rotational constraints are in [Nm/rad].
