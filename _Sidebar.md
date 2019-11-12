@@ -39,9 +39,9 @@
 [**Changelog**](Changelog)  
 [**Releases and Versioning**](https://github.com/BHoM/documentation/wiki/Releases-and-Versioning)
 
-- _Continuous Integration_:
-[**Introduction**](Continuous-Integration)
-[**Check-Core**](Check-Core)
+- _Continuous Integration_:   
+[**Introduction**](Continuous-Integration)            
+[**Check-Core**](Check-Core)        
 
 - _Further Reading_:   
 [**FAQ**](FAQ)            
