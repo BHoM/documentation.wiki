@@ -41,6 +41,7 @@
 
 - _Continuous Integration_:
 [**Introduction**](Continuous-Integration)
+[**Check-Core**](Check-Core)
 
 - _Further Reading_:   
 [**FAQ**](FAQ)            
