@@ -13,4 +13,4 @@ Check-Core will ensure that any changes to made to one of the core repositories 
 | BHoM | BHoM_Engine, BHoM_Adapter, BHoM_UI |
 | BHoM_Engine | BHoM_Adapter, BHoM_UI |
 | BHoM_Adapter | BHoM_UI |
-| BHoM_UI | Grasshopper_Toolkit, Dynamo_Toolkit, Excel_Toolkit |
+| BHoM_UI | Rhinoceros_Toolkit, Grasshopper_Toolkit, Dynamo_Toolkit, Excel_Toolkit |
