@@ -11,6 +11,8 @@ The Check-Installer check is a computationally intensive check, and will grow as
 To run the check, you need to provide a comment on your PR thread containing
  > /azp run <Your_Toolkit>.CheckInstaller  
 
-
+for example `/azp run BHoM_Engine.CheckInstaller`  
+  
+ 
 After a short period the Azure-Pipeline Bot will respond.  
 This assumes you have named the pipeline appropriately when setting it up ([see here](https://github.com/BHoM/Test_Toolkit/wiki/Adding-CI-to-a-BHoM-Repository#setting-up-the-ci---azure-devops))
