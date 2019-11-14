@@ -10,6 +10,11 @@ The aim of CI checks is to increase confidence in our code, without unduly hinde
 The pages within this section detail the CI checks we currently have operating, so that everyone can see how the checks are running and help ensure their PRs pass the checks.
 
 
+Checks currently live:
+- [Check PR Builds](https://github.com/BHoM/documentation/wiki/Check-PR-Builds)
+- [Check Core](https://github.com/BHoM/documentation/wiki/Check-Core)
+- [Check Installer](https://github.com/BHoM/documentation/wiki/Check-Installer)
+
 ***
 
-<sup>1</sup> See more notes on our approach to using and interacting with bots and automated processes as part of our [Code of Conducts](https://github.com/BHoM/BHoM/blob/master/docs/CODE_OF_CONDUCT_FOR_BOTS.md)).
+<sup>1</sup> See more notes on our approach to using and interacting with bots and automated processes as part of our [Code of Conducts](https://github.com/BHoM/BHoM/blob/master/docs/CODE_OF_CONDUCT_FOR_BOTS.md).
