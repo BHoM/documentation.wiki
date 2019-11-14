@@ -40,7 +40,8 @@
 [**Releases and Versioning**](https://github.com/BHoM/documentation/wiki/Releases-and-Versioning)
 
 - _Continuous Integration_:   
-[**Introduction**](Continuous-Integration)            
+[**Introduction**](Continuous-Integration)  
+[**Check-PR-Builds**](Check-PR-Builds)          
 [**Check-Core**](Check-Core)  
 [**Check-Installer**](Check-Installer)     
 
