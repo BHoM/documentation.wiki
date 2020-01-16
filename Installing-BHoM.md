@@ -22,7 +22,7 @@ Contributors, as well as those who need a special version of a toolkit, may need
         * Dynamo_Toolkit
         * Grasshopper_Toolkit (requires Rhinoceros_Toolkit to compile)
         * Excel_Toolkit
-    * BHoM_UI
+    * BHoM_UI (again)
 4. Using Visual Studio, build the projects in the order listed above using the `Debug` configuration. The reference [[Using Visual Studio|Using-Visual-Studio]] has some useful tips on resolving compile errors.
 
 ## Building BHoM using the Code Assistant
