@@ -36,7 +36,7 @@ e.g.
 Modify is not actually the correct term/tense now as we are immutable! But immutability is intrinsic in the strategy for the whole BHoM now so in the interest of clarity at both code and UI level Modify as a term is being used. _Answers on a postcard for a better word!_ 
 
 ### Query
-- Returns a derived property or objects or a simple boolean query 
+- Returns a derived property or objects or a simple boolean query (without modifying the information)
 - Although immutability is enforced throughout - this namespace is for any method that _would_ ___NOT___ _be_ destructive for the object being operated on.
 - Simply use the _Noun_, or _Verb_ or prefix with _Is_
 
