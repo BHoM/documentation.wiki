@@ -43,7 +43,10 @@
 [**Introduction**](Continuous-Integration)  
 [**Check-PR-Builds**](Check-PR-Builds)          
 [**Check-Core**](Check-Core)  
-[**Check-Installer**](Check-Installer)     
+[**Check-Installer**](Check-Installer)
+  - _Code Compliance_:  
+   [**HasValidCopyright**](https://github.com/BHoM/documentation/wiki/HasValidCopyright)
+   
 
 - _Further Reading_:   
 [**FAQ**](FAQ)            
