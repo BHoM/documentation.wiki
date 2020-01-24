@@ -6,6 +6,6 @@
 
 ## Details
 
-The `HasValidCopyright` check ensures that all BHoM files contain the correct copyright statement as their header.
+The `HasValidCopyright` check ensures that all BHoM files licenced under LGPL v3 contain the correct copyright statement as their header.
 
-The BHoM copyright statement can be found [here](https://github.com/BHoM/BHoM/blob/master/COPYRIGHT_HEADER.txt).
+The BHoM copyright statement for BHoM files licenced under LGPL v3 can be found [here](https://github.com/BHoM/BHoM/blob/master/COPYRIGHT_HEADER.txt).
