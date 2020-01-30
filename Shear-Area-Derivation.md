@@ -12,7 +12,7 @@ Sy for an area can be calculated for a region by its bounding curves with Greens
 which for line segments is:  
 <img src="https://user-images.githubusercontent.com/53530468/73441036-44416a00-434a-11ea-8dd1-10571d2d8905.png" width=350>
 
-And while calculating this for the entire region as line segments is easy, we want to have the regions size as a variable  
+And while calculating this for the entire region as line segments is easy, we want to have the regions size as a variable of x.  
 So we make some assumptions about the region we are evaluating.
 * Its upper edge is always on the X-axis
 * No overhangs  
