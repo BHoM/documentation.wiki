@@ -18,7 +18,7 @@ So we make some assumptions about the region we are evaluating.
 * No overhangs  
 
 i.e. its thickness at any x is defined by its lower edge,   
-achieved by using WetBlanketIntegration()   
+achieved by using `WetBlanketIntegration()`   
 Example:  
 <img src="https://user-images.githubusercontent.com/53530468/73441531-0c86f200-434b-11ea-8b04-3501f0421e6c.png" width=250>
 
