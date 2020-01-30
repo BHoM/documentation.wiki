@@ -2,7 +2,7 @@
 It is here outlined how BHoM calculates shear area for a section  
 Shear Area formula used for calculation:  
 <img src="https://user-images.githubusercontent.com/53530468/73440510-4b1bad00-4349-11ea-9385-92bebff64fde.png" width=700>  
-And A(x) is defined as all the points less than x within A. 
+And A(x) is defined as all the points less than x within the region A. 
 
 Moment of inertia is know and hence the denominator will be the focus.  
 <img src="https://user-images.githubusercontent.com/53530468/73440873-fd537480-4349-11ea-8293-e2ac97b38605.png" width=350>
