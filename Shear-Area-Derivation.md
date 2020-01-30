@@ -7,7 +7,7 @@ And A(x) is defined as all the points less than x within the region A.
 Moment of inertia is know and hence the denominator will be the focus.  
 <img src="https://user-images.githubusercontent.com/53530468/73440873-fd537480-4349-11ea-8293-e2ac97b38605.png" width=350>
 
-Sy for an area can be calculated for a region bounded by line segments with Greens Therom:  
+Sy for an area can be calculated for a region by its bounding curves with Greens Therom:  
 <img src="https://user-images.githubusercontent.com/53530468/73440925-14926200-434a-11ea-94d6-d69182c7cb17.png" width=350>  
 which for line segments is:  
 <img src="https://user-images.githubusercontent.com/53530468/73441036-44416a00-434a-11ea-8dd1-10571d2d8905.png" width=350>
