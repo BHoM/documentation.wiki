@@ -45,4 +45,4 @@ And then plug everything into the integral
 2. The integral is evaluated for the first line segment and added to the results sum
 3. The S<sub>0</sub> value for the first line segment is calculated and added to the S_0 sum
 4. step 2 and 3 repeats for every line except the last
-
+5. The squared Moment of inertia is then divided by the result
