@@ -26,7 +26,7 @@ We recommend [Visual Studio Community](https://visualstudio.microsoft.com/vs/com
 ## Mandatory _base_ repos :red_circle: 
 
 ### Main repos
-- [BHoM (object model schema)](https://github.com/BHoM/BHoM)
+- [BHoM](https://github.com/BHoM/BHoM)
 - [BHoM_Engine](https://github.com/BHoM/BHoM_Engine)
 - [BHoM_Adapter](https://github.com/BHoM/BHoM_Adapter)
 - [BHoM_UI](https://github.com/BHoM/BHoM_UI)
