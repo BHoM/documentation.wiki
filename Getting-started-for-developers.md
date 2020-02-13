@@ -12,7 +12,7 @@ We recommend [Visual Studio Community](https://visualstudio.microsoft.com/vs/com
 > Choose, clone and build the repos in the order specified below.
 >
 > Once you have built everything you need, **you must re-build BHoM_UI**.
-> This is because BHoM_UI post-build event takes care to distribute all compiled dlls in the right UI folders.
+> This is because _BHoM_UI triggers a process that distributes all compiled dlls in the right UI folders_.
 >
 > This means that _**every time you change your code and recompile a Toolkit, you have to recompile also BHoM_UI for the changes to appear in your UI of choice**_ (be it Rhino, Dynamo, others).
 
