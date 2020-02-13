@@ -1,0 +1,67 @@
+Welcome Developers! :rocket:
+
+# Building BHoM from Source
+
+Please follow the steps below:
+
+1. Use **git `clone`** (or use [GitHub desktop](https://desktop.github.com/)) to download the repositories in the list below.
+2. Use your preferred IDE to build the solutions **in the order as they appear below**. 
+We recommend [Visual Studio Community](https://visualstudio.microsoft.com/vs/community/).
+
+> ## :triangular_flag_on_post: Note: Build order :triangular_flag_on_post:
+> Choose, clone and build the repos in the order specified below.
+>
+> Once you have built everything you need, **you must re-build BHoM_UI**.
+> This is because BHoM_UI post-build event takes care to distribute all compiled dlls in the right UI folders.
+>
+> This means that _**every time you change your code and recompile a Toolkit, you have to recompile also BHoM_UI for the changes to appear in your UI of choice**_ (be it Rhino, Dynamo, others).
+
+
+> ## :beginner: Pro tip :beginner:
+>
+> To reduce rebuild iterations, you might want to [start the Debugging with your UI application attached](https://user-images.githubusercontent.com/6352844/74458548-c91ba000-4e81-11ea-9590-cf37698b911a.png). Not IDEs support this however (notably, not the Express editions of Visual Studio, but only the Community ones).
+>
+> An alternative that always work is simply [attaching to the process](https://docs.microsoft.com/en-us/visualstudio/debugger/attach-to-running-processes-with-the-visual-studio-debugger?view=vs-2019#BKMK_Attach_to_a_running_process).
+
+## Mandatory _base_ repos :red_circle: 
+
+### Main repos
+- [BHoM (object model schema)](https://github.com/BHoM/BHoM)
+- BHoM_Engine
+- BHoM_Adapter
+- BHoM_UI
+   
+### User interface(s)
+Depending on the User interface software you want to use, you might want to build the following:
+- Rhinoceros_Toolkit
+- Grasshopper_Toolkit (requires Rhinoceros_Toolkit)
+- Excel_Toolkit
+- Dynamo_Toolkit
+
+
+## Optional _base_ repos :large_blue_circle:
+These repos are sometimes used as stand-alone, and sometimes are also referenced by other repos. 
+
+You might find them useful 🚀 
+
+- [BHoM_Datasets](https://github.com/BHoM/BHoM_Datasets) - makes Datasets available (some test scripts might be using them)
+- [Socket_Toolkit](https://github.com/BHoM/Socket_Toolkit) - send messages through Sockets. Some toolkits use this.
+- [Mongo_Toolkit](https://github.com/BHoM/Mongo_Toolkit) - database connection. Some toolkits use this.
+- [Versioning_Toolkit](https://github.com/BHoM/Versioning_Toolkit) - allows retro-compatibility of components (auto upgrade to newest version).
+
+
+## Toolkits :earth_africa:
+
+Toolkits provide the connection to other software.
+
+Clone and build any toolkit you want to use!
+
+Some examples:
+
+- For FEA analysis
+   - [Robot_Toolkit](https://github.com/BHoM/Robot_Toolkit) (for students, Robot offers a free version)
+   - [GSA_Toolkit]https://github.com/BHoM/GSA_Toolkit
+   - [ETABS_Toolkit9]https://github.com/BHoM/ETABS_Toolkit)
+   - Many others avaiable!
+- Others:
+   - [Speckle_Toolkit](https://github.com/BHoM/Speckle_Toolkit
