@@ -21,7 +21,7 @@ We recommend [Visual Studio Community](https://visualstudio.microsoft.com/vs/com
 >
 > To reduce rebuild iterations, you might want to [start the Debugging with your UI application attached](https://user-images.githubusercontent.com/6352844/74458548-c91ba000-4e81-11ea-9590-cf37698b911a.png). Not IDEs support this however (notably, not the Express editions of Visual Studio, but only the Community ones).
 >
-> An alternative that always work is simply [attaching to the process](https://docs.microsoft.com/en-us/visualstudio/debugger/attach-to-running-processes-with-the-visual-studio-debugger?view=vs-2019#BKMK_Attach_to_a_running_process).
+> An alternative that always works is simply [attaching to the process](https://docs.microsoft.com/en-us/visualstudio/debugger/attach-to-running-processes-with-the-visual-studio-debugger?view=vs-2019#BKMK_Attach_to_a_running_process).
 
 ## Mandatory _base_ repos :red_circle: 
 
