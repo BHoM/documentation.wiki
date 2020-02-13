@@ -32,6 +32,7 @@ Much of the core code is written in C#. But we also have code in JavaScript, C++
 * [Installing the BHoM](Installing-BHoM)
 * [Using the BHoM](Using-the-BHoM)
 * [Submitting an Issue](Submitting-an-Issue)
+* [Getting started for developers](https://github.com/BHoM/documentation/wiki/Getting-started-for-developers)
 
 ## Using GitHub & Visual Studio
 
