@@ -32,7 +32,7 @@ We recommend [Visual Studio Community](https://visualstudio.microsoft.com/vs/com
 - [BHoM_UI](https://github.com/BHoM/BHoM_UI)
    
 ### User interface(s)
-Depending on the User interface software you want to use, you might want to build the following:
+Depending on the User interface software you want to use, you might want to build one or more of the following:
 - [Rhinoceros_Toolkit](https://github.com/BHoM/Rhinoceros_Toolkit)
 - [Grasshopper_Toolkit](https://github.com/BHoM/Grasshopper_Toolkit) (requires Rhinoceros_Toolkit)
 - [Excel_Toolkit](https://github.com/BHoM/Grasshopper_Toolkit)
