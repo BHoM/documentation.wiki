@@ -11,7 +11,7 @@ We recommend [Visual Studio Community](https://visualstudio.microsoft.com/vs/com
 > ## :triangular_flag_on_post: Note: Build order :triangular_flag_on_post:
 > Choose, clone and build the repos in the order specified below.
 >
-> Once you have built everything you need, **you must re-build BHoM_UI**.
+> Once you have built everything you need, **you must re-build [BHoM_UI](https://github.com/BHoM/BHoM_UI)**.
 > This is because _BHoM_UI triggers a process that distributes all compiled dlls in the right UI folders_.
 >
 > This means that _**every time you change your code and recompile a Toolkit, you have to recompile also BHoM_UI for the changes to appear in your UI of choice**_ (be it Rhino, Dynamo, others).
@@ -27,16 +27,16 @@ We recommend [Visual Studio Community](https://visualstudio.microsoft.com/vs/com
 
 ### Main repos
 - [BHoM (object model schema)](https://github.com/BHoM/BHoM)
-- BHoM_Engine
-- BHoM_Adapter
-- BHoM_UI
+- [BHoM_Engine](https://github.com/BHoM/BHoM_Engine)
+- [BHoM_Adapter](https://github.com/BHoM/BHoM_Adapter)
+- [BHoM_UI](https://github.com/BHoM/BHoM_UI)
    
 ### User interface(s)
 Depending on the User interface software you want to use, you might want to build the following:
-- Rhinoceros_Toolkit
-- Grasshopper_Toolkit (requires Rhinoceros_Toolkit)
-- Excel_Toolkit
-- Dynamo_Toolkit
+- [Rhinoceros_Toolkit](https://github.com/BHoM/Rhinoceros_Toolkit)
+- [Grasshopper_Toolkit](https://github.com/BHoM/Grasshopper_Toolkit) (requires Rhinoceros_Toolkit)
+- [Excel_Toolkit](https://github.com/BHoM/Grasshopper_Toolkit)
+- [Dynamo_Toolkit](https://github.com/BHoM/Dynamo_Toolkit)
 
 
 ## Optional _base_ repos :large_blue_circle:
