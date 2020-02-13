@@ -66,3 +66,5 @@ Some examples:
 - Others:
    - [Speckle_Toolkit](https://github.com/BHoM/Speckle_Toolkit
 
+# Be sure to recompile BHoM_UI!
+See [the note above](https://github.com/BHoM/documentation/wiki/Getting-started-for-developers/#triangular_flag_on_post-note-build-order-triangular_flag_on_post).
