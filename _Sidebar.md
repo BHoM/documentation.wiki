@@ -9,6 +9,7 @@
 [**Installing the BHoM**](Installing-BHoM)   
 [**Using the BHoM**](Using-the-BHoM)   
 [**Submitting an Issue**](Submitting-an-Issue)  
+[**Developers**](Getting-started-for-developers) 
 
 - _Use GitHub & Visual Studio_:     
 [**Using the SCRUM Board**](Using-the-SCRUM-Board)   
