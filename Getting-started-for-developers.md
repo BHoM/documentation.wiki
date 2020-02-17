@@ -17,7 +17,7 @@ We recommend [Visual Studio Community](https://visualstudio.microsoft.com/vs/com
 > This means that _**every time you change your code and recompile a Toolkit, you have to recompile also BHoM_UI for the changes to appear in your UI of choice**_ (be it Rhino, Dynamo, others).
 
 
-> ## :beginner: Pro tip - minimise rebuild iterations:beginner:
+> ## :beginner: Pro tip - debugging and rebuild:beginner:
 >
 > When developing a Toolkit, in order to reduce rebuild iterations, you might want to:
 > 1. Rebuild your Toolkit
@@ -28,8 +28,8 @@ We recommend [Visual Studio Community](https://visualstudio.microsoft.com/vs/com
 >
 > Note that _not all IDEs support this_ (notably, not the Express editions of Visual Studio – only the Community ones do).
 >
-> An alternative that always works is simply [attaching to the process](https://docs.microsoft.com/en-us/visualstudio/debugger/attach-to-running-processes-with-the-visual-studio-debugger?view=vs-2019#BKMK_Attach_to_a_running_process) after having done steps 1 and 2 above and having fired up your UI application.
-> Unfortunately this last option does not allow for code modification while debugging.
+> An alternative that always works is, after steps 1 and 2 above, simply [fire up your UI application and attach to its process](https://docs.microsoft.com/en-us/visualstudio/debugger/attach-to-running-processes-with-the-visual-studio-debugger?view=vs-2019#BKMK_Attach_to_a_running_process).
+> This way you will be able to follow code execution and check exceptions; however, this does not allow for code modification while debugging.
 
 ## Mandatory _base_ repos :red_circle: 
 
