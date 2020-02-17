@@ -96,6 +96,6 @@ See :triangular_flag_on_post:[the note above](https://github.com/BHoM/documentat
 Have you :triangular_flag_on_post:[recompiled BHoM_UI](https://github.com/BHoM/documentation/wiki/Getting-started-for-developers/#triangular_flag_on_post-note-build-order-triangular_flag_on_post) :triangular_flag_on_post: ?
 
 ### I can't Rebuild the solution: `NuGet package(s) missing` error
-Sometimes you might encounter [this error](src="https://user-images.githubusercontent.com/6352844/74666820-1e192800-519a-11ea-9c4e-340ea8cedbc9.png">). Although Visual Studio "Rebuild All" command should take care of Restoring the NuGet packages for you, to solve this just run that manually. 
+Sometimes you might encounter [this error](https://user-images.githubusercontent.com/6352844/74666820-1e192800-519a-11ea-9c4e-340ea8cedbc9.png). Although Visual Studio "Rebuild All" command should take care of Restoring the NuGet packages for you, to solve this just run that manually. 
 
-Right click the solution --> `Restore NuGet Packages`.
+Right click the solution → `Restore NuGet Packages`.
