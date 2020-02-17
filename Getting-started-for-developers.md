@@ -29,7 +29,7 @@ We recommend [Visual Studio Community](https://visualstudio.microsoft.com/vs/com
 > Note that _not all IDEs support this_ (notably, not the Express editions of Visual Studio – only the Community ones do).
 >
 > An alternative that always works is simply [attaching to the process](https://docs.microsoft.com/en-us/visualstudio/debugger/attach-to-running-processes-with-the-visual-studio-debugger?view=vs-2019#BKMK_Attach_to_a_running_process) after having done steps 1 and 2 above and having fired up your UI application.
-> Unfortunately this option does not allow for code modification while debugging.
+> Unfortunately this last option does not allow for code modification while debugging.
 
 ## Mandatory _base_ repos :red_circle: 
 
