@@ -1,5 +1,18 @@
 Welcome Developers! :rocket:
 
+Here's a quick start guide.
+
+<!-- Start Document Outline -->
+
+* [Building BHoM from Source](#building-bhom-from-source)
+	* [Mandatory base repos](#mandatory-base-repos-)
+	* [Optional base repos](#optional-base-repos-)
+	* [Toolkit repos](#toolkits-)
+
+* [FAQ - common issues](#faq---common-issues)
+
+<!-- End Document Outline -->
+
 # Building BHoM from Source
 
 Please follow the steps below:
@@ -75,5 +88,14 @@ Some examples:
 - Others:
    - [Speckle_Toolkit](https://github.com/BHoM/Speckle_Toolkit)
 
-# Be sure to recompile BHoM_UI!
-See :triangular_flag_on_post:[the note above](https://github.com/BHoM/documentation/wiki/Getting-started-for-developers/#triangular_flag_on_post-note-build-order-triangular_flag_on_post):triangular_flag_on_post:.
+## Be sure to recompile BHoM_UI!
+See :triangular_flag_on_post:[the note above](https://github.com/BHoM/documentation/wiki/Getting-started-for-developers/#triangular_flag_on_post-note-build-order-triangular_flag_on_post) :triangular_flag_on_post:.
+
+# FAQ - common issues
+### My Toolkit/latest changes do not appear in Grasshopper/Dynamo/Excel/etc!
+Have you :triangular_flag_on_post:[recompiled BHoM_UI](https://github.com/BHoM/documentation/wiki/Getting-started-for-developers/#triangular_flag_on_post-note-build-order-triangular_flag_on_post) :triangular_flag_on_post: ?
+
+### I can't Rebuild the solution: `NuGet package(s) missing` error
+Sometimes you might encounter [this error](src="https://user-images.githubusercontent.com/6352844/74666820-1e192800-519a-11ea-9c4e-340ea8cedbc9.png">). Although Visual Studio "Rebuild All" command should take care of Restoring the NuGet packages for you, to solve this just run that manually. 
+
+Right click the solution --> `Restore NuGet Packages`.
