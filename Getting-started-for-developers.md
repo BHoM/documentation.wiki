@@ -8,7 +8,7 @@ Please follow the steps below:
 2. Use your preferred IDE to build the solutions **in the order as they appear below**. 
 We recommend [Visual Studio Community](https://visualstudio.microsoft.com/vs/community/).
 
-> ## :triangular_flag_on_post: Note: Build order :triangular_flag_on_post:
+> ### :triangular_flag_on_post: Note: Build order :triangular_flag_on_post:
 > Choose, clone and build the repos in the order specified below.
 >
 > Once you have built everything you need, **you must re-build [BHoM_UI](https://github.com/BHoM/BHoM_UI)**.
@@ -17,7 +17,7 @@ We recommend [Visual Studio Community](https://visualstudio.microsoft.com/vs/com
 > This means that _**every time you change your code and recompile a Toolkit, you have to recompile also BHoM_UI for the changes to appear in your UI of choice**_ (be it Rhino, Dynamo, others).
 
 
-> ## :beginner: Pro tip - debugging and rebuild:beginner:
+> ### :beginner: Pro tip - debugging and rebuild:beginner:
 >
 > When developing a Toolkit, in order to reduce rebuild iterations, you might want to:
 > 1. Rebuild your Toolkit
