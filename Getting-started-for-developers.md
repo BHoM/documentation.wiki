@@ -17,11 +17,19 @@ We recommend [Visual Studio Community](https://visualstudio.microsoft.com/vs/com
 > This means that _**every time you change your code and recompile a Toolkit, you have to recompile also BHoM_UI for the changes to appear in your UI of choice**_ (be it Rhino, Dynamo, others).
 
 
-> ## :beginner: Pro tip :beginner:
+> ## :beginner: Pro tip - minimise rebuild iterations:beginner:
 >
-> To reduce rebuild iterations, you might want to [start the Debugging with your UI application attached](https://user-images.githubusercontent.com/6352844/74458548-c91ba000-4e81-11ea-9590-cf37698b911a.png). Not IDEs support this however (notably, not the Express editions of Visual Studio, but only the Community ones).
+> When developing a Toolkit, in order to reduce rebuild iterations, you might want to:
+> 1. Rebuild your Toolkit
+> 2. Rebuild BHoM_UI 
+> 3. [Start Debugging your Toolkit with an UI application attached](https://user-images.githubusercontent.com/6352844/74458548-c91ba000-4e81-11ea-9590-cf37698b911a.png). 
+> 
+> The last step will fire up your UI application and you will be able to modify the code while debugging, on-the-fly (just press the `Pause` button in Visual Studio).
 >
-> An alternative that always works is simply [attaching to the process](https://docs.microsoft.com/en-us/visualstudio/debugger/attach-to-running-processes-with-the-visual-studio-debugger?view=vs-2019#BKMK_Attach_to_a_running_process).
+> Note that _not all IDEs support this_ (notably, not the Express editions of Visual Studio – only the Community ones do).
+>
+> An alternative that always works is simply [attaching to the process](https://docs.microsoft.com/en-us/visualstudio/debugger/attach-to-running-processes-with-the-visual-studio-debugger?view=vs-2019#BKMK_Attach_to_a_running_process) after having done steps 1 and 2 above and having fired up your UI application.
+> Unfortunately this option does not allow for code modification while debugging.
 
 ## Mandatory _base_ repos :red_circle: 
 
