@@ -1,3 +1,8 @@
+
+> ### Note
+> This page can be seen as an Appendix to the page [Introduction to BHoM_Adapter](https://github.com/BHoM/documentation/wiki/Introduction-to-the-BHoM_Adapter).
+
+
 As it can be noted, the Adapter Actions have some particular input parameters:
 
 - the **ActionConfig** (used by all Actions: Push, Pull, Move, Remove, Execute);
