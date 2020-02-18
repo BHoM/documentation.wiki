@@ -3,8 +3,16 @@ After covering the basics in [Introduction to BHoM_Adapter](https://github.com/B
 
 After reading this you should be all set to [develop your own Toolkit](https://github.com/BHoM/documentation/wiki/Adapter-Actions#how-to-create-your-own-adapter).
 
+<br/>
+
 > ### :warning: Note :warning:
 > Before reading this page, make sure you have read the [Introduction to BHoM_Adapter](https://github.com/BHoM/documentation/wiki/Introduction-to-the-BHoM_Adapter).
+
+<br/>
+
+___________________________________________________________________
+
+<br/>
 
 ## Contents
 <!-- Start Document Outline -->
@@ -25,6 +33,12 @@ After reading this you should be all set to [develop your own Toolkit](https://g
 * [Next step: how to Create Your Own Adapter?](#how-to-create-your-own-adapter)
 
 <!-- End Document Outline -->
+
+<br/>
+
+___________________________________________________________________
+
+<br/>
 
 # How the Adapter Actions work
 
