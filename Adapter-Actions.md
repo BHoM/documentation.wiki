@@ -1,8 +1,32 @@
-# How the Adapter Actions work
 
 After covering the basics in [Introduction to BHoM_Adapter](https://github.com/BHoM/documentation/wiki/Introduction-to-the-BHoM_Adapter), we can go in more detail for all of the Adapter Actions.
 
 After reading this you should be all set to [develop your own Toolkit](https://github.com/BHoM/documentation/wiki/The-BHoM-Toolkit).
+
+> ### :warning: Note :warning:
+> Before reading this page, make sure you have read the [Introduction to BHoM_Adapter](https://github.com/BHoM/documentation/wiki/Introduction-to-the-BHoM_Adapter).
+
+## Contents
+<!-- Start Document Outline -->
+
+* [How the Adapter Actions work](#how-the-adapter-actions-work)
+	* [The CRUD paradigm](#the-crud-paradigm)
+	* [CRUD methods description](#crud-methods-description)
+		* [Create](#create)
+		* [Read](#read)
+		* [Update](#update)
+		* [Delete](#delete)
+	* [Adapter actions: description in terms of CRUD](#adapter-actions-description-in-terms-of-crud)
+		* [Push](#push)
+		* [Pull](#pull)
+		* [Move](#move)
+		* [Remove](#remove)
+		* [Execute](#execute)
+* [Next step: how to Create Your Own Adapter?](#how-to-create-your-own-adapter)
+
+<!-- End Document Outline -->
+
+# How the Adapter Actions work
 
 ## The CRUD paradigm
 
@@ -151,5 +175,5 @@ The method returns _true_ if the command was executed successfully.
 
 # How to Create Your Own Adapter?
 
-In order to simplify the task of creating a new adapter we provide a template that you can use to give you a solid starting point. You can find more information on our [guide to build a **BHoM Toolkit**](The-BHoM-Toolkit).
+In order to simplify the task of creating a new adapter we provide a template that you can use to give you a solid starting point. You can find more information on our [guide to build a **BHoM Toolkit**](https://github.com/BHoM/documentation/wiki/The-BHoM-Toolkit).
 
