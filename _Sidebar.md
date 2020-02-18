@@ -21,7 +21,7 @@
 - _Contribute_:    
 [**The oM**](BH.oM-%E2%80%90-Define-New-Objects)   
 [**The Engine**](BH.Engine-%E2%80%90-Create-New-Algorithms)   
-[**The Adapter**](The-Adapter-Interface)   
+[**The Adapter**](https://github.com/BHoM/documentation/wiki/Introduction-to-the-BHoM_Adapter)   
 [**The Toolkit**](The-BHoM-Toolkit)   
 [**The UI**](BH.UI-‐-Expose-Your-Code-to-UIs)   
 [**The Tests**](BHoM_Test:-Raise-Confidence-in-the-Code)
