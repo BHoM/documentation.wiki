@@ -15,14 +15,6 @@ To attach a new software to the BHoM framework, you can have a look at our [guid
 		* [Requests](#requests)
 		* [ActionConfig](#actionconfig)
 		* [Data Tags](#data-tags)
-* [How the Adapter Actions work](#how-the-adapter-actions-work)
-	* [The CRUD paradigm](#the-crud-paradigm)
-	* [CRUD methods description](#crud-methods-description)
-		* [Create](#create)
-		* [Read](#read)
-		* [Update](#update)
-		* [Delete](#delete)
-			* [Note: Deletion of objects with tag](#note-deletion-of-objects-with-tag)
 * [How to Create Your Own Adapter?](#how-to-create-your-own-adapter)
 * [Notes](#notes)
 
@@ -181,64 +173,6 @@ When objects are pushed, it is important to have a way to know which objects the
 Keep in mind that some objects might end up with multiple tags. For example, if I push a set of bars to a structural analysis software with the tag "bars1", everything that those bars need to be fully defined will be pushed as well (i.e. the nodes, section properties, materials,...). Let's say I now push another set of bars corresponding to an adjacent part of the building with the tag "bars2", it might be that some of the nodes, section properties and materials will be common between those two groups. The common elements will therefore end up with two tags on them. If I then delete the elements with the tag "bars1", only the tag "bars2" will remain".  
 
 At the moment, each external software will likely require a different solution to attach those tags to the objects. If the software doesn't provide any solution to group objects or tag them, most of them provide a _Name_ that can be used to save both the BHoM name of the object followed by the tags. The convention we are using for that is "Name __Tags__:tag1_/_tag2_/_tag3" for an object that has 3 tags attached to it. This is obviously a bit of a hack and will be replaced by a more permanent solution when databases (i.e. Mongo) become more mainstream as a workflow. Tags will then be stored on a database along with other relevant information such as object's history every time an object is being pushed to any adapter.  
-
-
-# How the Adapter Actions work
-
-Now that we have covered all the basics, we can go in more detail for all of the adapter Actions.
-
-## The CRUD paradigm
-
-There is a whole series of issues that the BHoM takes care of behind the curtains. For example, the BHoM checks for whether an object has been created already in the connected software, for ID duplication, if a certain action is allowed, etc.
-
-A very common **paradigm** that describes **all the possible action types** is [CRUD](https://en.wikipedia.org/wiki/Create,_read,_update_and_delete). This paradigm says that, regardless of the connection being made, the connection actions can be always categorized as:
-* **C**reate
-* **R**ead
-* **U**pdate
-* **D**elete
-
-Let's do some first considerations on those actions:
-
-- Read and Delete are quite self-explanatory; regardless of the context, they are usually quite straightforward to implement.  
-
-- Create and Update, on the other hand, can sometimes overlap.
-
-Let's consider for example the case where we are _pushing_ BHoM objects from Grasshopper to an external software. The first time those objects are pushed, we expect them to be *created* in the external software. The following times we expect the existing objects to be *updated* with the parameters specified in the new ones. 
-
-
-## CRUD methods description
-
-The CRUD methods are the actual methods have to be implemented in the specific Toolkits.
-Their scope has to be kept strictly to a minimum, as explained below.
-
-
-### Create
-Create must take care only of Creating, or exporting, the objects.
-Anything else is out of its scope. 
-
-For example, a logic that takes care of checking whether some object already exists in the External model – and, based on that, decides whether to export or not – cannot sit in the Create method, but has rather to be included in the Push. 
-This very case (checking existing object) is actually already covered by the Push logic, as we will see later.
-
-The main point is: keep the Create simple. It will be called when appropriate by the Push, as we will see later.
-
-
-### Read
-The Read has to take care of importing objects from the outside program. There are many available overloads for the Read, all of them called as appropriate by the Pull, and also by the Push, as we will see later.
-
-### Update
-The Update has to take care of copying properties from from a new version of an object (typically, the one currently being Pushed) to an old version of an object (typically, the one that has been Read from the external model). 
-
-The update will be called when appropriate by the Push, as we will see later.
-
-### Delete
-The Update has to take care of deleting an object from an external model.
-The Delete is called when activating the Remove Adapter Action, or by the Push as we will see later.
-
-#### Note: Deletion of objects with tag
-By default, an object with multiple tags on it will not be deleted; it only will get that tag removed from itself.
-
-This guaranties that elements created by other people/teams will not be damaged by your delete.
-
 
 
 # How to Create Your Own Adapter?
