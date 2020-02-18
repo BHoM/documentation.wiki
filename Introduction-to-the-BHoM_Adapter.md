@@ -1,4 +1,4 @@
-In this page you will find a firs overview about **what is the BHoM Adapter**.
+In this page you will find a first overview about **what is the BHoM Adapter**.
 
 <br/>
 
@@ -120,15 +120,12 @@ That is because all those methods are [defined as `virtual`](https://docs.micros
 > We have tailored the Public Adapter Methods to balance two competing aspects:
 > 1) Maximise code scalability;
 > 2) Maximise ease of use.
-> 
-> You will find more information in the advanced parts of the wiki below.
-
 
 ### Adapter Actions advanced parameters
 
 You might have noticed that the Adapter Actions take particular input parameters that need to be explained: the Requests, the ActionConfig, and the Tags. 
 
-Their understanding is not essential to grasp the overall mechanics; however you can find their explanation [here](https://github.com/BHoM/documentation/wiki/Adapter-Actions---advanced-parameters).
+Their understanding is not essential to grasp the overall mechanics; however you can find their explanation in the [Adapter Actions - Advanced parameters](https://github.com/BHoM/documentation/wiki/Adapter-Actions---advanced-parameters) section of the wiki.
 
 ## Next steps
 Proceed to get a better understanding of the [Adapter Actions and their backing CRUD methods](https://github.com/BHoM/documentation/wiki/Adapter-Actions).
