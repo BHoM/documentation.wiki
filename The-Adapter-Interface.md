@@ -325,19 +325,7 @@ The new objects that are not found in the software will simply be created. The o
 
 In practice, things are a bit more complicated since we also need to take care of merging objects that are the same even if they don't share a tag. This is why we provide a series of helper functions for the push so those implementing a new adapter don't have to solve this problem again. We will discuss this in details in the next section. The section after that will focus on what you need to do if you want to create your own adapter.
 
-> **Side note: code restructuring**
-> 
-> `tl;dr` The code of the Adapter is currently being reviewed/changed and in the future you might have to apply some minor changes to your code in order to make it work again.  
-> 
-> *The following explanation is very niche and can be safely skipped.* 
-> 
-> The key difference from what is presented here is the replacement of the Dictionaries for config (all methods) and parameters (for Execute method) with type strong representations. This will allow for a more explicit user interface instead of leaving the user guessing what the config/parameters dictionary keys could be. 
->
-> The ErrorLog property will also be removed in favour of the more general error logging system provided by the reflection engine. 
->
-> Finally, we are also looking into using a _type strong_ solution for storing the data related to external software (e.g. IDs assigned to the objects by Revit) instead of the current use of the `CustomData` property of the BHoM object.
->
-> Again, these things will affect only very specialised applications and should only require very little change in your Toolkits once they go live.
+
 
 
 
