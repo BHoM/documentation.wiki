@@ -1,4 +1,63 @@
+# How the Adapter Actions work
+
+Now that we have covered all the basics, we can go in more detail for all of the adapter Actions.
+
+## The CRUD paradigm
+
+There is a whole series of issues that the BHoM takes care of behind the curtains. For example, the BHoM checks for whether an object has been created already in the connected software, for ID duplication, if a certain action is allowed, etc.
+
+A very common **paradigm** that describes **all the possible action types** is [CRUD](https://en.wikipedia.org/wiki/Create,_read,_update_and_delete). This paradigm says that, regardless of the connection being made, the connection actions can be always categorized as:
+* **C**reate
+* **R**ead
+* **U**pdate
+* **D**elete
+
+Let's do some first considerations on those actions:
+
+- Read and Delete are quite self-explanatory; regardless of the context, they are usually quite straightforward to implement.  
+
+- Create and Update, on the other hand, can sometimes overlap.
+
+Let's consider for example the case where we are _pushing_ BHoM objects from Grasshopper to an external software. The first time those objects are pushed, we expect them to be *created* in the external software. The following times we expect the existing objects to be *updated* with the parameters specified in the new ones. 
+
+
+## CRUD methods description
+
+The CRUD methods are the actual methods have to be implemented in the specific Toolkits.
+Their scope has to be kept strictly to a minimum, as explained below.
+
+
+### Create
+Create must take care only of Creating, or exporting, the objects.
+Anything else is out of its scope. 
+
+For example, a logic that takes care of checking whether some object already exists in the External model – and, based on that, decides whether to export or not – cannot sit in the Create method, but has rather to be included in the Push. 
+This very case (checking existing object) is actually already covered by the Push logic, as we will see later.
+
+The main point is: keep the Create simple. It will be called when appropriate by the Push, as we will see later.
+
+
+### Read
+The Read has to take care of importing objects from the outside program. There are many available overloads for the Read, all of them called as appropriate by the Pull, and also by the Push, as we will see later.
+
+### Update
+The Update has to take care of copying properties from from a new version of an object (typically, the one currently being Pushed) to an old version of an object (typically, the one that has been Read from the external model). 
+
+The update will be called when appropriate by the Push, as we will see later.
+
+### Delete
+The Update has to take care of deleting an object from an external model.
+The Delete is called when activating the Remove Adapter Action, or by the Push as we will see later.
+
+#### Note: Deletion of objects with tag
+By default, an object with multiple tags on it will not be deleted; it only will get that tag removed from itself.
+
+This guaranties that elements created by other people/teams will not be damaged by your delete.
+
+
+
 ## Adapter actions: description in terms of CRUD
+
 
 We can now fully understand the Adapter Actions, as we can draw the relationships with their backing CRUD methods.
 
