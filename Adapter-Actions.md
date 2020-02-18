@@ -125,8 +125,9 @@ In practice, things are a bit more complicated since we also need to take care o
 
 In this link below, you can find an extensive Flow Diagram that explains the whole Push.
 
-[Push Action flow diagram](https://github.com/BHoM/BHoM_Adapter/files/4218880/191003-Adapter.workflows-PROPOSED_mergedALT2andALT1.1.-cleaned.pdf)
-
+<a href="https://github.com/BHoM/BHoM_Adapter/files/4218880/191003-Adapter.workflows-PROPOSED_mergedALT2andALT1.1.-cleaned.pdf">
+<img src="https://user-images.githubusercontent.com/6352844/74760173-ea113600-5271-11ea-90c6-7e4f8302b79e.png">
+</a>
 
 ### Pull
 
