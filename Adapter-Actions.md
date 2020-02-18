@@ -121,7 +121,7 @@ Let's look at the Venn diagram between the new objects being pushed and the obje
 
 The new objects that are not found in the software will simply be created. The objects that are both found in the new and the existing set will be replaced (= `Update`d). Finally, the objects that are not found in the new set are simply deleted. All objects without the matching tag will be ignored.
 
-You can find more info on Tags in [their related section](https://github.com/BHoM/documentation/wiki/Adapter-Actions---advanced-parameters).
+You can find more info on Tags in their related section of the [Adapter Actions - Advanced parameters](https://github.com/BHoM/documentation/wiki/Adapter-Actions---advanced-parameters) wiki page.
 
 In practice, things are a bit complicated, since we also need to take care of merging objects that are the same even if they don't share a tag. This is why we provide a series of helper functions for the push so those implementing a new adapter don't have to solve this problem again. Since a picture is worth a thousand words, to explain this we provide a complete flow diagram of the Push below.
 
@@ -145,7 +145,7 @@ This is essentially a simple call to _Read_ and that grab all the objects corres
 ![image](https://user-images.githubusercontent.com/6352844/74739504-def9de00-5250-11ea-807f-d38df3a8e4f1.png)
 
 
-This method essentially provides a way to get objects from the external software based on a specific Request (which is essentially a query). You can find more info on Requests in [their related section](https://github.com/BHoM/documentation/wiki/Adapter-Actions---advanced-parameters).
+This method essentially provides a way to get objects from the external software based on a specific Request (which is essentially a query). You can find more info on Requests in their related section of the [Adapter Actions - Advanced parameters](https://github.com/BHoM/documentation/wiki/Adapter-Actions---advanced-parameters) wiki page.
 
 Note that the method returns a list of `object`, because the pulled objects are not necessarily BHoM objects (such as strings, numbers, but also any other type, really).
 
