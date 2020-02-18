@@ -31,7 +31,6 @@ ___________________________________________________________________
 	* [Pushing of dependant objects](#pushing-of-dependant-objects)
 	* [Merging of objects](#merging-of-objects)
 	* [Update](#update)
-	* [Applying software specific id](#applying-software-specific-id)
 * [Additional note: set up a repo without using the template (not recommended)](#additional-note-set-up-a-repo-without-using-the-template-not-recommended)
 	* [Set up a new visual studio solution](#set-up-a-new-visual-studio-solution)
 	* [Content of the projects](#content-of-the-projects)
@@ -250,9 +249,6 @@ This should sit in the .cs file called Comparer.cs under the folder Types. For a
 
 ### Update
 If merging has been implemented according to the above, the method called UpdateObejcts will be called for any objects deemed to already exist in the model. The standard implementation for this is to delete the existing ones and the create the new ones. If this does not work for the software you are implementing this method can be overridden.
-
-### Applying software specific id
-The adapter has a mechanism in place to apply an software specific Id to the objects being pushed. 
 
 <br/><br/>
 <br/><br/>
