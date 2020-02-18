@@ -10,6 +10,12 @@ Below you will find the **theory about the BHoM Adapter**.
 > - [The oM](https://github.com/BHoM/documentation/wiki/BH.oM-%E2%80%90-Define-New-Objects)
 > - [The Engine](https://github.com/BHoM/documentation/wiki/BH.Engine-%E2%80%90-Create-New-Algorithms)
 
+<br/>
+
+___________________________________________________________________
+
+<br/>
+
 <!-- Start Document Outline -->
 ## Contents
 * [What is an adapter?](#what-is-an-adapter)
@@ -22,6 +28,11 @@ Below you will find the **theory about the BHoM Adapter**.
 
 <!-- End Document Outline -->
 
+<br/>
+
+___________________________________________________________________
+
+<br/>
 
 ## What is an adapter?
 As shown in the [Structure of the BHoM framework](https://github.com/BHoM/documentation/wiki/Structure-of-the-BHoM), an adapter is the piece of code responsible to actuate the connection (import/export) between different software packages.
