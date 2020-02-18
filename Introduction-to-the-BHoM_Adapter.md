@@ -1,5 +1,6 @@
-Below you will find the **theory about the BHoM Adapter**.
+In this page you will find a firs overview about **what is the BHoM Adapter**.
 
+<br/>
 
 > ### :triangular_flag_on_post: Note :triangular_flag_on_post:
 > Before reading this page, have a look at the following pages:
