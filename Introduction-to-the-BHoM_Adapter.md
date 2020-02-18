@@ -81,7 +81,6 @@ An important thing to notice and understand – as you might have guessed from t
 
 
 
-
 The following is an excerpt of the `BHoMAdapter.cs` file contained in the "BHoM_Adapter" project.
 
 
@@ -91,7 +90,7 @@ This means that when you want to contribute to the BHoM and create a new softwar
 
 So what is it that you need to implement? 
 
-The answer is: the so called ***Core** Adapter Methods*.
+The answer is: the so called ***CRUD** Methods*. We will see them [in the next page](https://github.com/BHoM/documentation/wiki/Adapter-Actions).
 
 > **Additional note: overriding the Public Adapter Methods**
 >
@@ -107,15 +106,6 @@ That is because all those methods are [defined as `virtual`](https://docs.micros
 > 2) Maximise ease of use.
 > 
 > You will find more information in the advanced parts of the wiki below.
-
-
-
-# Advanced BHoM_Adapter topics
-
-> **Advanced topics**  
-> The following part takes for granted that you have an understanding of what a **Toolkit** is.
->
-> Before proceeding, have a look at <u>[the **Toolkit** wiki page](https://github.com/BHoM/documentation/wiki/The-BHoM-Toolkit)</u>.
 
 
 ## Public Adapter Methods - advanced parameters
