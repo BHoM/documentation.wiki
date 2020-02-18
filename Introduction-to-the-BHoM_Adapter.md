@@ -1,8 +1,14 @@
 Below you will find the **theory about the BHoM Adapter**.
 
-> #### **Useful links** to get started
+
+> ### :triangular_flag_on_post: Note :triangular_flag_on_post:
+> Before reading this page, have a look at the following pages:
 > - [Structure of the BHoM framework](https://github.com/BHoM/documentation/wiki/Structure-of-the-BHoM)
 > - [Getting started for developers](https://github.com/BHoM/documentation/wiki/Getting-started-for-developers)
+>
+> and make sure you have a general understanding of:
+> - [The oM](https://github.com/BHoM/documentation/wiki/BH.oM-%E2%80%90-Define-New-Objects)
+> - [The Engine](https://github.com/BHoM/documentation/wiki/BH.Engine-%E2%80%90-Create-New-Algorithms)
 
 <!-- Start Document Outline -->
 ## Contents
