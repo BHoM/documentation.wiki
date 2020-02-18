@@ -1,6 +1,10 @@
-**Important** - If you haven't read the general idea behind the design of the Adapter interface you can read about it [here](The-Adapter-Interface)
+> ## Note
+> Before reading this page, please check out:
+> - [Getting started for developers](https://github.com/BHoM/documentation/wiki/Getting-started-for-developers)
+> - [Introduction to BHoM_Adapter](https://github.com/BHoM/documentation/wiki/Introduction-to-the-BHoM_Adapter)
+> - [Adapter Actions](https://github.com/BHoM/documentation/wiki/Adapter-Actions)
 
-The steps below are to create a new **Toolkit**.
+This page explains how to create what we call a **Toolkit**.
 
 A Toolkit is a Visual Studio solution that can contain one or more of the following:
 - A BHoM_Adapter project, that allows to implement the Push and Pull to/from your chosen local software.
