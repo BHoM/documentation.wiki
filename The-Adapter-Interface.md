@@ -18,7 +18,7 @@ To attach a new software to the BHoM framework, you can have a look at our [guid
 		* [Data Tags](#data-tags)
 	* [How the Public Adapter Methods work](#how-the-public-adapter-methods-work)
 		* [Execute](#execute)
-		* [Delete](#delete)
+		* [Remove](#remove)
 		* [UpdateProperty](#updateproperty)
 		* [Pull](#pull)
 		* [Push](#push)
@@ -239,16 +239,18 @@ The _Execute_ method provides a way to ask your software to do things that are n
 The method returns _true_ if the command was executed successfully.
 
 
-### Delete
+### Remove
 
-The Delete action is defined as follows:
+The Remove action is defined as follows:
 ```c#
-int Delete(FilterRequest filter, Dictionary<string, string> config = null);
+int Remove(IRequest request, ActionConfig config = null);
 ```
 
-This method deletes every object that matches the filter. As discuss earlier, a frequent filter will be the type of object (i.e. BHoM object class) and the tag used to push it. Keep in mind that an object with multiple tags on it will only see that tag removed from it but will not be deleted until the tag provided by the filter is the only one on the object. This guaranties that elements created by other people/teams will not be damaged by your delete.
+This method deletes every object that matches the filter. As discuss earlier, a frequent filter will be the type of object (i.e. BHoM object class) and the tag used to push it. 
 
-The method return the number of elements that have been deleted.
+Keep in mind that an object with multiple tags on it will only see that tag removed from it but will not be deleted until the tag provided by the request is the only one on the object. This guaranties that elements created by other people/teams will not be damaged by your delete.
+
+The method returns the number of elements that have been removed from the external model.
 
 
 ### UpdateProperty
