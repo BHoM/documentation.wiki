@@ -368,7 +368,7 @@ While this might be sufficient in a lot of cases, and might simplify the overall
 * **UpdateProperty**: Instead of replacing/modifying entire objects, this will update one of their property with a new value. This is not much used, but it can be useful to override only the minimum required amount of information from the objects.
 
 
-* **Delete**: This will delete all the objects that match a specific filter. It is essentially a call to Delete.
+* **Remove**: This will delete all the objects that match a specific filter. It is essentially a call to Delete, but it can be overrided to provide some additional logic.
 * **Execute**: This is used to ask the external software to execute a specific command such as _Run_.
 
 
