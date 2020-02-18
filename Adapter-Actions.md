@@ -175,5 +175,5 @@ The method returns _true_ if the command was executed successfully.
 
 # How to Create Your Own Adapter?
 
-In order to simplify the task of creating a new adapter we provide a template that you can use to give you a solid starting point. You can find more information on our [guide to build a **BHoM Toolkit**](https://github.com/BHoM/documentation/wiki/The-BHoM-Toolkit).
+Read on our [guide to build a **BHoM Toolkit**](https://github.com/BHoM/documentation/wiki/The-BHoM-Toolkit).
 
