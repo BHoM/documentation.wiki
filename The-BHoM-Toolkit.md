@@ -1,10 +1,51 @@
+This page explains how to create what we call a **Toolkit**.
+
+<br/>
+
 > ## :warning: Note :warning:
 > Before reading this page, please check out:
 > - [Getting started for developers](https://github.com/BHoM/documentation/wiki/Getting-started-for-developers)
 > - [Introduction to BHoM_Adapter](https://github.com/BHoM/documentation/wiki/Introduction-to-the-BHoM_Adapter)
 > - [Adapter Actions](https://github.com/BHoM/documentation/wiki/Adapter-Actions)
 
-This page explains how to create what we call a **Toolkit**.
+<br/>
+
+___________________________________________________________________
+
+<br/>
+
+
+## Content
+
+<!-- Start Document Outline -->
+* [What is a Toolkit?](#what-is-a-toolkit)
+* [Create a new software Toolkit using the BHoM Toolkit Template](#create-a-new-software-toolkit-using-the-bhom-toolkit-template)
+	* [Installing the BHoM Toolkit Template](#installing-the-bhom-toolkit-template)
+	* [Create the Toolkit using the Template](#create-the-toolkit-using-the-template)
+* [Implement the Adapter](#implement-the-adapter)
+	* [SoftwareName Adapter.cs](#softwarename-adaptercs)
+	* [CRUD/Create.cs](#crudcreatecs)
+	* [CRUD/Read.cs](#crudreadcs)
+	* [CRUD/NextId.cs](#crudnextidcs)
+* [Implementation](#implementation)
+	* [Core methods](#core-methods)
+		* [Create](#create)
+		* [Read](#read)
+	* [Utilising the helper methods in the BHoMAdapter](#utilising-the-helper-methods-in-the-bhomadapter)
+	* [Pushing of dependant objects](#pushing-of-dependant-objects)
+	* [Merging of objects](#merging-of-objects)
+	* [Update objects](#update-objects)
+	* [Applying software specific id](#applying-software-specific-id)
+
+<!-- End Document Outline -->
+
+<br/>
+
+___________________________________________________________________
+
+<br/>
+
+## What is a Toolkit?
 
 A Toolkit is a Visual Studio solution that can contain one or more of the following:
 - A [BHoM_Adapter](https://github.com/BHoM/documentation/wiki/Introduction-to-the-BHoM_Adapter) project, that allows to implement the connection with an external software.
@@ -17,16 +58,16 @@ Once you have created the Visual Studio solution using the template, you only ne
 
 Let's get started!
 
-# Create a new software Toolkit using the BHoM Toolkit Template
+## Create a new software Toolkit using the BHoM Toolkit Template
 
-## Installing the BHoM Toolkit Template
+### Installing the BHoM Toolkit Template
 This will install the Template in the system and it is required only once per machine.
 
 Take SoftwareName_Toolkit.zip from the `documentation` repo (`documentation\templates\Toolkit template`) and copy it over to your Visual Studio `ProjectTemplates` folder, generally in: `C:\userName\Documents\Visual Studio 20xx\Templates\ProjectTemplates`
 
 Reboot Visual Studio. 
 
-## Create the Toolkit using the Template
+### Create the Toolkit using the Template
 
 0. Open Visual Studio. Do File --> New Project and search for "BHoM". Select the template "BHoM Toolkit Template".
 
@@ -73,7 +114,7 @@ Once the solution is created:
      Then right-click on the Solution name and do "Add Existing Project". 
      Browse and select the `SoftwareName_Adapter`, `SoftwareName_Engine` and `SoftwareName_oM` projects in their new location.
 
-# Implement the Adapter
+## Implement the Adapter
 
 The template creates the correct file names, class names and namespaces to be used for you. To get started there are four files to have a first look at:
 
