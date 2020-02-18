@@ -23,7 +23,6 @@ To attach a new software to the BHoM framework, you can have a look at our [guid
 		* [Read](#read)
 		* [Update](#update)
 		* [Delete](#delete)
-			* [Note: Deletion of objects with tag](#note-deletion-of-objects-with-tag)
 	* [Adapter actions: description in terms of CRUD](#adapter-actions-description-in-terms-of-crud)
 		* [Push](#push)
 		* [Pull](#pull)
