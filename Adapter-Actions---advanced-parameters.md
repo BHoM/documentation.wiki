@@ -1,6 +1,6 @@
 
 > ### Note
-> This page can be seen as an Appendix to the page [Introduction to BHoM_Adapter](https://github.com/BHoM/documentation/wiki/Introduction-to-the-BHoM_Adapter).
+> This page can be seen as an Appendix to the pages [Introduction to BHoM_Adapter](https://github.com/BHoM/documentation/wiki/Introduction-to-the-BHoM_Adapter) and [Adapter Actions](https://github.com/BHoM/documentation/wiki/Adapter-Actions).
 
 
 As it can be noted, the Adapter Actions have some particular input parameters:
