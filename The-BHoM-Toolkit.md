@@ -18,24 +18,25 @@ ___________________________________________________________________
 ## Contents
 
 <!-- Start Document Outline -->
+
 * [What is a Toolkit?](#what-is-a-toolkit)
 * [Create a new software Toolkit using the BHoM Toolkit Template](#create-a-new-software-toolkit-using-the-bhom-toolkit-template)
 	* [Installing the BHoM Toolkit Template](#installing-the-bhom-toolkit-template)
 	* [Create the Toolkit using the Template](#create-the-toolkit-using-the-template)
 * [Implement the Adapter](#implement-the-adapter)
-	* [SoftwareName Adapter.cs](#softwarename-adaptercs)
-	* [CRUD/Create.cs](#crudcreatecs)
-	* [CRUD/Read.cs](#crudreadcs)
-	* [CRUD/NextId.cs](#crudnextidcs)
-* [Implementation](#implementation)
-	* [Core methods](#core-methods)
-		* [Create](#create)
-		* [Read](#read)
+	* [Create](#create)
+	* [Read](#read)
+	* [AssignNextFreeId](#assignnextfreeid)
 	* [Utilising the helper methods in the BHoMAdapter](#utilising-the-helper-methods-in-the-bhomadapter)
 	* [Pushing of dependant objects](#pushing-of-dependant-objects)
 	* [Merging of objects](#merging-of-objects)
-	* [Update objects](#update-objects)
+	* [Update](#update)
 	* [Applying software specific id](#applying-software-specific-id)
+* [Additional note: set up a repo without using the template (not recommended)](#additional-note-set-up-a-repo-without-using-the-template-not-recommended)
+	* [Set up a new visual studio solution](#set-up-a-new-visual-studio-solution)
+	* [Content of the projects](#content-of-the-projects)
+		* [Adapter project](#adapter-project)
+		* [Engine project](#engine-project)
 
 <!-- End Document Outline -->
 
@@ -116,74 +117,49 @@ Once the solution is created:
 
 ## Implement the Adapter
 
-The template creates the correct file names, class names and namespaces to be used for you. To get started there are four files to have a first look at:
+The template creates the correct file names, class names and namespaces to be used for you. 
+
+To get started there are four files to have a first look at:
 
 ### _SoftwareName_ Adapter.cs
 
-Main file for the adapter class. Here you will have any applicable constructors (could be creating an adapter from a file name for example, or any other applicable). The will also be the place to store any com-object or similar if that exist in the softwares api as a local field.
+Main file for the adapter class. Here you will have to specify the constructor.
 
-### CRUD/Create.cs
+In this file you can also include any private local fields that you might need share between all the adapter files (given that your SoftwareName_Adapter is a `partial` class).
 
-Creation of any object should be done in this file. some methods to get you started for creating Bars have been added in the template. If any conversion of object from BHoM-type to _SoftwareName_Type can be done without any com-calls being made it is recomended to use the To_SoftwareNme_ to do the conversion, otherwhise it should be done here. Any comcalls sending objects to the software should be done from this file.
 
-### CRUD/Read.cs
+### Create
 
-Main file for reading out objects from the software. Example methods in place for reading out bar as well as dependant properties. As for create, if conversion can be done without any com calls, it is best practice to do this the the _SoftwareName_ _Engine in the ToBHoM.cs file
+The Create method scope should in general be limited to this:
+- calling some conversion from BHoM to the object model of the specific software and a 
+- Use the external software API to export the objects.
 
-### CRUD/NextId.cs
+If no API calls are necessary to convert the objects, the best practice is to do this conversion in a `ToSoftwareName` file that extends the public static class `Convert`. See the [GSA_Toolkit](https://github.com/BHoM/GSA_Toolkit) for an example of this.
+
+If API calls are required for the conversion, it's best to include the conversion process directly in the Create method. See [Robot_Toolkit](https://github.com/BHoM/Robot_Toolkit) for an example of this.
+
+In the template, you will find some methods to get you started for creating `BH.oM.Structure.Element.Bar` objects.
+
+### Read
+
+The read method is responsible for reading the external model and returning all objects that respect some rule (or, simply, all of them).
+
+The Read method scope should in general be specular to the Create:
+- Use the external software API to import the objects.
+- Call some conversion from the object model of the specific software to the BHoM object model.
+
+Like for the Create, if no API calls are necessary to convert the objects, the best practice is to do this conversion in a `FromSoftwareName` file that extends the public static class `Convert`. See the [GSA_Toolkit](https://github.com/BHoM/GSA_Toolkit) for an example of this.
+
+Otherwise, if API calls are required for the conversion, it's best to include the conversion process directly in the Read method. See [Robot_Toolkit](https://github.com/BHoM/Robot_Toolkit) for an example of this.
+
+
+
+### AssignNextFreeId
 
 Contains a method for returning a free index that can be used in the creation process. Important method to implement to get pushing of dependant properties working correctly. Some more info given in the template. For example see: [GSA Next Index](https://github.com/BHoM/GSA_Toolkit/blob/master/GSA_Adapter/CRUD/NextId.cs) and _Add link to robot file_.
 
 
-## Implementation
 
-### Core methods
-
-The BHoMAdapter has two abstract method needed to be implemented by each adapter:
-* Create
-* Read
-
-#### Create
-
-As the name suggests this is the method responsible for creating the objects in the software. The methods for creating objects should sit in the .cs file called Create in the CRUD folder and be part of the same partial class as the main adapter as well as under the same namespace:
-
-```cs
-namespace BH.Adapter.GSA
-{
-    public partial class GSAAdapter
-    {
-        protected override bool Create<T>(IEnumerable<T> objects, bool replaceAll = false)
-    ...
-    }
-}
-
-```
-The create process generally consists of some conversion from BHoM to the object model of the specific software and a Com-call using the software's API.
-
-If no com calls are necessary for the conversion, best practice is to do this conversion in the Engine project as extension methods called `ToSoftwareName` in the public static class convert.
-
-If com calls are required for the conversion, the conversion should generally be done in a create method for the specific type.
- 
-See the [GSA_Toolkit](https://github.com/BHoM/GSA_Toolkit) for an example of the former and the [Robot_Toolkit](https://github.com/BHoM/Robot_Toolkit) for an example of the latter.
-
-#### Read
-
-The read method is responsible for returning all objects of an specific type. The methods for reading objects should sit in the .cs file called Read in the CRUD folder and be part of the same partial class as the main adapter as well as under the same namespace:
-
-```cs
-namespace BH.Adapter.GSA
-{
-    public partial class GSAAdapter
-    {
-        protected override IEnumerable<IBHoMObject> Read(Type type, IList indices)
-
-      ...
-    }
-}
-
-```
-
-The general implementation for this is to use the overrided read method as a dispatcher depending on the type that then calls the correct read method depending on the requested type. See [GSA_Toolkit](https://github.com/BHoM/GSA_Toolkit) and [Robot_Toolkit](https://github.com/BHoM/Robot_Toolkit) 
 
 ### Utilising the helper methods in the BHoMAdapter
 
@@ -272,7 +248,7 @@ namespace BH.Adapter.GSA
 
 This should sit in the .cs file called Comparer.cs under the folder Types. For an implementation of this that would work as a starting point for most structural adapters please see [this](https://github.com/BHoM/GSA_Toolkit/blob/master/GSA_Adapter/Types/Comparer.cs).
 
-### Update objects
+### Update
 If merging has been implemented according to the above, the method called UpdateObejcts will be called for any objects deemed to already exist in the model. The standard implementation for this is to delete the existing ones and the create the new ones. If this does not work for the software you are implementing this method can be overridden.
 
 ### Applying software specific id
