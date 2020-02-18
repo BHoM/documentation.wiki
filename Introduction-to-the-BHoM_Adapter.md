@@ -1,16 +1,19 @@
-Below you will find the theory about the BHoM Adapter.
+Below you will find the **theory about the BHoM Adapter**.
 
-To get started with the development, have a look at our [guide to build a **BHoM Toolkit**](The-BHoM-Toolkit).
+> #### **Useful links** to get started
+> - [Getting started for developers](https://github.com/BHoM/documentation/wiki/Getting-started-for-developers)
+> - [Introduction to BHoM_Adapter](https://github.com/BHoM/documentation/wiki/Introduction-to-the-BHoM_Adapter)
+> - [Adapter Actions](https://github.com/BHoM/documentation/wiki/Adapter-Actions)
 
 <!-- Start Document Outline -->
-
-
-	* [What is an adapter?](#what-is-an-adapter)
-	* [The Adapter Interface](#the-adapter-interface)
-	* [Your Toolkits' Adapter extends the base BHoM_Adapter](#your-toolkits-adapter-extends-the-base-bhom_adapter)
-	* [Adapter actions](#adapter-actions)
-	* [Adapter actions simple description](#adapter-actions-simple-description)
-	* [Public Adapter Methods - advanced parameters](#public-adapter-methods---advanced-parameters)
+## Contents
+* [What is an adapter?](#what-is-an-adapter)
+* [The Adapter Interface](#the-adapter-interface)
+* [Your Toolkits' Adapter extends the base BHoM_Adapter](#your-toolkits-adapter-extends-the-base-bhom_adapter)
+* [Adapter Actions](#adapter-actions)
+   * [Adapter Actions overview](#adapter-actions-overview)
+   * [Adapter Actions - advanced parameters](#adapter-actions-advanced-parameters)
+* [Next steps](#next-steps)
 
 <!-- End Document Outline -->
 
@@ -60,7 +63,7 @@ For example, in Grasshopper, there will be a component representing each action,
 
 So what are the Adapter actions?
 
-## Adapter actions simple description
+### Adapter actions overview
 
 They are actually an advanced concept, of which for now you just need to know the existence and some general things. Let's have a first overview of them all:
 
@@ -104,11 +107,11 @@ That is because all those methods are [defined as `virtual`](https://docs.micros
 > You will find more information in the advanced parts of the wiki below.
 
 
-## Public Adapter Methods - advanced parameters
+### Adapter Actions advanced parameters
 
 You might have noticed that the Adapter Actions take particular input parameters that need to be explained: the Requests, the ActionConfig, and the Tags. 
 
 Their understanding is not essential to grasp the overall mechanics; however you can find their explanation [here](https://github.com/BHoM/documentation/wiki/Adapter-Actions---advanced-parameters).
 
 ## Next steps
-Proceed to get a better understanding of the [Adapter Actions and their backing CRUD methods] (https://github.com/BHoM/documentation/wiki/Adapter-Actions).
+Proceed to get a better understanding of the [Adapter Actions and their backing CRUD methods](https://github.com/BHoM/documentation/wiki/Adapter-Actions).
