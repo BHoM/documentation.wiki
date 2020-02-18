@@ -1,6 +1,8 @@
 # How the Adapter Actions work
 
-Now that we have covered all the basics, we can go in more detail for all of the adapter Actions.
+After covering the basics in [Introduction to BHoM_Adapter](https://github.com/BHoM/documentation/wiki/Introduction-to-the-BHoM_Adapter), we can go in more detail for all of the Adapter Actions.
+
+After reading this you should be all set to [develop your own Toolkit](https://github.com/BHoM/documentation/wiki/The-BHoM-Toolkit).
 
 ## The CRUD paradigm
 
