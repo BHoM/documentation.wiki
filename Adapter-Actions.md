@@ -119,7 +119,7 @@ Let's look at the Venn diagram between the new objects being pushed and the obje
 
 [[/images/VennDiagram.png]]
 
-The new objects that are not found in the software will simply be created. The objects that are both found in the new and the existing set will be replaced. Finally, the objects that are not found in the new set are simply deleted. Obviously, all objects without the matching tag will simply be ignored.
+The new objects that are not found in the software will simply be created. The objects that are both found in the new and the existing set will be replaced (= `Update`d). Finally, the objects that are not found in the new set are simply deleted. Obviously, all objects without the matching tag will simply be ignored.
 
 In practice, things are a bit more complicated since we also need to take care of merging objects that are the same even if they don't share a tag. This is why we provide a series of helper functions for the push so those implementing a new adapter don't have to solve this problem again. We will discuss this in details in the next section. The section after that will focus on what you need to do if you want to create your own adapter.
 
