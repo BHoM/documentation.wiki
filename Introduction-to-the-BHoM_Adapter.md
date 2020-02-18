@@ -1,6 +1,6 @@
-Below you will find the theory about the **BHoM Adapter**.
+Below you will find the theory about the BHoM Adapter.
 
-To attach a new software to the BHoM framework, you can have a look at our [guide to build a **BHoM Toolkit**](The-BHoM-Toolkit).
+To get started with the development, have a look at our [guide to build a **BHoM Toolkit**](The-BHoM-Toolkit).
 
 <!-- Start Document Outline -->
 
@@ -15,8 +15,6 @@ To attach a new software to the BHoM framework, you can have a look at our [guid
 		* [Requests](#requests)
 		* [ActionConfig](#actionconfig)
 		* [Data Tags](#data-tags)
-* [How to Create Your Own Adapter?](#how-to-create-your-own-adapter)
-* [Notes](#notes)
 
 <!-- End Document Outline -->
 
@@ -164,10 +162,6 @@ Keep in mind that some objects might end up with multiple tags. For example, if 
 
 At the moment, each external software will likely require a different solution to attach those tags to the objects. If the software doesn't provide any solution to group objects or tag them, most of them provide a _Name_ that can be used to save both the BHoM name of the object followed by the tags. The convention we are using for that is "Name __Tags__:tag1_/_tag2_/_tag3" for an object that has 3 tags attached to it. This is obviously a bit of a hack and will be replaced by a more permanent solution when databases (i.e. Mongo) become more mainstream as a workflow. Tags will then be stored on a database along with other relevant information such as object's history every time an object is being pushed to any adapter.  
 
-
-# How to Create Your Own Adapter?
-
-In order to simplify the task of creating a new adapter we provide a template that you can use to give you a solid starting point. You can find more information on our [guide to build a **BHoM Toolkit**](The-BHoM-Toolkit).
 
 # Notes
 
