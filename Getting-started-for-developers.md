@@ -2,6 +2,8 @@ Welcome Developers! :rocket:
 
 Here's a quick start guide.
 
+After reading this, you might want to head to the [Introduction to BHoM_Adapter](https://github.com/BHoM/documentation/wiki/Introduction-to-the-BHoM_Adapter), and then [create your own Toolkit](https://github.com/BHoM/documentation/wiki/The-BHoM-Toolkit).
+
 <!-- Start Document Outline -->
 
 * [Building BHoM from Source](#building-bhom-from-source)
