@@ -8,22 +8,28 @@ To attach a new software to the BHoM framework, you can have a look at our [guid
 	* [What is an adapter?](#what-is-an-adapter)
 	* [The Adapter Interface](#the-adapter-interface)
 	* [Your Toolkits' Adapter extends the base BHoM_Adapter](#your-toolkits-adapter-extends-the-base-bhom_adapter)
-	* [Adapter actions (Public Adapter methods)](#adapter-actions-public-adapter-methods)
+	* [Adapter actions](#adapter-actions)
 	* [Adapter actions simple description](#adapter-actions-simple-description)
 	* [The Core Adapter Methods](#the-core-adapter-methods)
 * [Advanced BHoM_Adapter topics](#advanced-bhom_adapter-topics)
 	* [Public Adapter Methods - advanced parameters](#public-adapter-methods---advanced-parameters)
 		* [Requests](#requests)
-		* [Config](#config)
+		* [ActionConfig](#actionconfig)
 		* [Data Tags](#data-tags)
-	* [How the Public Adapter Methods work](#how-the-public-adapter-methods-work)
-		* [Execute](#execute)
-		* [Remove](#remove)
-		* [UpdateProperty](#updateproperty)
-		* [Pull](#pull)
-		* [Push](#push)
+* [How the Adapter Actions work](#how-the-adapter-actions-work)
 	* [The CRUD paradigm](#the-crud-paradigm)
+	* [CRUD methods description](#crud-methods-description)
+		* [Create](#create)
+		* [Read](#read)
+		* [Update](#update)
+		* [Delete](#delete)
+			* [Note: Deletion of objects with tag](#note-deletion-of-objects-with-tag)
 	* [Adapter actions: description in terms of CRUD](#adapter-actions-description-in-terms-of-crud)
+		* [Push](#push)
+		* [Pull](#pull)
+		* [Move](#move)
+		* [Remove](#remove)
+		* [Execute](#execute)
 * [How to Create Your Own Adapter?](#how-to-create-your-own-adapter)
 * [Notes](#notes)
 
@@ -61,9 +67,9 @@ A Toolkit can be seen as the *a concrete implementation of the BHoM_Adapter*, me
 You can read more on the Toolkit [here](The-BHoM-Toolkit).
 
 
-## Adapter actions (Public Adapter methods)
+## Adapter actions 
  
-First and foremost feature of the BHoM_Adapter are the its **Adapter Actions**, or *Public Adapter methods*. Those methods are first defined in the `BHoMAdapter.cs` file.
+First and foremost feature of the BHoM_Adapter are the its **Adapter Actions**.
 
 The Actions correspond to the front-end methods available to the end-user to connect BHoM with any external software. 
 
@@ -132,9 +138,11 @@ Introducing the **<u>Core</u> Adapter Methods**. These methods are what make *yo
 
 So where are those Core Adapter methods? Where do you write your code?
 
-As you will recall from what we said at the start, an *implementation of the BHoM_Adapter* is also called **Tookit**. The Toolkit is yet another solution contained in another repository; it's where you define your Core Adapter methods, among other things. It's the main repository that you will have to work with, and the only one in most of the cases! 
+As you will recall from what we said at the start, an *implementation of the BHoM_Adapter* is always contained in a **Tookit**. 
 
-This is why you should now head to the Wiki page dedicated to the Toolkits. You can come back here to deepen your understanding of the BHoM_Adapter later on, in case you need to work on it for some specific need.
+The Toolkit is a solution contained in another repository; it's where you define your Core Adapter methods, among other things. It's the main repository that you will have to work with, and the only one in most of the cases! 
+
+If you are unfamiliar with Toolkits, you should now head to the [Wiki page dedicated to the Toolkits](the **Toolkit** wiki page](https://github.com/BHoM/documentation/wiki/The-BHoM-Toolkit)). It's also usually enough to get you started.
 
 
 > **Important note: <u>read the Toolkit wiki</u>!**
@@ -154,49 +162,27 @@ This is why you should now head to the Wiki page dedicated to the Toolkits. You 
 
 ## Public Adapter Methods - advanced parameters
 
-As we said, to each Adapter Action corresponds a *Public Adapter Method*. Let's have a look at them in their context.
+As it can be noted, some Adapter Actions take particular input parameters that need to be explained: 
 
- ```c#
-namespace BH.Adapter
-{
-    public abstract partial class BHoMAdapter 
-    {
-        ...
-
-        /***************************************************/
-        /**** Public Adapter Methods                    ****/
-        /***************************************************/
-
-        public virtual List<IObject> Push(IEnumerable<IObject> objects, string tag = "", Dictionary<string, object> config = null) {...}
-
-        public virtual IEnumerable<object> Pull(IRequest request, Dictionary<string, object> config = null) {...}
-
-        public virtual int UpdateProperty(FilterRequest filter, string property, object newValue, Dictionary<string, object> config = null) {...}
-
-        public virtual int Delete(FilterRequest filter, Dictionary<string, object> config = null) {...}
-
-        public virtual bool Execute(string command, Dictionary<string, object> parameters = null, Dictionary<string, object> config = null) {...}
-
-        /***************************************************/
-
-        ....
-    }
-}
-```  
-
-As it can be noted, all Public Adapter Method take some kind of input parameter.
-
-Some of those parameters are quite self-explanatory. For example, the `Push` method takes a `IEnumerable<IObject> objects`, representing the object you want to push. The `Execute` method takes a `string` called `command` representing the command to be executed.
-
-That leaves us with some other parameters that need an explanation: the **Requests** (`IRequest` and `FilterRequest`), the **Config** (`Dictionary<string, object> config`) and the **Data Tags** (`string tag`). We will now go through them.
+- the **Requests**, 
+- the **ActionConfig**,
+- the **Data Tags**.
 
 ### Requests
 
-Requests (formerly called Queries) are used to define the results you want to receive from the external software. 
+Requests are an input to the Pull adapter Action. 
 
-The Request will most commonly be a simple filtering request, that basically filters out by object type. An example of this is the [`FilterRequest`](https://github.com/BHoM/BHoM/blob/51113dbafd41c1afa11916ce98348641bae884ab/Data_oM/Requests/FilterRequest.cs#L28-L41).
+They were formerly called Queries and are exactly that: Queries. You can specify a Request to do a variety of things that always involve Pulling data in from an external application or platform. For example:
+- you can Request the results of an FE analysis from a connected FEM software,
+- specify a GetRequest when using the HTTP_Toolkit to download some data from an online RESTFul Endpoint
+- query a connected Database, for example when using Mongo_Toolkit.
 
-This kind of Request contains a Tag field and a Type field. It means that if any match is found between objects that have the same Tag or Type specified in the Request, the Pull will return those objects.
+Requests can be defined in Toolkits to be working specifically with it.
+
+You can find some requests that are compatible with all Toolkits in the base BHoM object model.
+An example of those is the FilterRequest.
+
+The FilterRequest is a common type of request that basically requests objects by some specified type. See [`FilterRequest`](https://github.com/BHoM/BHoM/blob/51113dbafd41c1afa11916ce98348641bae884ab/Data_oM/Requests/FilterRequest.cs#L28-L41).
 
 In general, however, Requests can range from simple filters to define the object you want to be sent, to elaborated ones where you are asking the external tool to run a series of complex data manipulation and calculation before sending you the result. 
 
@@ -208,9 +194,19 @@ In general, however, Requests can range from simple filters to define the object
 > 
 > For those that use Mongo already, you might have noticed how much faster and convenient it is to let the database do the work for you instead doing that in Grasshopper. It also speeds up the data transfer in cases where the result is small in bytes but involves a lot of data to be calculated.
 
-### Config
+### ActionConfig
 
-The config parameters are there in case your adapter provides extra options to the user. Most of the adapters will probably not need this so this is an optional parameter by default.
+The  ActionConfig is an object type used to specify any kind of Configuration that might be used by the Adapter Methods. 
+
+The base ActionConfig provides some configurations that are available to all Toolkits (you can find more info about those in the code itself).
+
+You can inherit from the base ActionConfig to specify your own in your Toolkit. For example, if you are in the SpeckleToolkit, you will be able to find:
+- SpecklePushConfig: inherits from ActionConfig
+- SpecklePullConfig: inherits from ActionConfig
+
+this allows some data to be specified when Pushing/Pulling. 
+
+ActionConfig is an input to _all Adapter methods_, so you can reference configurations in any method you might want to override.
 
 ### Data Tags
 
@@ -221,115 +217,9 @@ Keep in mind that some objects might end up with multiple tags. For example, if 
 At the moment, each external software will likely require a different solution to attach those tags to the objects. If the software doesn't provide any solution to group objects or tag them, most of them provide a _Name_ that can be used to save both the BHoM name of the object followed by the tags. The convention we are using for that is "Name __Tags__:tag1_/_tag2_/_tag3" for an object that has 3 tags attached to it. This is obviously a bit of a hack and will be replaced by a more permanent solution when databases (i.e. Mongo) become more mainstream as a workflow. Tags will then be stored on a database along with other relevant information such as object's history every time an object is being pushed to any adapter.  
 
 
+# How the Adapter Actions work
 
-## How the Public Adapter Methods work
-
-Now that we have covered all the basics, we can go in more detail for all of the adapter methods.
-
-### Execute
-
-The Execute action is the simplest to explain. It is defined as follows:
-
-```c#
-bool Execute(string command, Dictionary<string, object> parameters = null, Dictionary<string, string> config = null);
-```
-
-The _Execute_ method provides a way to ask your software to do things that are not covered by the other methods. A few possible cases are asking the tool to run some calculations, print a report, save,... A dictionary of parameters is also provided if needed. In the case of print for example, it might be the folder where the file needs to be saved and the name given to the file. 
-
-The method returns _true_ if the command was executed successfully.
-
-
-### Remove
-
-The Remove action is defined as follows:
-```c#
-int Remove(IRequest request, ActionConfig config = null);
-```
-
-This method deletes every object that matches the filter. As discuss earlier, a frequent filter will be the type of object (i.e. BHoM object class) and the tag used to push it. 
-
-Keep in mind that an object with multiple tags on it will only see that tag removed from it but will not be deleted until the tag provided by the request is the only one on the object. This guaranties that elements created by other people/teams will not be damaged by your delete.
-
-The method returns the number of elements that have been removed from the external model.
-
-
-### UpdateProperty
-
-The UpdateProperty action is defined as follows:
-```c#
-int UpdateProperty(FilterRequest filter, string property, object newValue, Dictionary<string, string> config = null);
-```
-
-This method allows to modify existing objects by changing one of their property. The filter is used to define the objects that will be updated similarly to the filter used in _Delete_. The _property_ parameter corresponds to the name of the property the user wants to modify on all the objects matching the filter. Finally, the _newValue_ parameter is defining the new value that needs to be assigned to the corresponding property on all those objects.
-
-For example, to change the section property of all the bars with the tag "bars1", we would call
-```c#
-SectionProperty newSectionProperty = ...;
-int nb = UpdateProperty(new BaseFilter {Type: typeof(Bar), Tag: "bars1"}, "SectionProperty", newSectionProperty);
-```
-
-Notice that the object newValue could be a list as long as the size of the list corresponding to the number of objects matched by the filter. In that case, each object will have its property modified with the value found in the corresponding index in _newValue_. This is the same behaviour as provided by Grasshopper.
-
-For example, to change the location of all the nodes with the tag "nodes1", we would call
-```c#
-List<Point> newPositions = ...
-int nb = UpdateProperty(new BaseFilter {Type: typeof(Node), Tag: "nodes1"}, "Point", newPositions);
-```
-
-If the number of new values doesn't match the number of filtered objects (or isn't a single item), the update will fail.
-
-The UpdateProperty method returns the number of objects that have been updated successfully.
-
-
-### Pull
-
-The Pull action is defined as follows:
-```c#
-IEnumerable<object> Pull(IRequest request, Dictionary<string, string> config = null);
-```
-
-This method essentially provides a way to get objects from the external software based on a specific Request (which is essentially a query), as discussed in [its related section](#requests).
-
-Note that the method returns a list of `object`, because the pulled objects are not necessarily BHoM objects (such as strings, numbers, but also any other type, really).
-
-#### Object casting for pulled objects
-
-The Pull method returns a list of objects because you can potentially pull any kind of data from your adapter. 
-
-Even if you have pushed `IBHoMObjects` to, say, a .json file using the FileAdapter, and you now want to pull those BHoMObjects back, you will have to keep in mind that some sub-properties of those BHoMObjects could be non-BHoMObjects (e.g. you could have stored anything in their `CustomData` property).
-
-So how should you deal with object pulled out of an adapter? Let's make an example.
-
-Say you have pulled a list of objects and you have stored them in a `List<object> resultList`.
-
-If you are confident about the type of object you are pulling, e.g. you know you will pull only BHoMObjects, you can use `resultList.Cast<BHoMObject>()`. 
-
-Otherwise, you can use `resultList.OfType<BHoMObject>()`. 
-
-The first option is faster, the second is safer. 
-
-
-
-### Push
-
-The Push action is defined as follows:
-```c#
-List<IObject> Push(IEnumerable<IObject> objects, string tag = "", Dictionary<string, string> config = null);
-```
-
-This method pushes the list of objects provided by the first parameter and attaches a tag to them. As discussed above, the Push will actually either create, replace, update or even delete some objects based on the category they fall in.
-
-Let's look at the Venn diagram between the new objects being pushed and the objects with that tag already existing in the external software. 
-
-[[/images/VennDiagram.png]]
-
-The new objects that are not found in the software will simply be created. The objects that are both found in the new and the existing set will be replaced. Finally, the objects that are not found in the new set are simply deleted. Obviously, all objects without the matching tag will simply be ignored.
-
-In practice, things are a bit more complicated since we also need to take care of merging objects that are the same even if they don't share a tag. This is why we provide a series of helper functions for the push so those implementing a new adapter don't have to solve this problem again. We will discuss this in details in the next section. The section after that will focus on what you need to do if you want to create your own adapter.
-
-
-
-
+Now that we have covered all the basics, we can go in more detail for all of the adapter Actions.
 
 ## The CRUD paradigm
 
@@ -343,35 +233,138 @@ A very common **paradigm** that describes **all the possible action types** is [
 
 Let's do some first considerations on those actions:
 
-- Read and Delete are quite self-explanatory; in addition, regardless of the context, they are usually quite straightforward to implement.  
+- Read and Delete are quite self-explanatory; regardless of the context, they are usually quite straightforward to implement.  
 
 - Create and Update, on the other hand, can sometimes overlap.
 
-Let's consider for example the case where we are _pushing_ BHoM objects from Grasshopper to an external software. The first time those objects are pushed, we expect them to be *created* in the external software. The following times we expect the existing objects to be *updated* (or *replaced*) by the new ones. 
+Let's consider for example the case where we are _pushing_ BHoM objects from Grasshopper to an external software. The first time those objects are pushed, we expect them to be *created* in the external software. The following times we expect the existing objects to be *updated* with the parameters specified in the new ones. 
 
-If we kept the "update" behaviour completely separate from the "create" one, the end user would have to manually do quite a lot of work between different exports. For example, after a first *push* done in Grasshopper, the end user would be required to re-wire everything into an "update" component - since a first export was already done.
 
-This is why we settled for the current intermediate solution, which we will further explain below.
+## CRUD methods description
 
-> **Another possible paradigm**
->
-> If we put _Delete_ aside for a moment, an alternative paradigm to consider would be **I/O**. This is nothing more than a simple interface of type Push vs Pull, Write vs Read, To vs From, however you want to call it.
-This is what we used in an earlier version of the BHoM, the 1.0.  
-While this might be sufficient in a lot of cases, and might simplify the overall code structure quite a lot, it doesn't always leave the user with enough control on what is going on, so we opted for the current solution.
+The CRUD methods are the actual methods have to be implemented in the specific Toolkits.
+Their scope has to be kept strictly to a minimum, as explained below.
+
+
+### Create
+Create must take care only of Creating, or exporting, the objects.
+Anything else is out of its scope. 
+
+For example, a logic that takes care of checking whether some object already exists in the External model – and, based on that, decides whether to export or not – cannot sit in the Create method, but has rather to be included in the Push. 
+This very case (checking existing object) is actually already covered by the Push logic, as we will see later.
+
+The main point is: keep the Create simple. It will be called when appropriate by the Push, as we will see later.
+
+
+### Read
+The Read has to take care of importing objects from the outside program. There are many available overloads for the Read, all of them called as appropriate by the Pull, and also by the Push, as we will see later.
+
+### Update
+The Update has to take care of copying properties from from a new version of an object (typically, the one currently being Pushed) to an old version of an object (typically, the one that has been Read from the external model). 
+
+The update will be called when appropriate by the Push, as we will see later.
+
+### Delete
+The Update has to take care of deleting an object from an external model.
+The Delete is called when activating the Remove Adapter Action, or by the Push as we will see later.
+
+#### Note: Deletion of objects with tag
+By default, an object with multiple tags on it will not be deleted; it only will get that tag removed from itself.
+
+This guaranties that elements created by other people/teams will not be damaged by your delete.
+
+
 
 ## Adapter actions: description in terms of CRUD
 
- * **Push**: this covers both Create and Replace. If objects don't exist yet, they are created, if they do, they are being replaced. It will also handle the case where the number of objects changes between pushes. This is by far the most complicated operation so it will be presented in more details later.
- 
-* **Pull**: This is essentially a simple call to _Read_ and that grab all the objects corresponding to a query (`IRequest`). There is some additional logic related to technicalities, for instance how we deal with different IRequests and different object types (IBHoMObject vs IObjects vs IResults, etc).
+We can now fully understand the Adapter Actions, as we can draw the relationships with their backing CRUD methods.
 
-* **Move**: Move performs a Pull and then a Push. It's greatly helpful in converting a model from a software to another without having to load all the data in the UI (i.e., doing separately a Pull and then a Push), which would prove too computationally heavy for larger models.
+### Push
 
-* **UpdateProperty**: Instead of replacing/modifying entire objects, this will update one of their property with a new value. This is not much used, but it can be useful to override only the minimum required amount of information from the objects.
+The Push action is defined as follows:
+```c#
+ public virtual List<object> Push(IEnumerable<object> objects, string tag = "", PushType pushType = PushType.AdapterDefault, ActionConfig actionConfig = null)
+```
+
+This method Pushes input objects using different combinations of the CRUD methods depending on the PushType input. 
+
+![image](https://user-images.githubusercontent.com/6352844/74738489-ec15cd80-524e-11ea-86a7-a3f68f35ec68.png)
 
 
-* **Remove**: This will delete all the objects that match a specific filter. It is essentially a call to Delete, but it can be overrided to provide some additional logic.
-* **Execute**: This is used to ask the external software to execute a specific command such as _Run_.
+The Push will either create, update or even delete some objects based on the category they fall in.
+
+Let's look at the Venn diagram between the new objects being pushed and the objects with that tag already existing in the external software. 
+
+[[/images/VennDiagram.png]]
+
+The new objects that are not found in the software will simply be created. The objects that are both found in the new and the existing set will be replaced. Finally, the objects that are not found in the new set are simply deleted. Obviously, all objects without the matching tag will simply be ignored.
+
+In practice, things are a bit more complicated since we also need to take care of merging objects that are the same even if they don't share a tag. This is why we provide a series of helper functions for the push so those implementing a new adapter don't have to solve this problem again. We will discuss this in details in the next section. The section after that will focus on what you need to do if you want to create your own adapter.
+
+In this link below, you can find an extensive Flow Diagram that explains the whole Push.
+
+[Push Action flow diagram](https://github.com/BHoM/BHoM_Adapter/files/4218880/191003-Adapter.workflows-PROPOSED_mergedALT2andALT1.1.-cleaned.pdf)
+
+
+### Pull
+
+The Pull action is defined as follows:
+```c#
+IEnumerable<object> Pull(IRequest request, Dictionary<string, string> config = null);
+```
+
+This is essentially a simple call to _Read_ and that grab all the objects corresponding to a query (`IRequest`). There is some additional logic related to technicalities, for instance how we deal with different IRequests and different object types (IBHoMObject vs IObjects vs IResults, etc).
+
+![image](https://user-images.githubusercontent.com/6352844/74739504-def9de00-5250-11ea-807f-d38df3a8e4f1.png)
+
+
+This method essentially provides a way to get objects from the external software based on a specific Request (which is essentially a query), as discussed in [its related section](#requests).
+
+Note that the method returns a list of `object`, because the pulled objects are not necessarily BHoM objects (such as strings, numbers, but also any other type, really).
+
+
+### Move
+
+Move performs a Pull and then a Push. 
+
+![image](https://user-images.githubusercontent.com/6352844/74739349-8de9ea00-5250-11ea-9812-32768f59a10a.png)
+
+
+It's greatly helpful in converting a model from a software to another without having to load all the data in the UI (i.e., doing separately a Pull and then a Push), which would prove too computationally heavy for larger models.
+
+![image](https://user-images.githubusercontent.com/6352844/74739474-cd183b00-5250-11ea-8954-e41200bf300c.png)
+
+
+
+### Remove
+
+The Remove action is defined as follows:
+```c#
+int Remove(IRequest request, ActionConfig config = null);
+```
+
+This method simply calls Delete. 
+
+![image](https://user-images.githubusercontent.com/6352844/74739638-2a13f100-5251-11ea-89cb-1e9efd804efb.png)
+
+You might find some Toolkits that, prior to calling Delete, add some logic to the Action, for example to deal with a particular input Request. 
+
+The method returns the number of elements that have been removed from the external model.
+
+
+
+### Execute
+
+The Execute is defined as follows:
+
+```c#
+public virtual Output<List<object>, bool> Execute(IExecuteCommand command, ActionConfig actionConfig = null)
+```
+
+The _Execute_ method provides a way to ask your software to do things that are not covered by the other methods. A few possible cases are asking the tool to run some calculations, print a report, save,... A dictionary of parameters is also provided if needed. In the case of print for example, it might be the folder where the file needs to be saved and the name given to the file. 
+
+The method returns _true_ if the command was executed successfully.
+
 
 
 
