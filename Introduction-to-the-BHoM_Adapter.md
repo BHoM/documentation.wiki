@@ -1,9 +1,8 @@
 Below you will find the **theory about the BHoM Adapter**.
 
 > #### **Useful links** to get started
+> - [Structure of the BHoM framework](https://github.com/BHoM/documentation/wiki/Structure-of-the-BHoM)
 > - [Getting started for developers](https://github.com/BHoM/documentation/wiki/Getting-started-for-developers)
-> - [Introduction to BHoM_Adapter](https://github.com/BHoM/documentation/wiki/Introduction-to-the-BHoM_Adapter)
-> - [Adapter Actions](https://github.com/BHoM/documentation/wiki/Adapter-Actions)
 
 <!-- Start Document Outline -->
 ## Contents
