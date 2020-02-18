@@ -118,7 +118,7 @@ That is because all those methods are [defined as `virtual`](https://docs.micros
 > **Additional note: why have we chosen the "Adapter Actions" strategy? Why using 5 different methods, and not something simpler, like "Export" and "Import"?**
 >
 > We have tailored the Public Adapter Methods to balance two competing aspects:
-> 1) Maximise code scalability[^1];
+> 1) Maximise code scalability;
 > 2) Maximise ease of use.
 > 
 > You will find more information in the advanced parts of the wiki below.
