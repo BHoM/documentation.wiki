@@ -1,4 +1,4 @@
-This page explains how to create what we call a **Toolkit**.
+This page explains how to develop what we call a **Toolkit**.
 
 <br/>
 
@@ -15,7 +15,7 @@ ___________________________________________________________________
 <br/>
 
 
-## Content
+## Contents
 
 <!-- Start Document Outline -->
 * [What is a Toolkit?](#what-is-a-toolkit)
