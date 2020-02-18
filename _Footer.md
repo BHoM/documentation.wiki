@@ -1,1 +1,0 @@
-[^1]: Quoting [this very well written article about Scalability](https://blog.sarasarya.com/what-the-hell-is-scalable-code-anyway-f6626ad78227), we can say that Code scalability means "that if a new requirements come to you, in how much of a change, you can adapt to that requirement. The lesser the lines required, the more scalable the code is". 
