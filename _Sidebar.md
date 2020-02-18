@@ -25,7 +25,6 @@
 [**The Toolkit**](The-BHoM-Toolkit)   
 [**The UI**](BH.UI-‐-Expose-Your-Code-to-UIs)   
 [**The Tests**](BHoM_Test:-Raise-Confidence-in-the-Code)  
-[**Getting started for devs**](https://github.com/BHoM/documentation/wiki/Getting-started-for-developers)
 
 
 - _Guidelines_:   
