@@ -123,7 +123,9 @@ The new objects that are not found in the software will simply be created. The o
 
 In practice, things are a bit more complicated since we also need to take care of merging objects that are the same even if they don't share a tag. This is why we provide a series of helper functions for the push so those implementing a new adapter don't have to solve this problem again. We will discuss this in details in the next section. The section after that will focus on what you need to do if you want to create your own adapter.
 
-In this link below, you can find an extensive Flow Diagram that explains the whole Push.
+#### Complete flow diagram of the Push
+
+If you click on the image below you can find an extensive Flow Diagram that explains the whole Push.
 
 <a href="https://github.com/BHoM/BHoM_Adapter/files/4218880/191003-Adapter.workflows-PROPOSED_mergedALT2andALT1.1.-cleaned.pdf">
 <img src="https://user-images.githubusercontent.com/6352844/74760173-ea113600-5271-11ea-90c6-7e4f8302b79e.png">
