@@ -118,137 +118,121 @@ Once the solution is created:
 
 The template creates the correct file names, class names and namespaces to be used for you. 
 
-To get started there are four files to have a first look at:
+### Main Adapter file and constructor
+The main Adapter file sits in the root of the Adapter project and must have a name in the format :`SoftwareName_ Adapter.cs`.
 
-### _SoftwareName_ Adapter.cs
+The content of this file should be limited to the following items:
+- The constructor of the Adapter. You should always have only one constructor for your Adapter.   
+You may add input parameters to the constructor: these will appear in any UI when an user tries to create it.  
+The constructor should define some or all of the Adapter properties:
+   - the Adapter Settings;
+   - the Adapter Dependency Types;
+   - the Adapter Comparers;
+   - the AdapterIdName;
+   - any other protected/private property as needed.
+- A few protected/private fields (methods or variables) that you might need share between all the Adapter files (given that the Adapter is a `partial` class, so you may share variables across different files). Please limit this to the essential.
 
-Main file for the adapter class. Here you will have to specify the constructor.
+### Implement the CRUD methods
 
-In this file you can also include any private local fields that you might need share between all the adapter files (given that your SoftwareName_Adapter is a `partial` class).
+The CRUD folder should contain all the needed CRUD methods. 
 
+The CRUD methods implementation details can be seen in [their dedicated page](https://github.com/BHoM/documentation/wiki/The-CRUD-methods).
 
-### Create
+Here we will cover a convention that we use: the CRUD "interface methods".
 
-The Create method scope should in general be limited to this:
-- calling some conversion from BHoM to the object model of the specific software and a 
-- Use the external software API to export the objects.
+In the template, you can see how for all CRUD method there is an interface method called `ICreate`, `IRead`, etc.
 
-If no API calls are necessary to convert the objects, the best practice is to do this conversion in a `ToSoftwareName` file that extends the public static class `Convert`. See the [GSA_Toolkit](https://github.com/BHoM/GSA_Toolkit) for an example of this.
+These interface methods are the ones called by the adapter. You can then create as many CRUD methods as you want, even one per each object type that you need to create. The interface method is the one that will be called as appropriate by the Adapter Actions. From there, you can dispatch to the other CRUD methods **of the same type** that you might have created.
 
-If API calls are required for the conversion, it's best to include the conversion process directly in the Create method. See [Robot_Toolkit](https://github.com/BHoM/Robot_Toolkit) for an example of this.
+For example, [in GSA_Toolkit you can find something similar to this](https://github.com/BHoM/GSA_Toolkit/blob/c5bcd1af40a51a9e1e850202523e5f00621edd1b/GSA_Adapter/CRUD/Create.cs#L42-L61):
+```cs
+        protected override bool ICreate<T>(IEnumerable<T> objects, ActionConfig actionConfig = null)
+        {
+           return CreateObject((obj as dynamic));
+        }
+```
 
-In the template, you will find some methods to get you started for creating `BH.oM.Structure.Element.Bar` objects.
-
-### Read
-
-The read method is responsible for reading the external model and returning all objects that respect some rule (or, simply, all of them).
-
-The Read method scope should in general be specular to the Create:
-- Use the external software API to import the objects.
-- Call some conversion from the object model of the specific software to the BHoM object model.
-
-Like for the Create, if no API calls are necessary to convert the objects, the best practice is to do this conversion in a `FromSoftwareName` file that extends the public static class `Convert`. See the [GSA_Toolkit](https://github.com/BHoM/GSA_Toolkit) for an example of this.
-
-Otherwise, if API calls are required for the conversion, it's best to include the conversion process directly in the Read method. See [Robot_Toolkit](https://github.com/BHoM/Robot_Toolkit) for an example of this.
-
-
-
-### AssignNextFreeId
-
-Contains a method for returning a free index that can be used in the creation process. Important method to implement to get pushing of dependant properties working correctly. Some more info given in the template. For example see: [GSA Next Index](https://github.com/BHoM/GSA_Toolkit/blob/master/GSA_Adapter/CRUD/NextId.cs) and _Add link to robot file_.
+The the statement `CreateObject((obj as dynamic))` does what is called **dynamic dispatching**. It calls automatically other Create methods (called `CreateObject` - all [overloading](https://www.geeksforgeeks.org/c-sharp-method-overloading/) each other) that take different object types as input.
 
 
 
+### Additional methods and properties
+The mapping from the Adapter Actions to the CRUD methods does need some help from the developer of the Toolkit. 
 
-### Utilising the helper methods in the BHoMAdapter
+This is generally done through additional methods and properties that need to be implemented or populated by the developer.
 
-A lot of functionality for Pushing as well as Pulling objects from a software has been implemented as helper methods in the BHoMAdapter base class. Some functionality implemented that can be utilised are:
+* Pushing of dependant objects
 * Merging objects deemed to be the same
 * Merging incoming objects with objects already existing in the model
-* Pushing of dependant objects
 * Applying an software specific 'id' to the objects being pushed
 
-To utilise these methods some additional methods will need to be implemented as well as some settings done. After all settings have been gone through one by one, some general code snippets that could be copied will be presented lower down this page.
 
-### Pushing of dependant objects
-An example of pushing of dependant objects would be pushing bars into an analysis package. To be able to create a bar one generally first need to create nodes as well as section properties. To get the BHoMAdapter to do this for you, one setting in the config needs to be set and one method needs to be implemented.
+### Dependency types
 
-First the one need to set the config file (which is generally done in the constructor):
+This is an important concept:
 
-`Config.SeparateProperties = true;`
+> **BHoM does not define a relationship chain between most Object Types.**
 
-Then the following method needs to be implemented:
+This is because our Object Model aims to be as abstract and context-free as possible, so it can be applied to all possible cases.
 
-`protected override List<Type> DependencyTypes<T>()`
+If we were to define a relationship between all types, things would be more complicated than they already are. A typical scenario is the following.
+Some FE analysis software define Loads (e.g. weight) as independent properties, that can be Created first and then applied to some objects (for example, to a beam).
+Others require you to first define the object owning the Load (e.g. a beam), and then define the Load to be applied to it (the weight).
 
-For the example case of the bar, where we want to first push nodes and section properties this could be implemented as (a slightly more general implementation for several types will be given lower down):
+We can't have a generalised relationship between the beams and the loads, because not all external software packages agree on that. We should pick one. So instead, we pick none.
 
+> #### Note: optional feature
+> You can also avoid creating a relationship chain at all - if you are fine with exporting a flat collection of objects.   You can activate/deactivate this Adapter feature by configure the Setting: `m_AdapterSettings.HandleDependencies` to true or false. If you enable this, you must implement `DependencyTypes` as explained below.
+
+
+#### Dependency types in practice
+We solve this situation by defining the `DependencyTypes` property:
 ```cs
-namespace BH.Adapter.GSA
-{
-    public partial class GSAAdapter 
-    {
-        /***************************************************/
-        /**** BHoM Adapter Interface                    ****/
-        /***************************************************/
-
-        protected override List<Type> DependencyTypes<T>()
-        {
-            Type type = typeof(T);
-            if(type = typeof(Bar)
-                return new List<Type>(){typeof(ISectionProperty), typeof(Node)};
-        }
-    }
-}
-
+Dictionary<Type, List<Type>> DependencyTypes { get; }
 ```
+This is a property of the single Adapter – that is, it can be different for different software connections.
 
-This code should sit in the .cs file called DependencyTypes and be placed under the Types folder. For an example file that will work for most structural adapters the following file from the gsa toolkit can be copied over:
+The Toolkit developer should populate this accordingly to the inter-relationships that the BHoMObject hold in the perspective of the external software.
 
-[Dependecy Types GSA](https://github.com/BHoM/GSA_Toolkit/blob/master/GSA_Adapter/Types/DependencyTypes.cs)
+The Dictionary key is the Type for which you want to define the Dependencies; the value is a List of Types that are the dependencies.
 
-
-### Merging of objects
-The BHoMAdapter is if set up to do so, making use of [IEqualityComparers](https://msdn.microsoft.com/en-us/library/ms132151(v=vs.110).aspx) for merging of both incoming objects deemed the same as well as merging incoming objects with objects already in the model. Example of a couple of EqualityComparers have already been implemented:
-
-* [Checking node proximity](https://github.com/BHoM/BHoM_Engine/blob/master/Structure_Engine/Objects/EqualityComparers/NodeDistanceComparer.cs)
-* [Checking same name on objects](https://github.com/BHoM/BHoM_Engine/blob/master/BHoM_Engine/Objects/EqualityComparers/BHoMObjectNameComparer.cs)
-
-To make use of these comparers and get the BHoMAdapter to merge for example nodes that are in the same position one need to make sure two settings in the Config are set:
-
+An example [from GSA_Toolkit](https://github.com/BHoM/GSA_Toolkit/blob/c5bcd1af40a51a9e1e850202523e5f00621edd1b/GSA_Adapter/GSAAdapter.cs#L59-L68):
 ```cs
-            Config.MergeWithComparer = true;
-            Config.ProcessInMemory = false;
-```
-
-On top of this You will need to override the method called `Comparer<T>()`. For the example of merging nodes based on the position an implementation of this method could look like:
-
-```cs
-namespace BH.Adapter.GSA
+DependencyTypes = new Dictionary<Type, List<Type>>
 {
-    public partial class GSAAdapter
-    {
-        /***************************************************/
-        /**** BHoM Adapter Interface                    ****/
-        /***************************************************/
-
-        protected override IEqualityComparer<T> Comparer<T>()
-        {
-            Type type = typeof(T);
-            if (type == typeof(Node))
-                return (IEqualityComparer<T>)new BH.Engine.Structure.NodeDistanceComparer(3); //Create a node distance comparer checking down to 3 decimal places
-            else
-                return EqualityComparer<T>.Default;
-            
-        }
-    }
+    {typeof(BH.oM.Structure.Loads.Load<Node>), new List<Type> { typeof(Node) } },
+    ...
 }
 ```
 
-This should sit in the .cs file called Comparer.cs under the folder Types. For an implementation of this that would work as a starting point for most structural adapters please see [this](https://github.com/BHoM/GSA_Toolkit/blob/master/GSA_Adapter/Types/Comparer.cs).
 
-### Update
-If merging has been implemented according to the above, the method called UpdateObejcts will be called for any objects deemed to already exist in the model. The standard implementation for this is to delete the existing ones and the create the new ones. If this does not work for the software you are implementing this method can be overridden.
+### Comparers
+The comparison between objects is needed in many scenarios, most notably [in the Push, when you need to tell an old object from a new one](https://github.com/BHoM/documentation/wiki/Adapter-Actions#push).
+
+In the same way that the BHoM Object model cannot define all possible relationships between the object types, it is also not possible to collect all possible ways of comparing the object with each other. Some software might want to compare two objects in a way, some in another.
+
+> #### Note: optional feature
+> You can also avoid creating a default comparers - if you are fine for the BHoM to use the default C# [IEqualityComparer](https://msdn.microsoft.com/en-us/library/ms132151(v=vs.110).aspx).  
+
+#### Adapter Comparers in practice
+
+By default, if no specific Comparer is defined in the Toolkit, the Adapter uses the [IEqualityComparers](https://msdn.microsoft.com/en-us/library/ms132151(v=vs.110).aspx) to compare the objects. 
+
+There are also some specific comparers for a few object types, most notably:
+* [Node comparer - by proximity](https://github.com/BHoM/BHoM_Engine/blob/master/Structure_Engine/Objects/EqualityComparers/NodeDistanceComparer.cs)
+* [BHoMObject name comparer](https://github.com/BHoM/BHoM_Engine/blob/master/BHoM_Engine/Objects/EqualityComparers/BHoMObjectNameComparer.cs)
+
+However you may choose to specify different comparers for your Toolkit. You must specify them in the Adapter Constructor.
+
+An example [from GSA_Toolkit](https://github.com/BHoM/GSA_Toolkit/blob/c5bcd1af40a51a9e1e850202523e5f00621edd1b/GSA_Adapter/GSAAdapter.cs#L50-L57):
+```cs
+            AdapterComparers = new Dictionary<Type, object>
+            {
+                {typeof(Bar), new BH.Engine.Structure.BarEndNodesDistanceComparer(3) },
+                ...
+            };
+```
+
 
 <br/><br/>
 <br/><br/>
