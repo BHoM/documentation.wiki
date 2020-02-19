@@ -20,7 +20,7 @@ ___________________________________________________________________
 * [How the Adapter Actions work](#how-the-adapter-actions-work)
 	* [The CRUD paradigm](#the-crud-paradigm)
 	* [CRUD methods in depth](#CRUD-methods-details-and-implementation)
-	* [Adapter actions: description in terms of CRUD](#adapter-actions-description-in-terms-of-crud)
+	* [Adapter actions: complete description](#adapter-actions-complete-description)
 		* [Push](#push)
 		* [Pull](#pull)
 		* [Move](#move)
