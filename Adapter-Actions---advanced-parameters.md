@@ -13,7 +13,7 @@ As it can be noted, the Adapter Actions have some particular input parameters:
 
 The ActionConfig is an object type used to specify any kind of Configuration that might be used by the Adapter Actions. 
 
-This means that it can contain configurations that are specific to certain Actions (e.g. only to the Push, only to the Pull), and that a certain Push might be activated with a different Push ActionConfig than another one. This makes the ActionConfig different from the [Adapter Settings](https://github.com/BHoM/documentation/wiki/The-BHoM-Toolkit#the-adapter-settings) (which are permanent `static` global settings).
+This means that it can contain configurations that are specific to certain Actions (e.g. only to the Push, only to the Pull), and that a certain Push might be activated with a different Push ActionConfig than another one. This makes the ActionConfig different from the [Adapter Settings](https://github.com/BHoM/documentation/wiki/The-BHoM-Toolkit#the-adapter-settings) (which are `static` global settings).
 
 The base ActionConfig provides some configurations that are available to all Toolkits (you can find more info about those in the code itself).
 
