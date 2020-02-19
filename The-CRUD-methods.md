@@ -3,7 +3,7 @@ The CRUD methods are the actual methods have to be implemented in the specific T
 Their scope has to be kept strictly to a minimum, as explained below.
 
 
-## Create
+# Create
 Create must take care only of Creating, or exporting, the objects.
 Anything else is out of its scope. 
 
@@ -12,7 +12,7 @@ This very case (checking existing object) is [already covered by the Push logic]
 
 The main point is: keep the Create simple. It will be called when appropriate by the Push.
 
-### In practice
+## The Create in practice
 The Create method scope should in general be limited to this:
 - calling some conversion from BHoM to the object model of the specific software and a 
 - Use the external software API to export the objects.
@@ -22,6 +22,15 @@ If no API calls are necessary to convert the objects, the best practice is to do
 If API calls are required for the conversion, it's best to include the conversion process directly in the Create method. See [Robot_Toolkit](https://github.com/BHoM/Robot_Toolkit) for an example of this.
 
 In the [Toolkit template](https://github.com/BHoM/documentation/wiki/The-BHoM-Toolkit), you will find some methods to get you started for creating `BH.oM.Structure.Element.Bar` objects.
+
+
+### AssignNextFreeId
+
+This is a method for returning a free index that can be used in the creation process. 
+
+Important method to implement to get pushing of dependant properties working correctly. Some more info given in the [Toolkit template](https://github.com/BHoM/documentation/wiki/The-BHoM-Toolkit/). 
+
+
 
 ### Read
 The read method is responsible for reading the external model and returning all objects that respect some rule (or, simply, all of them).
