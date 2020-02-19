@@ -25,7 +25,7 @@ ___________________________________________________________________
 		* [Move](#move)
 		* [Remove](#remove)
 		* [Execute](#execute)
-* [Next step: how to Create Your Own Adapter?](#how-to-create-your-own-adapter)
+* [Next step: create your own Adapter](#next-steps-create-your-own-adapter)
 
 <!-- End Document Outline -->
 
