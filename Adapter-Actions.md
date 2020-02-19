@@ -19,11 +19,7 @@ ___________________________________________________________________
 
 * [How the Adapter Actions work](#how-the-adapter-actions-work)
 	* [The CRUD paradigm](#the-crud-paradigm)
-	* [CRUD methods description](#crud-methods-description)
-		* [Create](#create)
-		* [Read](#read)
-		* [Update](#update)
-		* [Delete](#delete)
+	* [CRUD methods in depth](#CRUD-methods-details-and-implementation)
 	* [Adapter actions: description in terms of CRUD](#adapter-actions-description-in-terms-of-crud)
 		* [Push](#push)
 		* [Pull](#pull)
@@ -41,7 +37,7 @@ ___________________________________________________________________
 <br/>
 
 # How the Adapter Actions work
-As we've seen, the Adapter Actions are backed by what we call *CRUD* methods. Let's see what that means.
+As we've said before, the Adapter Actions are backed by what we call *CRUD* methods. Let's see what that means.
 
 ## The CRUD paradigm
 A very common **paradigm** that describes **all the possible action types** is [CRUD](https://en.wikipedia.org/wiki/Create,_read,_update_and_delete). This paradigm says that, regardless of the connection being made, the connector actions can be always categorised as:
@@ -88,7 +84,17 @@ The following times, we expect the existing objects to be `Update`d with the par
 > 3) maximise [code scalability](https://stackoverflow.com/a/9420039/3873799)
 > 4) Ease of development – learn once, implement everywhere
 
+## CRUD methods: details and implementation
+You can read more about the CRUD methods and how you should implement them [in their dedicated page]().
 
+The paragraphs that follow down below are dedicated to explaining the relationship between the CRUD methods and the Adapter Actions.  
+For beginners, this is not needed – you just need to understand that CRUD methods are called by the Adapter Actions.
+
+You may continue reading:
+1. Our [guide to build a **BHoM Toolkit**](https://github.com/BHoM/documentation/wiki/The-BHoM-Toolkit).
+2. [How to implement the CRUD methods in your Toolkit]()
+
+# Advanced topics
 ## Adapter actions: complete description
 
 We can now fully understand the Adapter Actions, complete of their relationships with their backing CRUD methods.
@@ -184,40 +190,6 @@ public virtual Output<List<object>, bool> Execute(IExecuteCommand command, Actio
 The _Execute_ method provides a way to ask your software to do things that are not covered by the other methods. A few possible cases are asking the tool to run some calculations, print a report, save,... A dictionary of parameters is also provided if needed. In the case of print for example, it might be the folder where the file needs to be saved and the name given to the file. 
 
 The method returns _true_ if the command was executed successfully.
-
-## CRUD methods description
-
-The CRUD methods are the actual methods have to be implemented in the specific Toolkits.
-Their scope has to be kept strictly to a minimum, as explained below.
-
-
-### Create
-Create must take care only of Creating, or exporting, the objects.
-Anything else is out of its scope. 
-
-For example, a logic that takes care of checking whether some object already exists in the External model – and, based on that, decides whether to export or not – cannot sit in the Create method, but has rather to be included in the Push. 
-This very case (checking existing object) is actually already covered by the Push logic, as we will see later.
-
-The main point is: keep the Create simple. It will be called when appropriate by the Push, as we will see later.
-
-
-### Read
-The Read has to take care of importing objects from the outside program. There are many available overloads for the Read, all of them called as appropriate by the Pull, and also by the Push, as we will see later.
-
-### Update
-The Update has to take care of copying properties from from a new version of an object (typically, the one currently being Pushed) to an old version of an object (typically, the one that has been Read from the external model). 
-
-The update will be called when appropriate by the Push, as we will see later.
-
-### Delete
-The Update has to take care of deleting an object from an external model.
-The Delete is called when activating the Remove Adapter Action, or by the Push as we will see later.
-
-#### Note: Deletion of objects with tag
-By default, an object with multiple tags on it will not be deleted; it only will get that tag removed from itself.
-
-This guaranties that elements created by other people/teams will not be damaged by your delete.
-
 
 
 
