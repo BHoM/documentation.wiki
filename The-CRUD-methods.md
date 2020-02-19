@@ -12,7 +12,7 @@ This very case (checking existing object) is [already covered by the Push logic]
 
 The main point is: keep the Create simple. It will be called when appropriate by the Push.
 
-## The Create in practice
+## The Create method in practice
 The Create method scope should in general be limited to this:
 - calling some conversion from BHoM to the object model of the specific software and a 
 - Use the external software API to export the objects.
@@ -32,12 +32,12 @@ Important method to implement to get pushing of dependant properties working cor
 
 
 
-### Read
+# Read
 The read method is responsible for reading the external model and returning all objects that respect some rule (or, simply, all of them).
 
 There are many available overloads for the Read. You should assume that any of them can be [called "when appropriate" by the Push and Pull adapter actions](https://github.com/BHoM/documentation/wiki/Adapter-Actions/).
 
-### In practice
+## The Read method in practice
 The Read method scope should in general be specular to the Create:
 - Use the external software API to import the objects.
 - Call some conversion from the object model of the specific software to the BHoM object model.
@@ -46,19 +46,19 @@ Like for the Create, if no API calls are necessary to convert the objects, the b
 
 Otherwise, if API calls are required for the conversion, it's best to include the conversion process directly in the Read method. See [Robot_Toolkit](https://github.com/BHoM/Robot_Toolkit) for an example of this.
 
-### Update
+# Update
 The Update has to take care of copying properties from from a new version of an object (typically, the one currently being Pushed) to an old version of an object (typically, the one that has been Read from the external model). 
 
 The update will be [called when appropriate by the Push](https://github.com/BHoM/documentation/wiki/Adapter-Actions/).
 
-### In practice
+## The Update method in practice
 WIP
 
-### Delete
+# Delete
 The Update has to take care of deleting an object from an external model.
 The Delete is called by these Adapter Actions: the Remove and the Push. See the [Adapter Actions page for more info](https://github.com/BHoM/documentation/wiki/Adapter-Actions/).
 
-### In practice
+### The Delete method in practice
 
 #### Deletion of objects with tag
 By default, an object with multiple tags on it will not be deleted; it only will get that tag removed from itself.
