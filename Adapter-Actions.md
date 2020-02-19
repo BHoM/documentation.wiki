@@ -41,24 +41,51 @@ ___________________________________________________________________
 <br/>
 
 # How the Adapter Actions work
+As we've seen, the Adapter Actions are backed by what we call *CRUD* methods. Let's see what that means.
 
 ## The CRUD paradigm
+A very common **paradigm** that describes **all the possible action types** is [CRUD](https://en.wikipedia.org/wiki/Create,_read,_update_and_delete). This paradigm says that, regardless of the connection being made, the connector actions can be always categorised as:
+* **C**reate = add new entries
+* **R**ead = retrieve, search, or view existing entries
+* **U**pdate = edit existing entries
+* **D**elete = deactivate, or remove existing entries
 
-There is a whole series of issues that the BHoM takes care of behind the curtains. For example, the BHoM checks for whether an object has been created already in the connected software, for ID duplication, if a certain action is allowed, etc.
-
-A very common **paradigm** that describes **all the possible action types** is [CRUD](https://en.wikipedia.org/wiki/Create,_read,_update_and_delete). This paradigm says that, regardless of the connection being made, the connection actions can be always categorized as:
-* **C**reate
-* **R**ead
-* **U**pdate
-* **D**elete
-
-Let's do some first considerations on those actions:
+Some initial considerations:
 
 - Read and Delete are quite self-explanatory; regardless of the context, they are usually quite straightforward to implement.  
 
-- Create and Update, on the other hand, can sometimes overlap.
+- Create and Update, on the other hand, can sometimes overlap, depending on the interface we have at our disposal (generally, the external software API can be limiting in that regard).
 
+Thefore, there is 
+
+### An example
 Let's consider for example the case where we are _pushing_ BHoM objects from Grasshopper to an external software. The first time those objects are pushed, we expect them to be *created* in the external software. The following times we expect the existing objects to be *updated* with the parameters specified in the new ones. 
+
+
+
+
+
+
+> ### Side note: Why the "Actions-CRUD" paradigm?
+> This paradigm allows us to _extend_ the capabilities of the CRUD methods alone, while keeping the User Experience as simple as possible; it does so mainly through the **Push**. The Push, in fact, can take care for the user of doing `Create` or `Update` or `Delete` when most appropriate – based on the objects that have been `Read` from the external model.
+>
+> The rest of the Adapter Actions mostly have a 1:1 correspondence with the backing CRUD methods; for example, Pull calls `Read`, but its scope can be expanded to do something in addition to only Reading. This way, `Read` is "action-agnostic", and can be used from other Adapter Actions (most notably, the Push). You write `Read` once, and you can use it in two different actions!
+
+> ### Side note: Why using five different Actions (Push, Pull, Move, Remove, Execute)...
+> **... and not something simpler, like "Export" and "Import"?**  
+> **... or just exposing the CRUD methods?**  
+> The reason is that the methods available to the user need to cover all possible use cases, while being simple to use.
+> We could have limited the Adapter Actions to only Push and Pull – that does in fact correspond to Export and Import, and are the most commonly used – but that would have left out some of the functionality that you can obtain with the CRUD methods (for example, the Deletion).
+>
+> On the other hand, exposing directly the CRUD methods would not satisfy the criteria of simplicity of use for the User.
+> Imagine having to Read an external model, then having manually to divide the objects in the ones to be `Update`d, the ones to be `Delete`d, then separately calling `Create` for the new ones you just added... Not really simple! The Push takes care of that instead.
+
+> ### Side note: Other advantages of the "Actions-CRUD" paradigm
+> We've explained how this paradigm allows us to cover all possible use cases while being simple from an User perspective. In addition, it allows us to:
+> 1) ensure consistency across the many, different implementations of the BHoM_Adapter in different Toolkits and contexts, therefore:
+> 2) ensuring consistency from the User perspective (all UIs have the same Adapter Actions, backed by different CRUD methods)
+> 3) maximise [code scalability](https://stackoverflow.com/a/9420039/3873799)
+> 4) Ease of development – learn once, implement everywhere
 
 
 ## CRUD methods description
