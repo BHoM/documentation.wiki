@@ -52,7 +52,14 @@ The Update has to take care of copying properties from from a new version of an 
 The update will be [called when appropriate by the Push](https://github.com/BHoM/documentation/wiki/Adapter-Actions/).
 
 ## The Update method in practice
-WIP
+
+If you have implemented your custom [object Comparers and Dependency objects](https://github.com/BHoM/documentation/wiki/The-BHoM-Toolkit#additional-methods-and-properties), then the CRUD method `Update` will be called for any objects deemed to already exist in the model. 
+
+Unlike the Create, Delete and Read, this method already exposes a simple implementation in the base Adapter, which may be enough for your purposes: it calls Delete and then Create.
+
+This is not exactly what `Update` should be – it should really be an "edit" without deletion, actually – but this base implementation can be useful in the first stages of a Toolkit development.
+
+This base implementation can always be overridden at the Toolkit level for a more appropriate one instead.
 
 # Delete
 The Update has to take care of deleting an object from an external model.
