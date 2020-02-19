@@ -135,9 +135,9 @@ The constructor should define some or all of the Adapter properties:
 
 The CRUD folder should contain all the needed CRUD methods. 
 
-The CRUD methods implementation details can be seen in [their dedicated page](https://github.com/BHoM/documentation/wiki/The-CRUD-methods).
+You can see the [CRUD methods implementation details in their dedicated page](https://github.com/BHoM/documentation/wiki/The-CRUD-methods).
 
-Here we will cover a convention that we use: the CRUD "interface methods".
+Here we will cover a convention that we use in the code organisation: the CRUD "interface methods".
 
 In the template, you can see how for all CRUD method there is an interface method called `ICreate`, `IRead`, etc.
 
