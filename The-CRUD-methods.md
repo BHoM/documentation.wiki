@@ -1,6 +1,10 @@
+> ### Note
+> This page can be seen as an Appendix to the pages [Adapter Actions](https://github.com/BHoM/documentation/wiki/Adapter-Actions) and [The BHoM Toolkit](https://github.com/BHoM/documentation/wiki/The-BHoM-Toolkit).
 
-The CRUD methods are the actual methods have to be implemented in the specific Toolkits.
-Their scope has to be kept strictly to a minimum, as explained below.
+
+As we have seen, the CRUD methods are the support methods for the Adapter Actions. They are the methods that have to be implemented in the specific Toolkits and that differentiate one Toolkit from another.
+
+Their scope has to be well defined, as explained below.
 
 Note that **the Base Adapter is constellated with comments ([example](https://github.com/BHoM/BHoM_Adapter/blob/b5b35b8177901a4f1b1399ab86f7a21f7ffc9668/BHoM_Adapter/CRUD/IRead.cs#L35-L46)) that can greatly help you out**.
 
