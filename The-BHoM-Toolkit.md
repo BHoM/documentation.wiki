@@ -30,11 +30,8 @@ ___________________________________________________________________
 	* [Implement the CRUD methods](#implement-the-crud-methods)
 	* [Additional methods and properties](#additional-methods-and-properties)
 	* [Dependency types](#dependency-types)
-		* [Note: optional feature](#note-optional-feature)
-		* [Dependency types in practice](#dependency-types-in-practice)
 	* [Comparers](#comparers)
-		* [Note: optional feature](#note-optional-feature-1)
-		* [Adapter Comparers in practice](#adapter-comparers-in-practice)
+
 * [Set up a repo without using the template (not recommended)](#additional-note-set-up-a-repo-without-using-the-template-not-recommended)
 
 
