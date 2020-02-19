@@ -2,6 +2,9 @@
 The CRUD methods are the actual methods have to be implemented in the specific Toolkits.
 Their scope has to be kept strictly to a minimum, as explained below.
 
+Note that **the Base Adapter is constellated with comments ([example](https://github.com/BHoM/BHoM_Adapter/blob/b5b35b8177901a4f1b1399ab86f7a21f7ffc9668/BHoM_Adapter/CRUD/IRead.cs#L35-L46)) that can greatly help you out**.
+Also **the[BHoM_Toolkit Visual Studio template](https://github.com/BHoM/documentation/wiki/The-BHoM-Toolkit) contains lots of comments** that can help you.
+
 
 # Create
 Create must take care only of Creating, or exporting, the objects.
