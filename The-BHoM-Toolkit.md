@@ -26,7 +26,7 @@ ___________________________________________________________________
 	* [Create the Toolkit using the Template](#create-the-toolkit-using-the-template)
 * [Implement the Adapter](#implement-the-adapter)
 	* [Main Adapter file and constructor](#main-adapter-file-and-constructor)
-        * [The Adapter Settings](#the-adapter-settings)
+     * [The Adapter Settings](#the-adapter-settings)
 	* [Implement the CRUD methods](#implement-the-crud-methods)
 	* [Additional methods and properties](#additional-methods-and-properties)
 	* [Dependency types](#dependency-types)
@@ -138,7 +138,9 @@ The Adapter Settings are global `static` settings valid for all instances of you
 
 It means that these settings are independent of what Action your Toolkit is doing (unlike the [ActionConfig](https://github.com/BHoM/documentation/wiki/Adapter-Actions---advanced-parameters#actionconfig)).
 
-The base BHoM_Adapter code gives you extensive explanation in the comments about them. We will encounter some of them in more detail in other sections of the wiki.
+The base BHoM_Adapter code gives you extensive explanation in the comments about them. 
+
+We will encounter a few of them in more detail in other sections of the wiki.
 
 ### Implement the CRUD methods
 
