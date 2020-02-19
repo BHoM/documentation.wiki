@@ -1,12 +1,13 @@
-This page explains how to develop what we call a **Toolkit**.
-
-<br/>
-
 > ## :warning: Note :warning:
 > Before reading this page, please check out:
 > - [Getting started for developers](https://github.com/BHoM/documentation/wiki/Getting-started-for-developers)
 > - [Introduction to BHoM_Adapter](https://github.com/BHoM/documentation/wiki/Introduction-to-the-BHoM_Adapter)
 > - [Adapter Actions](https://github.com/BHoM/documentation/wiki/Adapter-Actions)
+
+
+<br/>
+
+This page explains how to develop what we call a **Toolkit**.
 
 <br/>
 
