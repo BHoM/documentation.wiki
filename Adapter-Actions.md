@@ -11,7 +11,7 @@ ___________________________________________________________________
 
 <br/>
 
-After covering the basics in [Introduction to BHoM_Adapter](https://github.com/BHoM/documentation/wiki/Introduction-to-the-BHoM_Adapter), we can now better explain the Adapter Actions.
+After covering the basics in [Introduction to BHoM_Adapter](https://github.com/BHoM/documentation/wiki/Introduction-to-the-BHoM_Adapter), this page explains the Adapter Actions more in detail, including their underlying mechanism.
 
 After reading this you should be all set to develop your own [BHoM Toolkit](https://github.com/BHoM/documentation/wiki/The-BHoM-Toolkit) 🚀 
 
