@@ -88,7 +88,7 @@ You can read more about the CRUD methods and how you should implement them [in t
 
 The paragraphs that follow down below are dedicated to explaining _the relationship between the CRUD methods and the Adapter Actions_. 
 
-For beginners, this is not needed – **you just need to assume that _the CRUD methods are called by the Adapter Actions when appropriate_**. You may want to jump to:
+For first time developers, this is not essential – **you just need to assume that _the CRUD methods are called by the Adapter Actions when appropriate_**. You may want to jump to:
 - [Our guide to build a **BHoM Toolkit**](https://github.com/BHoM/documentation/wiki/The-BHoM-Toolkit)
 - [How to implement the CRUD methods in your Toolkit](https://github.com/BHoM/documentation/wiki/The-CRUD-methods)
 
