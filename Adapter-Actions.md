@@ -1,6 +1,6 @@
-◀️ Previous read: [introduction to BHoM_Adapter](https://github.com/BHoM/documentation/wiki/Introduction-to-the-BHoM_Adapter)
+◀️ Previous read: _[introduction to BHoM_Adapter](https://github.com/BHoM/documentation/wiki/Introduction-to-the-BHoM_Adapter)_
 
-▶️ Next read: [The BHoM Toolkit](https://github.com/BHoM/documentation/wiki/The-BHoM-Toolkit).
+▶️ Next read: _[The BHoM Toolkit](https://github.com/BHoM/documentation/wiki/The-BHoM-Toolkit)._
 
 ___________________________________________________________________
 
