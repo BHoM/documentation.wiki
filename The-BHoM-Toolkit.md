@@ -1,6 +1,6 @@
-◀️ Previous read: [The Adapter Actions](https://github.com/BHoM/documentation/wiki/Adapter-Actions)
+◀️ Previous read: _[The Adapter Actions](https://github.com/BHoM/documentation/wiki/Adapter-Actions)_
 
-▶️ Next read: [The CRUD methods](https://github.com/BHoM/documentation/wiki/The-CRUD-methods).
+▶️ Next read: _[The CRUD methods](https://github.com/BHoM/documentation/wiki/The-CRUD-methods)_
 
 ___________________________________________________________________
 
