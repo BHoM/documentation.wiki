@@ -102,7 +102,7 @@ For first time developers, this is not essential – **you just need to assume t
 
 Otherwise, keep reading.
 
-# Advanced topic
+# Advanced topic - optional read
 ## Adapter actions: complete description
 
 We can now fully understand the Adapter Actions, complete of their relationships with their backing CRUD methods.
