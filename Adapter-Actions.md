@@ -123,9 +123,9 @@ You can find more info on Tags in their related section of the [Adapter Actions 
 
 In practice, things are a bit complicated, since we also need to take care of merging objects that are the same even if they don't share a tag. This is why we provide a series of helper functions for the push so those implementing a new adapter don't have to solve this problem again. Since a picture is worth a thousand words, to explain this we provide a complete flow diagram of the Push below.
 
-#### Complete flow diagram of the Push
+#### Complete flow diagram of the Push (advanced)
 
-If you click on the image below you can find an extensive Flow Diagram that explains the whole Push.
+If you click on the image below you can find an extensive Flow Diagram that explains the whole Push. This is really an advanced read that you might need only if you want to get into the nitty-gritty of the Push mechanism.
 
 <a href="https://github.com/BHoM/BHoM_Adapter/files/4218880/191003-Adapter.workflows-PROPOSED_mergedALT2andALT1.1.-cleaned.pdf">
 <img src="https://user-images.githubusercontent.com/6352844/74760173-ea113600-5271-11ea-90c6-7e4f8302b79e.png">
