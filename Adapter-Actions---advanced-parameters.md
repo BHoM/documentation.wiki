@@ -26,11 +26,32 @@ ActionConfig is an input to _all Adapter methods_, so you can reference configur
 
 ### Data Tags
 
-When objects are pushed, it is important to have a way to know which objects they are replacing (if any). If the number of objects changes between pushes, you cannot rely on unique identifiers or other solutions that match the objects one-to-one. The problem is especially clear when you are pushing less objects than the last push. Attaching a unique tag to all the objects being pushed as a group is a lightweight and flexible way to find those objects later. For those using D3.js, it is equivalent to attaching a class to html elements. For those using Mongo or Flux, this is similar to the concept of key. 
+When objects are pushed, it is important to have a way to know which objects needs to be `Update`d, the new ones to be `Create`d, and the old ones to be `Delete`d. 
 
-Keep in mind that some objects might end up with multiple tags. For example, if I push a set of bars to a structural analysis software with the tag "bars1", everything that those bars need to be fully defined will be pushed as well (i.e. the nodes, section properties, materials,...). Let's say I now push another set of bars corresponding to an adjacent part of the building with the tag "bars2", it might be that some of the nodes, section properties and materials will be common between those two groups. The common elements will therefore end up with two tags on them. If I then delete the elements with the tag "bars1", only the tag "bars2" will remain".  
+If the number of objects changes between pushes, you cannot rely on unique identifiers to match the objects one-to-one. The problem is especially clear when you are pushing less objects than the last push.  
 
-At the moment, each external software will likely require a different solution to attach those tags to the objects. If the software doesn't provide any solution to group objects or tag them, most of them provide a _Name_ that can be used to save both the BHoM name of the object followed by the tags. The convention we are using for that is "Name __Tags__:tag1_/_tag2_/_tag3" for an object that has 3 tags attached to it. This is obviously a bit of a hack and will be replaced by a more permanent solution when databases (i.e. Mongo) become more mainstream as a workflow. Tags will then be stored on a database along with other relevant information such as object's history every time an object is being pushed to any adapter. 
+Attaching a unique **tag** to all the objects being pushed as a group is a lightweight and flexible way to find those objects later. 
+
+> For those using D3.js, this is similar to attaching a class to html elements. For those using Mongo or Flux, this is similar to the concept of key. 
+
+This however poses the problem of objects ending up with multiple tags. Let's see an example.
+
+Let's say that I push a set of bars to a structural analysis software with the tag "basementColumns", everything that those bars need to be fully defined – what we call the Dependant Objects, e.g. the bar end nodes (points), the bar section property, the bar material, etc. – will be pushed together with it, and with the same tag attached. 
+
+Let's then say I now push another set of bars corresponding to an adjacent part of the building with the tag "groundFloorColumns". It might be that some of the Dependant Objects will be common between those two groups (most commonly for bars, the end nodes might be overlapping). The overlapping elements, therefore, will end up with two tags on them: "basementColumns" and "groundFloorColumns". 
+
+Later, if I delete all the elements with the tag "basementColumns", I must ensure that that tag is removed from all the overlapping objects as well; so the (now formerly) overlapping objects will remain only with the tag "groundFloorColumns".  
+
+#### Tags in practice
+
+At the moment, each external software will likely require a different solution to attach those tags to the objects. 
+
+If the software doesn't provide any solution to store the tag attached to the objects (e.g., like Groups), we could make use of another appropriate field to store the tag, for example the _Name_ field that is quite commonly found.
+
+In case you need to use the Name field of the external object model, the format we are using for that is (example for an object with three tags):
+```
+Name __Tags__:tag1_/_tag2_/_tag3
+```
 
 
 ### Requests
