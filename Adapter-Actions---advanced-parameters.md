@@ -5,8 +5,8 @@
 The Adapter Actions have some particular input parameters that have not been covered in the [introduction to the BHoM_Adapter](https://github.com/BHoM/documentation/wiki/Introduction-to-the-BHoM_Adapter). These are:
 
 - the **ActionConfig** (used by all Actions: Push, Pull, Move, Remove, Execute);
-- the **Data Tags**  (used by most Actions: Push, Pull, Move, Remove)
 - the **Requests** (used by the Pull)
+- the **Data Tags**  (if implemented for the specific Adapter, they are used by: Push, Pull, Move, Remove)
 
 ### ActionConfig
 
@@ -23,6 +23,38 @@ You can inherit from the base ActionConfig to specify your own in your Toolkit. 
 this allows some data to be specified when Pushing/Pulling. 
 
 ActionConfig is an input to _all Adapter methods_, so you can reference configurations in any method you might want to override.
+
+
+</br></br>
+
+
+### Requests
+
+Requests are an input to the Pull adapter Action. 
+
+They were formerly called Queries and are exactly that: Queries. You can specify a Request to do a variety of things that always involve Pulling data in from an external application or platform. For example:
+- you can Request the results of an FE analysis from a connected FEM software,
+- specify a GetRequest when using the HTTP_Toolkit to download some data from an online RESTFul Endpoint
+- query a connected Database, for example when using Mongo_Toolkit.
+
+Requests can be defined in Toolkits to be working specifically with it.
+
+You can find some requests that are compatible with all Toolkits in the base BHoM object model.
+An example of those is the FilterRequest.
+
+The FilterRequest is a common type of request that basically requests objects by some specified type. See [`FilterRequest`](https://github.com/BHoM/BHoM/blob/51113dbafd41c1afa11916ce98348641bae884ab/Data_oM/Requests/FilterRequest.cs#L28-L41).
+
+In general, however, Requests can range from simple filters to define the object you want to be sent, to elaborated ones where you are asking the external tool to run a series of complex data manipulation and calculation before sending you the result. 
+
+> **Additional note: batch requests**
+>
+> For the case of complex queries that need to be executed batched together without returning intermediate results, you can use a `BatchRequest`. 
+
+> **Additional note: Mongo requests**
+> 
+> For those that use Mongo already, you might have noticed how much faster and convenient it is to let the database do the work for you instead doing that in Grasshopper. It also speeds up the data transfer in cases where the result is small in bytes but involves a lot of data to be calculated.
+
+</br></br>
 
 ### Data Tags
 
@@ -52,30 +84,3 @@ In case you need to use the Name field of the external object model, the format 
 ```
 Name __Tags__:tag1_/_tag2_/_tag3
 ```
-
-
-### Requests
-
-Requests are an input to the Pull adapter Action. 
-
-They were formerly called Queries and are exactly that: Queries. You can specify a Request to do a variety of things that always involve Pulling data in from an external application or platform. For example:
-- you can Request the results of an FE analysis from a connected FEM software,
-- specify a GetRequest when using the HTTP_Toolkit to download some data from an online RESTFul Endpoint
-- query a connected Database, for example when using Mongo_Toolkit.
-
-Requests can be defined in Toolkits to be working specifically with it.
-
-You can find some requests that are compatible with all Toolkits in the base BHoM object model.
-An example of those is the FilterRequest.
-
-The FilterRequest is a common type of request that basically requests objects by some specified type. See [`FilterRequest`](https://github.com/BHoM/BHoM/blob/51113dbafd41c1afa11916ce98348641bae884ab/Data_oM/Requests/FilterRequest.cs#L28-L41).
-
-In general, however, Requests can range from simple filters to define the object you want to be sent, to elaborated ones where you are asking the external tool to run a series of complex data manipulation and calculation before sending you the result. 
-
-> **Additional note: batch requests**
->
-> For the case of complex queries that need to be executed batched together without returning intermediate results, you can use a `BatchRequest`. 
-
-> **Additional note: Mongo requests**
-> 
-> For those that use Mongo already, you might have noticed how much faster and convenient it is to let the database do the work for you instead doing that in Grasshopper. It also speeds up the data transfer in cases where the result is small in bytes but involves a lot of data to be calculated.
