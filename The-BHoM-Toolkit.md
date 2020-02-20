@@ -240,6 +240,17 @@ An example [from GSA_Toolkit](https://github.com/BHoM/GSA_Toolkit/blob/c5bcd1af4
             };
 ```
 
+### Overriding the Adapter Actions
+
+> **This should be seen as a last resort if the previous logic doesn't do the job for you!**
+
+If you *need to* re-implement one or more of the Adapter Actions for some specific reason, you are always able to do so. 
+ 
+That is because all Action methods are [defined as `virtual`](https://docs.microsoft.com/en-us/dotnet/csharp/language-reference/keywords/virtual), so [you can `override` them](https://docs.microsoft.com/en-us/dotnet/csharp/language-reference/keywords/override).  
+
+This might be needed only in very particular cases. For example, your target software or platform allows only _extremely simple interaction_ (for example, its API is very limited). 
+
+Please make the effort to adhere to the framework we have put in place. It pays off! Reach us out for questions!
 
 <br/><br/>
 
