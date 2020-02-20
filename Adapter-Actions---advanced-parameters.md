@@ -2,7 +2,7 @@
 > ### Note
 > This page can be seen as an Appendix to the pages [Introduction to BHoM_Adapter](https://github.com/BHoM/documentation/wiki/Introduction-to-the-BHoM_Adapter) and [Adapter Actions](https://github.com/BHoM/documentation/wiki/Adapter-Actions).
 
-The Adapter Actions have some particular input parameters that have not been covered in the [introduction-to-the-BHoM_Adapter](https://github.com/BHoM/documentation/wiki/Introduction-to-the-BHoM_Adapter). These are:
+The Adapter Actions have some particular input parameters that have not been covered in the [introduction to the BHoM_Adapter](https://github.com/BHoM/documentation/wiki/Introduction-to-the-BHoM_Adapter). These are:
 
 - the **ActionConfig** (used by all Actions: Push, Pull, Move, Remove, Execute);
 - the **Data Tags**  (used by most Actions: Push, Pull, Move, Remove)
