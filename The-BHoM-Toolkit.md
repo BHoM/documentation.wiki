@@ -31,6 +31,8 @@ ___________________________________________________________________
 	* [Additional methods and properties](#additional-methods-and-properties)
 	* [Dependency types](#dependency-types)
 	* [Comparers](#comparers)
+        * [Overriding the Adapter Actions](#overriding-the-adapter-actions)
+
 
 * [Set up a repo without using the template (not recommended)](#additional-note-set-up-a-repo-without-using-the-template-not-recommended)
 
