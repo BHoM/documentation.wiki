@@ -92,12 +92,13 @@ The following times, we expect the existing objects to be `Update`d with the par
 > 4) Ease of development – learn once, implement everywhere
 
 ## CRUD methods: details and implementation
-You can read more about the CRUD methods and how you should implement them in a dedicated page that we will encounter later.
 
 The paragraphs that follow down below are dedicated to explaining _the relationship between the CRUD methods and the Adapter Actions_. 
 
 For first time developers, this is not essential – **you just need to assume that _the CRUD methods are called by the Adapter Actions when appropriate_**.  
 You may now want to jump to [our guide to build a **BHoM Toolkit**](https://github.com/BHoM/documentation/wiki/The-BHoM-Toolkit).
+
+You will read more about the CRUD methods and how you should implement them in [their dedicated page](https://github.com/BHoM/documentation/wiki/The-CRUD-methods) that you should read after the BHoM_Toolkit page.
 
 Otherwise, keep reading.
 
