@@ -1,4 +1,4 @@
-## Existing UIs
+## Supported UIs
 
 The UI layer has been designed so that it will automatically pick everything implemented in the BHoM, the Engines and the Adapters without the need to change anything on the code of the UI.
 
@@ -12,9 +12,6 @@ When dropped on the cavas, most of those components will have no input and no ou
 
 You can get more information on how to use one of the BHoM UI [on this page](Using-the-BHoM).
 
-## Creating a new UI
-
-Most of the functionality required by every UI has already been ported to the BHoM_UI repository or to the Engine (when used in more than the UIs). This makes the creation of a new UI a lot less cumbersome but this is still by no mean a small task. I would recommend to reach out to those that have already worked on UI (check the contributors of those repos) before you start writing a new UI from scratch.
 
 ## Automatic rendering of a `BHoMObject`
 `BHoMObject`s are rich objects, which may or may not contain a geometry representation.
@@ -32,3 +29,7 @@ public static Line Geometry(this BH.oM.Structure.Elements.Bar bar)
   return calculatedGeoemtry
 }
 ```
+
+## Creating a new UI
+
+Most of the functionality required by every UI has already been ported to the BHoM_UI repository or to the Engine (when used in more than the UIs). This makes the creation of a new UI a lot less cumbersome but this is still by no mean a small task. I would recommend to reach out to those that have already worked on UI (check the contributors of those repos) before you start writing a new UI from scratch.
