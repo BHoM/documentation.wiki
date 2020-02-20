@@ -85,48 +85,68 @@ Let's have an overview of the actions.
 The following is a brief overview, more than enough for any user.  
 A more in-detail explanation, for developers and/or curious users, is left in the next page of this wiki.
 
-The first thing to understand is that **the Adapter Actions do different things depending on the software they are targeting**. The first input to any Adapter Action is always an `Adapter`, which targets a specific external software or platform.
+The first thing to understand is that **the Adapter Actions do different things depending on the software they are targeting**.  
+In fact, the first input to any Adapter Action is always an `Adapter`, which targets a specific external software or platform. The first input `Adapter` is common to all Actions.
 
-The most commonly used actions are the Push and the Pull. Again, taking Grasshopper UI as an example, they look like this (but they always have the same inputs and outputs, even if you are using Excel or Dynamo): 
+The last input to any Adapter action is an `active` Boolean, that can be True or False. If you insert the value True, the Action will be activated and it will do its thing. False, and it will sit comfortably not doing anything.
+
+#### Push and Pull
+
+The most commonly used actions are the Push and the Pull. You can think of Push and Pull as Export and Import: they are your "portal" towards external software.  
+Again, taking Grasshopper UI as an example, they look like this (but they always have the same inputs and outputs, even if you are using Excel or Dynamo): 
 ![image](https://user-images.githubusercontent.com/6352844/74932145-04195880-53d9-11ea-88a0-c91af87b9920.png)
 
-* **Push**: if objects don't exist yet, they are created, if they do, they will be replaced. It will also handle the case where the number of objects changes between pushes. This method functionality varies widely depending on the software we are targeting. For example, it could do a thing as simple as simply writing a text representation of the input objects (like in the case we are using the Push takes care of many things when exporting: ID assignment, avoiding object duplication, distinguishing which object needs updating versus to be exported brand new, etc.
-* **Pull**: This simply grabs all the objects that satisfy a certain *query*. If no query is specified, all the objects of the connected model will be taken. You can read more about the *queries* in a later paragraph.
+##### Push
+The Push takes the input `objects` and: 
+   - if they don't exist in the external model yet, they are created brand new;
+   - if they exist in the external model, they will be updated (edited);
+   - under some particular circumstances and for specific software, if some objects in the external software are deemed to be "old", the Push will delete those. 
 
-You can think of Push and Pull as Export and Import: they are your "portal" towards external software. They are the most commonly used, by far.
+This method functionality varies widely depending on the software we are targeting. For example, it could do a thing as simple as simply writing a text representation of the input objects (like in the case of the File_Adapter) to taking care of object deletion and update (GSA_Adapter).
 
-Let's see the remaining "more advanced" ones:
+In the most complete case, the Push takes care of many different things when activated: ID assignment, avoiding object duplication, distinguishing which object needs updating versus to be exported brand new, etc.
 
+##### Pull
+The Pull simply grabs all the objects in the external model that satisfy the specified `request` (which simply is a _query_). 
+
+If no request is specified, depending on the attached `adapter`, it might be that all the objects of the connected model will be input, or simply nothing will be pulled. You can read more about the requests in the [Adapter Actions - advanced parameters](#adapter-actions-advanced-parameters) section.
+
+Now, let's see the remaining "more advanced" Adapter Actions.
+
+#### Move, Remove and Execute
+
+Again taking Grasshopper as our UI of choice, they look like this:
 ![image](https://user-images.githubusercontent.com/6352844/74932261-480c5d80-53d9-11ea-9487-d84ba7e59a37.png)
 
-
+Let's see what they do:
 * **Move**: This will copy objects over from a connected software to another. It basically does a Pull and then a Push, without flooding the UI memory with the model you are transferring (which would happen if you were to manually Pull the objects, and then input them into a Push – between the two actions, they would have to be stored in the UI).
 * **Remove**: This will delete all the objects that match a specific filter.
 * **Execute**: This is used to ask the external software to execute a specific command such as _Run analysis_, for example.
 
+### Adapter Actions advanced parameters
 
-The Adapter Actions have been designed using particular criteria so they can cover all possible use cases while retaining ease of use. 
+You might have noticed that the Adapter Actions take some other particular input parameters that need to be explained: the Requests, the ActionConfig, and the Tags. 
 
-More detail can be read in the next page, but that's not needed if you are not a developer. 
-Users should probably have already enough knowledge – try some of the Samples and you should be good to go! 🚀 
+Their understanding is not essential to grasp the overall mechanics; however you can find their explanation in the [Adapter Actions - Advanced parameters](https://github.com/BHoM/documentation/wiki/Adapter-Actions---advanced-parameters) section of the wiki.
+
+### Wrap-up considerations
+
+The Adapter Actions have been designed using particular criteria that are explained in the next Wiki page. Most users might be satisfied in just knowing that they have been developed like this so they can cover all possible use cases, while retaining ease of use. 
+
+More detail can be read in the next pages, but that's not needed unless you are a developer or a very avid reader.
+
+Otherwise, try some of the Samples and you should be good to go! 🚀 
 
 ### If you are a developer 🤖 
 
-When you want to contribute to the BHoM and create a new software connection, **you will not need to implement the Adapter Actions**, at least in most of the cases. 
+When you want to contribute to the BHoM and create a new software connection, **you will not need to implement the Adapter Actions**, at least in most of the cases.  
+If you need to, however, you can *override* them (more details on that in last page of this Wiki, where we explain how to implement an Adapter in a new BHoM Toolkit).
 
-If you need to, however, you can *override* them. More details on that in last section of this Wiki.
+**So what is it that you need to implement?**
 
-So what is it that you need to implement? 
-
-The answer is: the so called ***CRUD** Methods*. We will see them [in the next page](https://github.com/BHoM/documentation/wiki/Adapter-Actions).
-
+The answer is: the so called **`CRUD` Methods**. We will see them [in the next page](https://github.com/BHoM/documentation/wiki/Adapter-Actions).
 
 
-### Adapter Actions advanced parameters
-
-You might have noticed that the Adapter Actions take particular input parameters that need to be explained: the Requests, the ActionConfig, and the Tags. 
-
-Their understanding is not essential to grasp the overall mechanics; however you can find their explanation in the [Adapter Actions - Advanced parameters](https://github.com/BHoM/documentation/wiki/Adapter-Actions---advanced-parameters) section of the wiki.
 
 ## Next steps
 Proceed to get a better understanding of the [Adapter Actions and their backing CRUD methods](https://github.com/BHoM/documentation/wiki/Adapter-Actions).
