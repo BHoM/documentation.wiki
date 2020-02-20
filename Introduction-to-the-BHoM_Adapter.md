@@ -49,8 +49,6 @@ We will see [how to create a Toolkit later](https://github.com/BHoM/documentatio
 
 The [BHoM_Adapter](https://github.com/BHoM/BHoM_Adapter) is one of the base repositories, with one main Project called `BHoM_Adapter`.
 
-![image](https://user-images.githubusercontent.com/6352844/66472698-b6353100-ea85-11e9-8f4a-bbc9cc7abea3.png)
-
 This project takes care of the **backing actions** needed to link a software to another software. It's the core communication interface that the BHoM exposes to allow for information interchange between different software packages.
 
 It's important to keep in mind that the **BHoM_Adapter should be seen as the *background helper* to connect between different software**. 
@@ -70,50 +68,58 @@ You can read more on the Toolkit [here](The-BHoM-Toolkit).
 
 ## Adapter actions 
  
-First and foremost feature of the BHoM_Adapter are the its **Adapter Actions**.
+First and foremost feature of the BHoM_Adapter are the **Adapter Actions**.
 
-The Actions correspond to the front-end methods available to the end-user to connect BHoM with any external software. 
+The Actions are your "portal" towards different external software. You will be able to export, import and much more with them.
 
-For example, in Grasshopper, there will be a component representing each action, so as in Dynamo; in the same way, in Excel you will find formulas corresponding to these methods. To see them in their UI context, taking the example of Grasshopper, you can find these methods in the *Adapter* subcategory:
+The Adapter Actions, like all the rest of the BHoM, are always the same no matter what User Interface program you are using (Grasshopper, Excel, Dynamo...). In Grasshopper, there will be a component representing each action; in Dynamo, a node for each of them; in Excel, a _formula_ will let you use them.
 
-![image](https://user-images.githubusercontent.com/6352844/66472723-c4834d00-ea85-11e9-898c-a2345a2c09bf.png)
+To see them in their UI context, taking the example of Grasshopper, you can find these methods in the *Adapter* subcategory:
 
-So what are the Adapter actions?
+![image](https://user-images.githubusercontent.com/6352844/74931024-bac80980-53d6-11ea-95ea-418f2d2c3e44.png)
+
+Let's have an overview of the actions.
 
 ### Adapter actions overview
 
-They are actually an advanced concept, of which for now you just need to know the existence and some general things. Let's have a first overview of them all:
+The following is a brief overview, more than enough for any user.  
+A more in-detail explanation, for developers and/or curious users, is left in the next page of this wiki.
 
-* **Push**: if objects don't exist yet, they are created, if they do, they will be replaced. It will also handle the case where the number of objects changes between pushes.
+The first thing to understand is that **the Adapter Actions do different things depending on the software they are targeting**. The first input to any Adapter Action is always an `Adapter`, which targets a specific external software or platform.
+
+The most commonly used actions are the Push and the Pull. Again, taking Grasshopper UI as an example, they look like this (but they always have the same inputs and outputs, even if you are using Excel or Dynamo): 
+![image](https://user-images.githubusercontent.com/6352844/74932145-04195880-53d9-11ea-88a0-c91af87b9920.png)
+
+* **Push**: if objects don't exist yet, they are created, if they do, they will be replaced. It will also handle the case where the number of objects changes between pushes. This method functionality varies widely depending on the software we are targeting. For example, it could do a thing as simple as simply writing a text representation of the input objects (like in the case we are using the Push takes care of many things when exporting: ID assignment, avoiding object duplication, distinguishing which object needs updating versus to be exported brand new, etc.
 * **Pull**: This simply grabs all the objects that satisfy a certain *query*. If no query is specified, all the objects of the connected model will be taken. You can read more about the *queries* in a later paragraph.
-* **UpdateProperty**: Instead of replacing/modifying entire objects, this will update one of their property with a new value.
-* **Delete**: This will delete all the objects that match a specific filter.
+
+You can think of Push and Pull as Export and Import: they are your "portal" towards external software. They are the most commonly used, by far.
+
+Let's see the remaining "more advanced" ones:
+
+![image](https://user-images.githubusercontent.com/6352844/74932261-480c5d80-53d9-11ea-9487-d84ba7e59a37.png)
+
+
+* **Move**: This will copy objects over from a connected software to another. It basically does a Pull and then a Push, without flooding the UI memory with the model you are transferring (which would happen if you were to manually Pull the objects, and then input them into a Push – between the two actions, they would have to be stored in the UI).
+* **Remove**: This will delete all the objects that match a specific filter.
 * **Execute**: This is used to ask the external software to execute a specific command such as _Run analysis_, for example.
 
-An important thing to notice and understand – as you might have guessed from their description – is that **these methods take care of basic, fundamental things, like ID assignment, avoiding object duplication, distinguishing which object needs updating versus replacing, etc.** 
 
+The Adapter Actions have been designed using particular criteria so they can cover all possible use cases while retaining ease of use. 
 
+More detail can be read in the next page, but that's not needed if you are not a developer. 
+Users should probably have already enough knowledge – try some of the Samples and you should be good to go! 🚀 
 
+### If you are a developer 🤖 
 
+When you want to contribute to the BHoM and create a new software connection, **you will not need to implement the Adapter Actions**, at least in most of the cases. 
 
-
-The following is an excerpt of the `BHoMAdapter.cs` file contained in the "BHoM_Adapter" project.
-
-
-The Public Adapter Methods have been designed to be as useful and flexible as they can possibly be. Their definition has been *abstracted* as much as possible, so *they can be validly applied across any kind of implementation*, with a minimum required effort. If you need to, you can also *override* them.
-
-This means that when you want to contribute to the BHoM and create a new software connection, **you will not need to implement the Public Adapter Methods**, at least in most of the cases.
+If you need to, however, you can *override* them. More details on that in last section of this Wiki.
 
 So what is it that you need to implement? 
 
 The answer is: the so called ***CRUD** Methods*. We will see them [in the next page](https://github.com/BHoM/documentation/wiki/Adapter-Actions).
 
-> **Additional note: overriding the Public Adapter Methods**
->
-> If you *need to* re-implement one or more of the adapter methods for some specific reason, you are always able to do so.  
-That is because all those methods are [defined as `virtual`](https://docs.microsoft.com/en-us/dotnet/csharp/language-reference/keywords/virtual), so [you can `override` them](https://docs.microsoft.com/en-us/dotnet/csharp/language-reference/keywords/override).  
-> 
-> This might be required only in very particular cases.
 
 
 ### Adapter Actions advanced parameters
