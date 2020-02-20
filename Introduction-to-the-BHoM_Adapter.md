@@ -6,7 +6,7 @@
 > and make sure you have a general understanding of:
 > - [The oM](https://github.com/BHoM/documentation/wiki/BH.oM-%E2%80%90-Define-New-Objects)
 > - [The Engine](https://github.com/BHoM/documentation/wiki/BH.Engine-%E2%80%90-Create-New-Algorithms)
-
+> - [Using the BHoM](https://github.com/BHoM/documentation/wiki/Using-the-BHoM)
 <br/>
 
 In this page you will find a first overview about **what is the BHoM Adapter**.
