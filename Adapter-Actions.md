@@ -13,7 +13,7 @@ ___________________________________________________________________
 
 After covering the basics in [Introduction to BHoM_Adapter](https://github.com/BHoM/documentation/wiki/Introduction-to-the-BHoM_Adapter), we can now better explain the Adapter Actions.
 
-After reading this you should be all set to [develop your own Toolkit](https://github.com/BHoM/documentation/wiki/Adapter-Actions#how-to-create-your-own-adapter) 🚀 
+After reading this you should be all set to develop your own [BHoM Toolkit](https://github.com/BHoM/documentation/wiki/The-BHoM-Toolkit) 🚀 
 
 <br/>
 
