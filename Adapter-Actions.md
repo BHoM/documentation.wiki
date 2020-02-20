@@ -94,7 +94,7 @@ For beginners, this is not needed – **you just need to assume that _the CRUD m
 
 Otherwise, keep reading.
 
-# Advanced topics
+# Advanced topic
 ## Adapter actions: complete description
 
 We can now fully understand the Adapter Actions, complete of their relationships with their backing CRUD methods.
