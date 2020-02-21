@@ -66,17 +66,9 @@ Attaching a unique **tag** to all the objects being pushed as a group is a light
 
 > For those using D3.js, this is similar to attaching a class to html elements. For those using Mongo or Flux, this is similar to the concept of key. 
 
-This however poses the problem of objects ending up with multiple tags. Let's see an example.
-
-Let's say that I push a set of bars to a structural analysis software with the tag "basementColumns", everything that those bars need to be fully defined – what we call the Dependant Objects, e.g. the bar end nodes (points), the bar section property, the bar material, etc. – will be pushed together with it, and with the same tag attached. 
-
-Let's then say I now push another set of bars corresponding to an adjacent part of the building with the tag "groundFloorColumns". It might be that some of the Dependant Objects will be common between those two groups (most commonly for bars, the end nodes might be overlapping). The overlapping elements, therefore, will end up with two tags on them: "basementColumns" and "groundFloorColumns". 
-
-Later, if I delete all the elements with the tag "basementColumns", I must ensure that that tag is removed from all the overlapping objects as well; so the (now formerly) overlapping objects will remain only with the tag "groundFloorColumns".  
-
 #### Tags in practice
 
-At the moment, each external software will likely require a different solution to attach those tags to the objects. 
+At the moment, each external software will likely require a different solution to attach the tags to the objects. 
 
 If the software doesn't provide any solution to store the tag attached to the objects (e.g., like Groups), we could make use of another appropriate field to store the tag, for example the _Name_ field that is quite commonly found.
 
@@ -84,3 +76,6 @@ In case you need to use the Name field of the external object model, the format 
 ```
 Name __Tags__:tag1_/_tag2_/_tag3
 ```
+
+For an in depth explanation on how tags are used and what you should be implementing for them to work, read the Push section of our [Adapter Actions](https://github.com/BHoM/documentation/wiki/Adapter-Actions) page; in particular, look at the [practical example](https://github.com/BHoM/documentation/wiki/Adapter-Actions#a-practical-example).  
+
