@@ -178,16 +178,26 @@ Let's imagine that our column `C_old` was originally pushed with the attached ta
 If I'm currently pushing columns with the same tag "basementColumns", it means that I'm pushing the whole set of columns that should exist in the basement. Therefore, `C_old` is `Delete`d.
 
 ###### _Overlapping_ objects with multiple tags
-There is also the case where you might have a column, with a certain `tag1`, that has an endpoint that overlaps with the endpoint of another column with a different `tag2`. That endpoint is going to have two tags: `tag1 tag2`.
 
-Say the column object with `tag2` is deemed to be Deleted. Then the overlapping object should not be deleted; simply, `tag2` should be removed from its tags.
+Let's say that I push a set of columns with the tag "basementColumns". Everything that those bars need to be fully defined – what we call the Dependant Objects, e.g. the bar end nodes (points), the bar section property, the bar material, etc. – will be pushed together with it, and **with the same tag attached**. 
 
-We call the `IUpdateTags` method for these objects (no call to `Delete`). That is a method that should be implemented in the Toolkit and whose only scope is to update the tags.
+Let's then say I then push another set of bars corresponding to an adjacent part of the building with the tag "groundFloorColumns". 
 
-You can find more info on Tags in their related section of the [Adapter Actions - Advanced parameters](https://github.com/BHoM/documentation/wiki/Adapter-Actions---advanced-parameters) wiki page.
+It could be that a column with the tag "basementColumns" has an endpoint that _overlaps_ with the endpoint of another column tagged "groundFloorColumns". That endpoint is going to have two tags: `basementColumns groundFloorColumns`.
+
+The overlapping elements will end up with two tags on them: "basementColumns" and "groundFloorColumns". 
+
+Later, I do another push of columns tagged with the tag `groundFloorColumns`.
+Some objects come up as existing only in the external model and not among those being pushed.  
+Since a tag is being used and checks out, I should be deleting all these objects.  
+However, the overlapping endpoint should not be deleted; simply, `groundFloorColumns` should be removed from its tags.
+
+We then call the `IUpdateTags` method for these objects (no call to `Delete`). 
+That is a method that should be implemented in the Toolkit and whose only scope is to update the tags. Its implementation is left to the developer, but some examples can be seen in some of the existing adapters (GSA_Adapter).
 
 #### A full diagram for 1), 2) and 3)
 
+This diagram summarises what we've been saying so far for the Push.
 
 ![image](https://user-images.githubusercontent.com/6352844/75054097-55eddb80-54ca-11ea-8158-56f0fe924991.png)
 
