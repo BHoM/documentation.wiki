@@ -118,22 +118,86 @@ This method exports the objects using different combinations of the CRUD methods
 
 ![image](https://user-images.githubusercontent.com/6352844/74738489-ec15cd80-524e-11ea-86a7-a3f68f35ec68.png)
 
+Let's see again how we described the Push mechanism in the previous page:
+> The Push takes the input `objects` and: 
+>   - if they don't exist in the external model yet, they are created brand new;
+>   - if they exist in the external model, they will be updated (edited);
+>   - under some particular circumstances and for specific software, if some objects in the external software are deemed to be "old", the Push will delete those. 
 
-The Push will either create, update or even delete some objects based on the category they fall in.
-
-Let's look at the Venn diagram between the new objects being pushed and the objects with that tag already existing in the external software. 
-
+The determination of the object status (_new, old_ or _edited_) is done through a "Venn Diagram" mechanism:
 [[/images/VennDiagram.png]]
 
-The new objects that are not found in the software will simply be created. The objects that are both found in the new and the existing set will be replaced (= `Update`d). Finally, the objects that are not found in the new set are simply deleted. All objects without the matching tag will be ignored.
+The [Venn Diagram](https://github.com/BHoM/BHoM_Engine/blob/master/Data_Engine/Create/VennDiagram.cs) is a BHoM object class that can be created with any `Comparer` that you might have for the objects. It compares the objects with the given rule (the `Comparer`) and returns the objects belonging to one of two groups, and the intersection (objects belonging to both groups).
+
+During the Push, the two sets of objects being compared are the objects _currently being pushed_, or **`objectsToPush`**, and the ones that have been _read from the external model_, or **`existingObjects`**.
+
+This is the reason why **the first `CRUD` method that the Push will attempt to invoke is `Read`**. The Push is an _export_, but you need to check what objects _exist_ in the external model first if you want do decide _what_ and _how_ to export.
+
+> #### Additional note: custom Comparers
+> Once the `existingObjects` are at hand, it's easy to compare them with the `objectsToPush` through the Venn Diagram. Even if no specific comparer for the object has been written, the base C# IEqualityComparer will suffice to tell the two apart. If you want to have some specific way of comparing two objects (for example, if you think that two overlapping columns should be deemed the same no matter what their `Name` property is), then you should define specific comparer for that type. You can see how to do that in the next page dedicated to the BHoM_Toolkit.
+
+#### A practical example
+
+Now, let's think that we are pushing two columns: column `A_new` and column `B_new`; **and** that the external model has already two columns somewhere, column `B_old` and column `C_old`. `B_new` and `B_old` are located in the same position in the model space, they have all the same properties except the Name property.
+
+We activate the Push.
+
+First, the external model is read. The existingObjects list now includes the two existing columns `B_old` and `C_old`.
+
+Then a VennDiagram is invoked to compare the existingObjects with the objectsToPush (which are the two pushed columns `A_new` and `B_new`).
+
+##### 1) The object being pushed is new. 
+There is no existing object in the external model that corresponds to one of the columns being pushed. Easy peasy: Push will call `Create` this column for this category of objects. `A_new` is `Create`d.
+
+##### 2) The object being pushed is deemed the same of one in the external model.
+What does "deemed the same" means?
+
+It means that the `Comparer` has evaluated them to be the same. This does not exclude that there might be some property of the objects that the Comparer is deliberately skipping to compare. 
+
+For example, we might have a Comparer that says:
+> _two overlapping columns should be deemed the same no matter what their `Name` property is._
+
+If so, columns `B_new` and `B_old` are deemed the same.
+
+But then, we need to update the Name property of the column in the external model, with the most up-to-date Name from the object being pushed.
+
+Hence, we call `Update` for this category of objects.  
+`B_new` is passed to the `Update` method.
+
+##### 3) Remaining existing objects that are not among the objects being pushed.
+What to do with this category of objects? What to do with `C_old`? 
+
+An easy answer would be "let's `Delete` 'em!", probably. However, if we simply did that, then we would force the user to always input, in the objectsToPush, also all the objects that _do not need to be Deleted_. 
+
+Which is what we ask the user to do anyway, but to a lesser scale. 
+Our approach is **not to do anything** to these objects, **unless tags have been used**.
+
+We assume that if the User wants the `Delete` method to be called for this category of objects, then the existing objects must have been pushed with a tag attached. If the tag of the objects being Pushed is the same of the existing objects, we deem those objects to be effectively old, calling `Delete` for them.
+
+Let's imagine that our column `C_old` was originally pushed with the attached tag "basementColumns".
+If I'm currently pushing columns with the same tag "basementColumns", it means that I'm pushing the whole set of columns that should exist in the basement. Therefore, `C_old` is `Delete`d.
+
+###### _Overlapping_ objects with multiple tags
+There is also the case where you might have a column, with a certain `tag1`, that has an endpoint that overlaps with the endpoint of another column with a different `tag2`. That endpoint is going to have two tags: `tag1 tag2`.
+
+Say the column object with `tag2` is deemed to be Deleted. Then the overlapping object should not be deleted; simply, `tag2` should be removed from its tags.
+
+We call the `IUpdateTags` method for these objects (no call to `Delete`). That is a method that should be implemented in the Toolkit and whose only scope is to update the tags.
 
 You can find more info on Tags in their related section of the [Adapter Actions - Advanced parameters](https://github.com/BHoM/documentation/wiki/Adapter-Actions---advanced-parameters) wiki page.
 
-In practice, things are a bit complicated, since we also need to take care of merging objects that are the same even if they don't share a tag. This is why we provide a series of helper functions for the push so those implementing a new adapter don't have to solve this problem again. Since a picture is worth a thousand words, to explain this we provide a complete flow diagram of the Push below.
+#### A full diagram for 1), 2) and 3)
+
+
+![image](https://user-images.githubusercontent.com/6352844/75054097-55eddb80-54ca-11ea-8158-56f0fe924991.png)
+
+
 
 #### Complete flow diagram of the Push (advanced)
 
-If you click on the image below you can find an extensive Flow Diagram that explains the whole Push. This is really an advanced read that you might need only if you want to get into the nitty-gritty of the Push mechanism.
+Since an image is worth a thousand words, we provide a complete flow diagram of the Push below. If you click on the image you can download it.
+
+This is really an advanced read that you might need only if you want to get into the nitty-gritty of the Push mechanism.
 
 <a href="https://github.com/BHoM/BHoM_Adapter/files/4218880/191003-Adapter.workflows-PROPOSED_mergedALT2andALT1.1.-cleaned.pdf">
 <img src="https://user-images.githubusercontent.com/6352844/74760173-ea113600-5271-11ea-90c6-7e4f8302b79e.png">
