@@ -5,7 +5,7 @@ ___________________________________________________________________
 <br/>
 
 > ### Note
-> This is an introductory quick start guide. Other pages you might find useful before reading this:
+> This is an introductory quick start guide. Other pages you might find useful _before_ reading this:
 > - [Structure of the BHoM framework](https://github.com/BHoM/documentation/wiki/Structure-of-the-BHoM)
 > - [Getting started for developers](https://github.com/BHoM/documentation/wiki/Getting-started-for-developers)
 > - [Using the BHoM](https://github.com/BHoM/documentation/wiki/Using-the-BHoM)
