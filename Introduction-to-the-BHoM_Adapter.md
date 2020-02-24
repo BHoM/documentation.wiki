@@ -29,6 +29,8 @@ ___________________________________________________________________
 * [Adapter Actions](#adapter-actions)
    * [Adapter Actions overview](#adapter-actions-overview)
    * [Adapter Actions - advanced parameters](#adapter-actions-advanced-parameters)
+* [Wrap up](#wrap-up)
+* [If you are a developer](#If-you-are-a-developer)
 * [Next steps](#next-steps)
 
 <!-- End Document Outline -->
@@ -121,7 +123,7 @@ You might have noticed that the Adapter Actions take some other particular input
 
 Their understanding is not essential to grasp the overall mechanics; however you can find their explanation in the [Adapter Actions - Advanced parameters](https://github.com/BHoM/documentation/wiki/Adapter-Actions---advanced-parameters) section of the wiki.
 
-### Wrap-up considerations
+### Wrap-up 
 
 The Adapter Actions have been designed using particular criteria that are explained in the next Wiki page. Most users might be satisfied in just knowing that they have been developed like this so they can cover all possible use cases, while retaining ease of use. 
 
