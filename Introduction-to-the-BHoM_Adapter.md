@@ -30,7 +30,7 @@ ___________________________________________________________________
    * [Adapter Actions overview](#adapter-actions-overview)
    * [Adapter Actions - advanced parameters](#adapter-actions-advanced-parameters)
 * [Wrap up](#wrap-up)
-* [If you are a developer](#if-you-are-a-developer)
+* [If you are a developer](#if-you-are-a-developer-)
 * [Next steps](#next-steps)
 
 <!-- End Document Outline -->
