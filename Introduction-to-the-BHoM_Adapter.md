@@ -31,7 +31,6 @@ ___________________________________________________________________
    * [Adapter Actions - advanced parameters](#adapter-actions-advanced-parameters)
 * [Wrap up](#wrap-up)
 * [If you are a developer](#if-you-are-a-developer-)
-* [Next steps](#next-steps)
 
 <!-- End Document Outline -->
 
@@ -139,8 +138,3 @@ If you need to, however, you can *override* them (more details on that in last p
 **So what is it that you need to implement?**
 
 The answer is: the so called **`CRUD` Methods**. We will see them [in the next page](https://github.com/BHoM/documentation/wiki/Adapter-Actions).
-
-
-
-## Next steps
-Proceed to get a better understanding of the [Adapter Actions and their backing CRUD methods](https://github.com/BHoM/documentation/wiki/Adapter-Actions).
