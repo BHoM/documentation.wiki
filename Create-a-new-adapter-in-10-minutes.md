@@ -1,4 +1,4 @@
-▶️ After this, you can read on _[Introduction to the BHoM_Adapter](https://github.com/BHoM/documentation/wiki/Introduction-to-the-BHoM_Adapter)_
+▶️ After this, you can find more information in _[Introduction to the BHoM_Adapter](https://github.com/BHoM/documentation/wiki/Introduction-to-the-BHoM_Adapter)_ and the following pages.
 
 ___________________________________________________________________
 
