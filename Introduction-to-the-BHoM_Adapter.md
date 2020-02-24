@@ -26,8 +26,6 @@ ___________________________________________________________________
 <!-- Start Document Outline -->
 ## Contents
 * [What is the Adapter?](#what-is-the-adapter)
-* [The Adapter Interface](#the-adapter-interface)
-* [Your Toolkits' Adapter extends the base BHoM_Adapter](#your-toolkits-adapter-extends-the-base-bhom_adapter)
 * [Adapter Actions](#adapter-actions)
    * [Adapter Actions overview](#adapter-actions-overview)
    * [Adapter Actions - advanced parameters](#adapter-actions-advanced-parameters)
@@ -44,9 +42,9 @@ ___________________________________________________________________
 ## What is the Adapter?
 As shown in the [Structure of the BHoM framework](https://github.com/BHoM/documentation/wiki/Structure-of-the-BHoM), an adapter is the piece of code responsible to actuate the connection (import/export) between different software packages.
 
-The [BHoM_Adapter](https://github.com/BHoM/BHoM_Adapter) is one of the base repositories, with one main Project called `BHoM_Adapter`. That one is the **base** BHoM_Adapter.
+The [BHoM_Adapter](https://github.com/BHoM/BHoM_Adapter) is one of the base repositories, with one main Project called `BHoM_Adapter`. That one is the **base** BHoM_Adapter (developers: it's an `abstract` class).
 
-The Base BHoM_Adapter includes a series of methods that are common to all software connections. Specific Adapter implementations are included in what we call the **Toolkits**.
+The base BHoM_Adapter includes a series of methods that are common to all software connections. Specific Adapter **implementations** are included in what we call the **Toolkits**.
 
 We will see [how to create a Toolkit later](https://github.com/BHoM/documentation/wiki/The-BHoM-Toolkit); however consider that, in general, a Toolkit is simply a Visual Studio solution that can contain one or more of the following:
 - A [BHoM_Adapter](https://github.com/BHoM/documentation/wiki/Introduction-to-the-BHoM_Adapter) project, that allows to implement the connection with an external software.
@@ -56,7 +54,7 @@ We will see [how to create a Toolkit later](https://github.com/BHoM/documentatio
 
 To recap:
 * an implementation of the base BHoM_Adapter connects the BHoM to an external software.
-* Different Adapter implementations are found in the **Toolkits** (developers: the base BHoM_Adapter is an `abstract` class that is implemented in the Adapter of each Toolkit; a Toolkit's Adapter *extends* the base BHoM_Adapter).
+* Different Adapter implementations are found in the Toolkits (developers: the base BHoM_Adapter is an `abstract` class that is implemented in the Adapter of each Toolkit; a Toolkit's Adapter *extends* the base BHoM_Adapter).
 * The base BHoM_Adapter repo contains a series of methods shared from all software connections. It provides an infrastructure for the Toolkits's adapters.
 
 
