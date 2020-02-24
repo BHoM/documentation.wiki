@@ -57,19 +57,14 @@ The [BHoM_Adapter](https://github.com/BHoM/BHoM_Adapter) is one of the base repo
 
 This project takes care of the **backing actions** needed to link a software to another software. It's the core communication interface that the BHoM exposes to allow for information interchange between different software packages.
 
-It's important to keep in mind that the **BHoM_Adapter should be seen as the *background helper* to connect between different software**. 
-
-This is because when you actually want to implement a new software connection, or work on an existing one, you will have to create and work not on the BHoM_Adapter, but on a specific **Toolkit**.
-
-
 ## Your Toolkits' Adapter extends the base BHoM_Adapter
 This important aspect needs to be understood here:
 
-> when you want to create the connection between the BHoM and another software, you will have to create what is called a **Toolkit**. A **Toolkit** is yet another repository that contains a Visual Studio solution. **A Toolkit is backed by (meaning that it contains, or better, *extends*) the BHoM_Adapter**. 
+> when you want to create the connection between the BHoM and another software, you will have to create what is called a **Toolkit**. A **Toolkit** is a repository that contains a Visual Studio solution. **A Toolkit *extends* the base BHoM_Adapter**. The base BHoM_Adapter is an `abstract` class that is implemented in the Adapter of each Toolkit.
 
-A Toolkit can be seen as the *a concrete implementation of the BHoM_Adapter*, meaning that it's the piece of code that actually implements the connection between different software.
+A Toolkit is therefore where *a concrete implementation of the BHoM_Adapter* is placed: it's where developers actually implement the connection between different software.
 
-You can read more on the Toolkit [here](The-BHoM-Toolkit).
+You will later read more on the Toolkit [here](The-BHoM-Toolkit).
 
 
 ## Adapter actions 
