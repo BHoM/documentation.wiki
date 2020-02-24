@@ -125,11 +125,11 @@ Their understanding is not essential to grasp the overall mechanics; however you
 
 ### Wrap-up 
 
-The Adapter Actions have been designed using particular criteria that are explained in the next Wiki page. Most users might be satisfied in just knowing that they have been developed like this so they can cover all possible use cases, while retaining ease of use. 
+The Adapter Actions have been designed using particular criteria that are explained in the next Wiki pages. 
 
-More detail can be read in the next pages, but that's not needed unless you are a developer or a very avid reader.
+Most users might be satisfied with knowing that they have been developed like this so they can cover all possible use cases, while retaining ease of use. 
 
-Otherwise, try some of the Samples and you should be good to go! 🚀 
+Try some of the Samples and you should be good to go! 🚀 
 
 ### If you are a developer 🤖 
 
