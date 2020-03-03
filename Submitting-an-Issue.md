@@ -12,7 +12,7 @@ A good short guide on issues is available [here](https://guides.github.com/featu
 
 [[/images/Issues_Step1.PNG]]
 
-* Fill in the title. The name should be __RepoName - Description__ or __ProjectName - Description__ depending on whether the issue needs changes in the entire repo or in a specific Visual studio project. If you don't know which one it is, just use the repository name. 
+* Fill in the title. The name should be __Description__ or __ProjectName - Description__ depending on whether the issue needs changes in the entire repo or in a specific Visual studio project. If you don't know which one it is, just use the repository name. 
 
 * and fill in the description. This is using [markdown](https://guides.github.com/features/mastering-markdown/) so you can format your message like you would a wiki page. You can also attached files simply by dropping them in the message area.
 
