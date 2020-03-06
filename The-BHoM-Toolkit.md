@@ -127,7 +127,7 @@ Once the solution is created:
 The template creates the correct file names, class names and namespaces to be used for you. 
 
 ### Main Adapter file and constructor
-The main Adapter file sits in the root of the Adapter project and must have a name in the format `SoftwareName_ Adapter.cs`.
+The main Adapter file sits in the root of the Adapter project and must have a name in the format `SoftwareNameAdapter.cs`.
 
 The content of this file should be limited to the following items:
 - The constructor of the Adapter. You should always have only one constructor for your Adapter.   
