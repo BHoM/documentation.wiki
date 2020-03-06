@@ -30,7 +30,6 @@
 - _Guidelines_:   
 [**Geometry**](Geometry)   
 [**BHoM_Engine Namespaces**](BHoM_Engine-Namespaces)   
-[**The Adapter Interface**](The-Adapter-Interface)  
 [**The IImmutable Interface**](The-IImmutable-interface)  
 [**Handling Exceptional Events**](Handling-Exceptional-Events)   
 [**BHoM Structural Conventions**](BHoM-Structural-Conventions)      
