@@ -25,6 +25,21 @@ Only consists of a single string and can be used on a class, method or a propert
         }
 ```
 
+
+
+#### Description authoring guidelines ✏️ 
+
+
+We should be aiming for _all_ properties, objects and methods to have a description. With only the very simplest of self explanatory properties to not require a description by exception - and indeed only where the below guidelines can not be reasonably satisfied. 
+
+So what makes a good description?
+
+1. A description must impart additional useful information beyond the property name, object and namespace. 
+2. Further to a definition, the description is an opportunity to include usage guidance, tips or additional context.
+3. The description is a place you can include synonyms etc. to help clarify for others in different regions/domains, being inclusive as possible.
+4. Also don't forget the addition of a [Quantity Attribute](https://github.com/BHoM/BHoM/tree/master/Quantities_oM/Attributes) can be used now, appropriate for Doubles and Vectors.
+
+
 ### Input
 Used on methods to describe the input parameters. Consists of two strings, name and description. The name need to correspond to the name of the parameter used in the method and the description is used the explain the methods purpose. Multiple input tags can be used for the same method. Examples:
 
