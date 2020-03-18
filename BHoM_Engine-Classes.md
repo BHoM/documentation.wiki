@@ -1,10 +1,10 @@
 
 * [Class titles and notation](#class-titles-and-notation)
-        * [Create](#create)
-        * [Modify](#modify)
+	* [Create](#create)
+	* [Modify](#modify)
 	* [Query](#query)
 	* [Compute](#compute)
-        * [Convert](#convert)
+	* [Convert](#convert)
 * [Exceptions](#exceptions)
 
 
