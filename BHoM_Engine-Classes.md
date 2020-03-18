@@ -1,10 +1,10 @@
 
 * [Class titles and notation](#class-titles-and-notation)
-* [Create](#create)
-	* [Modify](#modify)
+        * [Create](#create)
+        * [Modify](#modify)
 	* [Query](#query)
 	* [Compute](#compute)
-* [Convert](#convert)
+        * [Convert](#convert)
 * [Exceptions](#exceptions)
 
 
@@ -18,7 +18,7 @@ Different static classes define specific scopes for the methods they contain. Th
 - Compute - perform calculation given an existing object and/or some parameters
 - Convert - transform an existing object into a different type
 
-## Create
+### Create
 - Returns a new object of the given class.
 - Method is the name of the class being created.
 
@@ -73,7 +73,7 @@ In the case of explicitly immutable BHoM objects (see `IImmutable`), using this 
 
 There will potentially be grey areas between methods being classed as _Query_ or _Compute_, however in general it should be clear using the above guidelines and the distinction is important to ensure code is easily discoverable from both as an end user.
 
-## Convert
+### Convert
 - Returns a new type of object. 
 - Method has the prefix of _To_ or _From_
 
