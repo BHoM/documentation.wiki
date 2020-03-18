@@ -1,5 +1,13 @@
-## Namespace titles and notation
-The following namespaces are to be used consistently across all Engine dlls across all toolkits. Consistency of this level is important for our approach to reflection and exposing the code in a structured navigable way.
+## Class titles and notation
+BHoM_Engine methods are always included into a `static` class. 
+
+Different static classes define specific scopes for the methods they contain. There are 5 different static classes:
+- Create - instantiate new objects
+- Modify - modify existing objects
+- Query - get properties from existing objects
+- Compute - perform calculation given an existing object and/or some parameters
+- Convert - transform an existing object into a different type
+
 
 ### Convert
 - Returns a new type of object. 
