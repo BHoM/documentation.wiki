@@ -71,7 +71,7 @@ Let's get started!
 ### Installing the BHoM Toolkit Template
 This will install the Template in the system and it is required only once per machine.
 
-Take SoftwareName_Toolkit.zip from the `documentation` repo (`documentation\templates\Toolkit template`) and copy it over to your Visual Studio `ProjectTemplates` folder, generally in: `C:\userName\Documents\Visual Studio 20xx\Templates\ProjectTemplates`
+Take SoftwareName_Toolkit.zip from the [documentation repo](https://github.com/BHoM/documentation/tree/master/templates) and copy it over to your Visual Studio `ProjectTemplates` folder, generally in: `C:\userName\Documents\Visual Studio 20xx\Templates\ProjectTemplates`
 
 Reboot Visual Studio. 
 
