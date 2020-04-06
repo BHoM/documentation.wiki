@@ -30,23 +30,11 @@ We recommend [Visual Studio Community](https://visualstudio.microsoft.com/vs/com
 > This means that _**every time you change your code and recompile a Toolkit, you have to recompile also BHoM_UI for the changes to appear in your UI of choice**_ (be it Rhino, Dynamo, others).
 
 
-> ### :beginner: Pro tip - debugging and rebuild:beginner:
->
-> When developing a Toolkit, in order to reduce rebuild iterations, you might want to:
-> 1. Rebuild your Toolkit
-> 2. Rebuild BHoM_UI 
-> 3. [Start Debugging your Toolkit with an UI application attached](https://user-images.githubusercontent.com/6352844/74458548-c91ba000-4e81-11ea-9590-cf37698b911a.png). 
-> 
-> The last step will fire up your UI application and you will be able to modify the code while debugging, on-the-fly (just press the `Pause` button in Visual Studio).
->
-> Note that _not all IDEs support this_ (notably, not the Express editions of Visual Studio – only the Community ones do).
->
-> An alternative that always works is, after steps 1 and 2 above, simply [fire up your UI application and attach to its process](https://docs.microsoft.com/en-us/visualstudio/debugger/attach-to-running-processes-with-the-visual-studio-debugger?view=vs-2019#BKMK_Attach_to_a_running_process).
-> This way you will be able to follow code execution and check exceptions; however, this does not allow for code modification while debugging.
 
 ## Mandatory _base_ repos :red_circle: 
 
 ### Main repos
+Compile **each of these, one after the other**:
 - [BHoM](https://github.com/BHoM/BHoM)
 - [BHoM_Engine](https://github.com/BHoM/BHoM_Engine)
 - [Mongo_Toolkit](https://github.com/BHoM/Mongo_Toolkit)
@@ -54,12 +42,15 @@ We recommend [Visual Studio Community](https://visualstudio.microsoft.com/vs/com
 - [BHoM_UI](https://github.com/BHoM/BHoM_UI)
    
 ### User interface(s)
-Depending on the User interface software you want to use, you might want to build one or more of the following:
-- [Rhinoceros_Toolkit](https://github.com/BHoM/Rhinoceros_Toolkit)
-- [Grasshopper_Toolkit](https://github.com/BHoM/Grasshopper_Toolkit) (requires Rhinoceros_Toolkit)
-- [Excel_Toolkit](https://github.com/BHoM/Grasshopper_Toolkit)
-- [Dynamo_Toolkit](https://github.com/BHoM/Dynamo_Toolkit)
+Compile **one or more of the following** - depending on the User interface software you want to use:
+1. [Rhinoceros_Toolkit](https://github.com/BHoM/Rhinoceros_Toolkit) and then [Grasshopper_Toolkit](https://github.com/BHoM/Grasshopper_Toolkit) (requires Rhinoceros_Toolkit)
+2. [Excel_Toolkit](https://github.com/BHoM/Grasshopper_Toolkit)
+3. [Dynamo_Toolkit](https://github.com/BHoM/Dynamo_Toolkit)
 
+
+**REMEMBER: after all this, whenever you do a change to any Toolkit, you must re-build BHoM_UI.** See :triangular_flag_on_post:[the note above](https://github.com/BHoM/documentation/wiki/Getting-started-for-developers/#triangular_flag_on_post-note-build-order-triangular_flag_on_post) :triangular_flag_on_post:.
+
+The following repos are optional.
 
 ## Optional _base_ repos :large_blue_circle:
 These repos are sometimes used as stand-alone, and sometimes are also referenced by other repos. 
@@ -88,8 +79,21 @@ Some examples:
 - Others:
    - [Speckle_Toolkit](https://github.com/BHoM/Speckle_Toolkit)
 
-## Be sure to recompile BHoM_UI!
-See :triangular_flag_on_post:[the note above](https://github.com/BHoM/documentation/wiki/Getting-started-for-developers/#triangular_flag_on_post-note-build-order-triangular_flag_on_post) :triangular_flag_on_post:.
+**REMEMBER: after all this, whenever you do a change to any Toolkit, you must re-build BHoM_UI.** See :triangular_flag_on_post:[the note above](https://github.com/BHoM/documentation/wiki/Getting-started-for-developers/#triangular_flag_on_post-note-build-order-triangular_flag_on_post) :triangular_flag_on_post:.
+
+## :beginner: Pro tip - debugging and rebuild:beginner:
+
+When developing a Toolkit, in order to reduce rebuild iterations, you might want to:
+1. Rebuild your Toolkit
+2. Rebuild BHoM_UI 
+3. [Start Debugging your Toolkit with an UI application attached](https://user-images.githubusercontent.com/6352844/74458548-c91ba000-4e81-11ea-9590-cf37698b911a.png). 
+
+The last step will fire up your UI application and you will be able to modify the code while debugging, on-the-fly (just press the `Pause` button in Visual Studio).
+
+Note that _not all IDEs support this_ (notably, not the Express editions of Visual Studio – only the Community ones do).
+
+An alternative that always works is, after steps 1 and 2 above, simply [fire up your UI application and attach to its process](https://docs.microsoft.com/en-us/visualstudio/debugger/attach-to-running-processes-with-the-visual-studio-debugger?view=vs-2019#BKMK_Attach_to_a_running_process).
+This way you will be able to follow code execution and check exceptions; however, this does not allow for code modification while debugging.
 
 # FAQ - common issues
 ### My Toolkit/latest changes do not appear in Grasshopper/Dynamo/Excel/etc!
