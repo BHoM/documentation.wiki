@@ -58,7 +58,9 @@ See the following example for the ETABS as an example:
   </PropertyGroup>
 ```
 
-
 ### Test all builds are coming out correctly
+Once you are done, please try to build using all configurations.
+
+To ensure you are doing this correctly, go to the Toolkit's `Build` folder and delete all its contents every time you test a different Build.
 
 ### Make sure the a Build config is added to the installer if you want it distributed
