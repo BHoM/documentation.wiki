@@ -2,7 +2,7 @@ It might happen that a Toolkit targeting a specific software will have to refere
 
 For example, this happens for [ETABS_Toolkit](https://github.com/BHoM/ETABS_Toolkit). We will take it as an example in this page.
 
-In ETABS, the various versions of the software have not only different assemblies for its API, but the assemblies have also different names. For example: ETABS version 2016 has an API assembly named ETABS2016.dll; ETABS version 2017 has one named ETABSv17.dll.
+In ETABS, the various versions of the software have different API assemblies, and the assemblies have different names depending on the software version. For example: ETABS version 2016 has an API assembly named ETABS2016.dll; ETABS version 2017 has one named ETABSv17.dll.
 
 For this reason, it's important to set the Build Configuration of the solution in a manner that allows the needed flexibility and maintains scalability.
 
