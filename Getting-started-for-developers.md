@@ -27,7 +27,7 @@ Compile **each of these, one after the other**:
 - [BHoM](https://github.com/BHoM/BHoM)
 - [BHoM_Engine](https://github.com/BHoM/BHoM_Engine)
 - [Mongo_Toolkit](https://github.com/BHoM/Mongo_Toolkit)
-- [BHoM_Adapter](https://github.com/BHoM/BHoM_Adapter) (one of the Projects there, "File_Adapter" requires Mongo_Toolkit; dependecy will be removed soon)
+- [BHoM_Adapter](https://github.com/BHoM/BHoM_Adapter) (one of the Projects there, "File_Adapter" requires Mongo_Toolkit; dependency will be removed soon)
 - [BHoM_UI](https://github.com/BHoM/BHoM_UI)
    
 ### User interface(s)
