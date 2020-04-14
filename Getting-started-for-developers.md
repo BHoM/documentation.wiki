@@ -79,7 +79,7 @@ When developing a Toolkit, in order to reduce rebuild iterations, you might want
 
 The last step will fire up your UI application and you will be able to modify the code while debugging, on-the-fly (just press the `Pause` button in Visual Studio).
 
-Note that _not all IDEs support this_ (notably, not the Express editions of Visual Studio – only the Community ones do).
+Note that _not all IDEs support this_ (notably, not the Express editions of Visual Studio – only the Community, Professional and Enterprise ones do).
 
 An alternative that always works is, after steps 1 and 2 above, simply [fire up your UI application and attach to its process](https://docs.microsoft.com/en-us/visualstudio/debugger/attach-to-running-processes-with-the-visual-studio-debugger?view=vs-2019#BKMK_Attach_to_a_running_process).
 This way you will be able to follow code execution and check exceptions; however, this does not allow for code modification while debugging.
