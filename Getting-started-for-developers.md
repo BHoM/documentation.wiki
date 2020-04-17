@@ -71,7 +71,7 @@ Some examples:
 - Others:
    - [Speckle_Toolkit](https://github.com/BHoM/Speckle_Toolkit)
    - [LifeCycleAssessment_Toolkit](https://github.com/BHoM/LifeCycleAssessment_Toolkit)
-   - ...
+   - Explore https://github.com/BHoM ...
 
 
 **REMEMBER: after all this, whenever you do a change to any Toolkit, you must re-build BHoM_UI.** See :triangular_flag_on_post:[the note above](https://github.com/BHoM/documentation/wiki/Getting-started-for-developers/#triangular_flag_on_post-note-build-order-triangular_flag_on_post) :triangular_flag_on_post:.
