@@ -59,13 +59,20 @@ Clone and build any toolkit you want to use!
 
 Some examples:
 
-- For FEA analysis
+- For Structural FEA analysis
    - [Robot_Toolkit](https://github.com/BHoM/Robot_Toolkit) (for students, Robot offers a free version)
    - [GSA_Toolkit](https://github.com/BHoM/GSA_Toolkit)
    - [ETABS_Toolkit](https://github.com/BHoM/ETABS_Toolkit)
-   - Many others avaiable!
+   - Many others available!
+- For Environmental simulation 
+   - [IES_Toolkit](https://github.com/BHoM/IES_Toolkit)
+   - [EnergyPlus_Toolkit](https://github.com/BHoM/EnergyPlus_Toolkit)
+   - Many others available too!
 - Others:
    - [Speckle_Toolkit](https://github.com/BHoM/Speckle_Toolkit)
+   - [LifeCycleAssessment_Toolkit](https://github.com/BHoM/LifeCycleAssessment_Toolkit)
+   - ...
+
 
 **REMEMBER: after all this, whenever you do a change to any Toolkit, you must re-build BHoM_UI.** See :triangular_flag_on_post:[the note above](https://github.com/BHoM/documentation/wiki/Getting-started-for-developers/#triangular_flag_on_post-note-build-order-triangular_flag_on_post) :triangular_flag_on_post:.
 
