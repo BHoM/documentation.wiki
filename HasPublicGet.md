@@ -2,13 +2,11 @@
 
 **Severity** - Fail
 
-**Public/Private** - Both
-
-**Check method** - [Here](https://github.com/BHoM/Test_Toolkit/blob/master/CodeComplianceTest_Engine/Query/Checks/PropertyHasPublicGet.cs)
+**Check method** - [Here](https://github.com/BHoM/Test_Toolkit/blob/master/CodeComplianceTest_Engine/Query/Checks/HasPublicGet.cs)
 
 ## Details
 
-The `PropertyHasPublicGet` check ensures that object properties have public `get` accessors. A property of a BHoM object which does not have a public `get` accessor will fail this check.
+The `HasPublicGet` check ensures that object properties have public `get` accessors. A property of a BHoM object which does not have a public `get` accessor will fail this check.
 
 For example, the following object definition will fail this check, because the `get` accessor does not exist.
 
