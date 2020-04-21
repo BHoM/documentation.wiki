@@ -33,8 +33,8 @@ Correct at time of writing.
 | Check  | Severity |
 | ------------- | ------------- |
 | [**CreateMethodFileNameMatchesReturnType**](CreateMethodFileNameMatchesReturnType) | Fail |
-| [**DescriptionAttributePresent**](DescriptionAttributePresent) | Warning |
 | [**EngineClassMatchesFilePath**](EngineClassMatchesFilePath) | Fail |
+| [**HasDescriptionAttribute**](HasDescriptionAttribute) | Warning |
 | [**HasOutputAttribute**](HasOutputAttribute) | Warning |
 | [**HasSingleClass**](HasSingleClass) | Fail |
 | [**HasSingleNamespace**](HasSingleNamespace) | Fail |
