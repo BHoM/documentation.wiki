@@ -2,11 +2,11 @@
 
 **Severity** - Warning
 
-**Check method** - [Here](https://github.com/BHoM/Test_Toolkit/blob/master/Test_Engine/Query/Checks/IsInputAttributePresent.cs)
+**Check method** - [Here](https://github.com/BHoM/Test_Toolkit/blob/master/CodeComplianceTest_Engine/Query/Checks/HasMatchingInputDescription.cs)
 
 ## Details
 
-The `IsInputAttributePresent` check ensures that an input parameter has a matching `Input` attribute explaining what the input is required for users.
+The `HasMatchingInputDescription` check ensures that an input parameter has a matching `Input` attribute explaining what the input is required for users.
 
 You can add a `Input` attribute with the following syntax sitting above the method:
 
