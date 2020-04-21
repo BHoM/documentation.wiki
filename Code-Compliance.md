@@ -45,6 +45,7 @@ Correct at time of writing.
 | [**InputAttributeHasMatchingParameter**](InputAttributeHasMatchingParameter) | Fail |
 | [**InputParameterStartsLower**](InputParameterStartsLower) | Fail |
 | [**IsPublicClass**](IsPublicClass) | Fail |
+| [**IsPublicProperty**](IsPublicProperty) | Fail |
 | [**IsStaticClass**](IsStaticClass) | Fail |
 | [**IsValidConvertMethodName**](IsValidConvertMethodName) | Fail |
 | [**IsValidCreateMethodName**](IsValidCreateMethodName) | Fail |
@@ -54,4 +55,3 @@ Correct at time of writing.
 | [**ModifyReturnsSameType**](ModifyReturnsSameType) | Fail |
 | [**ObjectNameMatchesFileName**](ObjectNameMatchesFileName) | Fail |
 | [**PropertyAccessorsHaveNoBody**](PropertyAccessorsHaveNoBody) | Fail |
-| [**PropertyIsPublic**](PropertyIsPublic) | Fail |
