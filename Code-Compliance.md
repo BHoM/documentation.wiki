@@ -38,6 +38,7 @@ Correct at time of writing.
 | [**HasOutputAttribute**](HasOutputAttribute) | Warning |
 | [**HasSingleClass**](HasSingleClass) | Fail |
 | [**HasSingleNamespace**](HasSingleNamespace) | Fail |
+| [**HasUniqueOutputAttribute**](HasUniqueOutputAttribute) | Fail |
 | [**HasValidCopyright**](HasValidCopyright) | Fail |
 | [**InputAttributeHasMatchingParameter**](InputAttributeHasMatchingParameter) | Fail |
 | [**InputParameterStartsLower**](InputParameterStartsLower) | Fail |
