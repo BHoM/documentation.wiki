@@ -37,7 +37,6 @@ Correct at time of writing.
 | [**DescriptionAttributePresent**](DescriptionAttributePresent) | Warning |
 | [**EngineClassMatchesFilePath**](EngineClassMatchesFilePath) | Fail |
 | [**HasSingleClass**](HasSingleClass) | Fail |
-
 | [**HasSingleNamespace**](HasSingleNamespace) | Fail |
 
 | [**InputAttributeHasParameter**](InputAttributeHasParameter) | Fail |
