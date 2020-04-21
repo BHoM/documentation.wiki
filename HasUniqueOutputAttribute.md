@@ -2,7 +2,7 @@
 
 **Severity** - Warning
 
-**Check method** - [Here](https://github.com/BHoM/Test_Toolkit/blob/master/Test_Engine/Query/Checks/HasUniqueOutputAttribute.cs)
+**Check method** - [Here](https://github.com/BHoM/Test_Toolkit/blob/master/CodeComplianceTest_Engine/Query/Checks/HasUniqueOutputAttribute.cs)
 
 ## Details
 
