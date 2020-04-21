@@ -2,11 +2,11 @@
 
 **Severity** - Fail
 
-**Check method** - [Here](https://github.com/BHoM/Test_Toolkit/blob/master/CodeComplianceTest_Engine/Query/Checks/PropertyIsPublic.cs)
+**Check method** - [Here](https://github.com/BHoM/Test_Toolkit/blob/master/CodeComplianceTest_Engine/Query/Checks/IsPublicProperty.cs)
 
 ## Details
 
-The `PropertyIsPublic` check ensures that object properties are public using the public modifier.
+The `IsPublicProperty` check ensures that object properties are public using the public modifier.
 
 The follow object property would fail this check because the modifier is set to private.
 
