@@ -37,6 +37,7 @@ Correct at time of writing.
 | [**HasDescriptionAttribute**](HasDescriptionAttribute) | Warning |
 | [**HasMatchingInputDescription**](HasMatchingInputDescription) | Warning |
 | [**HasOutputAttribute**](HasOutputAttribute) | Warning |
+| [**HasPublicGet**](HasPublicGet) | Fail |
 | [**HasSingleClass**](HasSingleClass) | Fail |
 | [**HasSingleNamespace**](HasSingleNamespace) | Fail |
 | [**HasUniqueOutputAttribute**](HasUniqueOutputAttribute) | Fail |
@@ -53,5 +54,4 @@ Correct at time of writing.
 | [**ModifyReturnsSameType**](ModifyReturnsSameType) | Fail |
 | [**ObjectNameMatchesFileName**](ObjectNameMatchesFileName) | Fail |
 | [**PropertyAccessorsHaveNoBody**](PropertyAccessorsHaveNoBody) | Fail |
-| [**PropertyHasPublicGet**](PropertyHasPublicGet) | Fail |
 | [**PropertyIsPublic**](PropertyIsPublic) | Fail |
