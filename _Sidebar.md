@@ -48,9 +48,7 @@
 [**Check-Installer**](Check-Installer)
   
 - _Code Compliance_:  
-  [**HasValidCopyright**](https://github.com/BHoM/documentation/wiki/HasValidCopyright)
-  [**CreateMethodFileNameMatchesReturnType**](https://github.com/BHoM/documentation/wiki/CreateMethodFileNameMatchesReturnType)
-   
+  [**Compliance**](Code-Compliance)
 
 - _Further Reading_:   
 [**FAQ**](FAQ)            
