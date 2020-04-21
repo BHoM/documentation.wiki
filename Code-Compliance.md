@@ -34,9 +34,9 @@ Correct at time of writing.
 | ------------- | ------------- |
 | [**HasValidCopyright**](HasValidCopyright) | Fail |
 | [**CreateMethodFileNameMatchesReturnType**](CreateMethodFileNameMatchesReturnType) | Fail |
-
-
 | [**DescriptionAttributePresent**](DescriptionAttributePresent) | Warning |
+
+
 | [**EngineClassMatchesFilePath**](EngineClassMatchesFilePath) | Fail |
 | [**HasSingleClass**](HasSingleClass) | Fail |
 | [**HasSingleNamespace**](HasSingleNamespace) | Fail |
