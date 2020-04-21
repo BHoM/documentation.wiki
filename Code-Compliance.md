@@ -35,25 +35,43 @@ Correct at time of writing.
 | [**HasValidCopyright**](HasValidCopyright) | Fail |
 | [**CreateMethodFileNameMatchesReturnType**](CreateMethodFileNameMatchesReturnType) | Fail |
 | [**DescriptionAttributePresent**](DescriptionAttributePresent) | Warning |
-
-
 | [**EngineClassMatchesFilePath**](EngineClassMatchesFilePath) | Fail |
+
+
 | [**HasSingleClass**](HasSingleClass) | Fail |
+
 | [**HasSingleNamespace**](HasSingleNamespace) | Fail |
+
 | [**InputAttributeHasParameter**](InputAttributeHasParameter) | Fail |
+
 | [**InputParameterStartsLower**](InputParameterStartsLower) | Fail |
+
 | [**IsPublicClass**](IsPublicClass) | Fail |
+
 | [**IsStaticClass**](IsStaticClass) | Fail |
+
 | [**IsValidConvertMethodName**](IsValidConvertMethodName) | Fail |
+
 | [**IsValidCreateMethodName**](IsValidCreateMethodName) | Fail |
+
 | [**IsValidEngineClassName**](IsValidEngineClassName) | Fail |
+
 | [**MethodNameStartsUpper**](MethodNameStartsUpper) | Fail |
+
 | [**ModifyReturnsSameType**](ModifyReturnsSameType) | Fail |
+
 | [**NameMatchesFileName**](NameMatchesFileName) | Fail |
+
 | [**OutputAttributePresent**](OutputAttributePresent) | Warning |
+
 | [**ParameterHasInputDescription**](ParameterHasInputDescription) | Warning |
+
 | [**PropertyAccessorsHaveNoBody**](PropertyAccessorsHaveNoBody) | Fail |
+
 | [**PropertyHasPublicGet**](PropertyHasPublicGet) | Fail |
+
 | [**PropertyIsPublic**](PropertyIsPublic) | Fail |
+
 | [**UniqueDescriptionAttribute**](UniqueDescriptionAttribute) | Warning |
+
 | [**UniqueOutputAttribute**](UniqueOutputAttribute) | Warning |
