@@ -2,11 +2,11 @@
 
 **Severity** - Warning
 
-**Check method** - [Here](https://github.com/BHoM/Test_Toolkit/blob/master/Test_Engine/Query/Checks/DescriptionAttributePresent.cs)
+**Check method** - [Here](https://github.com/BHoM/Test_Toolkit/blob/master/CodeComplianceTest_Engine/Query/Checks/HasDescriptionAttribute.cs)
 
 ## Details
 
-The `DescriptionAttributePresent` check ensures that a method has a `Description` attribute explaining what the method is doing for users.
+The `HasDescriptionAttribute` check ensures that a method has a `Description` attribute explaining what the method is doing for users.
 
 You can add a `Description` attribute with the following syntax sitting above the method:
 
