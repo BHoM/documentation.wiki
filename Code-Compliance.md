@@ -36,8 +36,6 @@ Correct at time of writing.
 | [**CreateMethodFileNameMatchesReturnType**](CreateMethodFileNameMatchesReturnType) | Fail |
 | [**DescriptionAttributePresent**](DescriptionAttributePresent) | Warning |
 | [**EngineClassMatchesFilePath**](EngineClassMatchesFilePath) | Fail |
-
-
 | [**HasSingleClass**](HasSingleClass) | Fail |
 
 | [**HasSingleNamespace**](HasSingleNamespace) | Fail |
