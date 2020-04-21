@@ -38,8 +38,7 @@ Correct at time of writing.
 | [**HasSingleClass**](HasSingleClass) | Fail |
 | [**HasSingleNamespace**](HasSingleNamespace) | Fail |
 | [**HasValidCopyright**](HasValidCopyright) | Fail |
-
-| [**InputAttributeHasParameter**](InputAttributeHasParameter) | Fail |
+| [**InputAttributeHasMatchingParameter**](InputAttributeHasMatchingParameter) | Fail |
 
 | [**InputParameterStartsLower**](InputParameterStartsLower) | Fail |
 
