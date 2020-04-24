@@ -35,7 +35,6 @@ Correct at time of writing.
 | [**CreateMethodFileNameMatchesReturnType**](CreateMethodFileNameMatchesReturnType) | Fail |
 | [**EngineClassMatchesFilePath**](EngineClassMatchesFilePath) | Fail |
 | [**HasDescriptionAttribute**](HasDescriptionAttribute) | Warning |
-| [**HasMatchingInputDescription**](HasMatchingInputDescription) | Warning |
 | [**HasOutputAttribute**](HasOutputAttribute) | Warning |
 | [**HasPublicGet**](HasPublicGet) | Fail |
 | [**HasSingleClass**](HasSingleClass) | Fail |
@@ -45,6 +44,7 @@ Correct at time of writing.
 | [**InputAttributeHasMatchingParameter**](InputAttributeHasMatchingParameter) | Fail |
 | [**InputAttributeIsUnique**](InputAttributeIsUnique) | Fail |
 | [**InputParameterStartsLower**](InputParameterStartsLower) | Fail |
+| [**IsInputAttributePresent**](IsInputAttributePresent) | Warning |
 | [**IsPublicClass**](IsPublicClass) | Fail |
 | [**IsPublicProperty**](IsPublicProperty) | Fail |
 | [**IsStaticClass**](IsStaticClass) | Fail |
