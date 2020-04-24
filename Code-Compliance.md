@@ -43,6 +43,7 @@ Correct at time of writing.
 | [**HasUniqueOutputAttribute**](HasUniqueOutputAttribute) | Fail |
 | [**HasValidCopyright**](HasValidCopyright) | Fail |
 | [**InputAttributeHasMatchingParameter**](InputAttributeHasMatchingParameter) | Fail |
+| [**InputAttributeIsUnique**](InputAttributeIsUnique) | Fail |
 | [**InputParameterStartsLower**](InputParameterStartsLower) | Fail |
 | [**IsPublicClass**](IsPublicClass) | Fail |
 | [**IsPublicProperty**](IsPublicProperty) | Fail |
