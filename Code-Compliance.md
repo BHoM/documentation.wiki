@@ -51,6 +51,7 @@ Correct at time of writing.
 | [**IsValidConvertMethodName**](IsValidConvertMethodName) | Fail |
 | [**IsValidCreateMethodName**](IsValidCreateMethodName) | Fail |
 | [**IsValidEngineClassName**](IsValidEngineClassName) | Fail |
+| [**IsVirtualProperty**](IsVirtualProperty) | Fail |
 | [**MethodNameContainsFileName**](MethodNameContainsFileName) | Fail |
 | [**MethodNameStartsUpper**](MethodNameStartsUpper) | Fail |
 | [**ModifyReturnsSameType**](ModifyReturnsSameType) | Fail |
