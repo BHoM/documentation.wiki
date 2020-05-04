@@ -44,6 +44,7 @@ Correct at time of writing.
 | [**InputAttributeHasMatchingParameter**](InputAttributeHasMatchingParameter) | Fail |
 | [**InputAttributeIsUnique**](InputAttributeIsUnique) | Fail |
 | [**InputParameterStartsLower**](InputParameterStartsLower) | Fail |
+| [**IsExtensionMethod**](IsExtensionMethod) | Fail |
 | [**IsInputAttributePresent**](IsInputAttributePresent) | Warning |
 | [**IsPublicClass**](IsPublicClass) | Fail |
 | [**IsPublicProperty**](IsPublicProperty) | Fail |
