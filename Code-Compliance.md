@@ -57,4 +57,5 @@ Correct at time of writing.
 | [**MethodNameStartsUpper**](MethodNameStartsUpper) | Fail |
 | [**ModifyReturnsSameType**](ModifyReturnsSameType) | Fail |
 | [**ObjectNameMatchesFileName**](ObjectNameMatchesFileName) | Fail |
+| [**Project References and Build Paths**](Project-References-and-Build-Paths) | Fail |
 | [**PropertyAccessorsHaveNoBody**](PropertyAccessorsHaveNoBody) | Fail |
