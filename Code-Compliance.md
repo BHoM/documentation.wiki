@@ -41,6 +41,7 @@ Correct at time of writing.
 | [**HasSingleNamespace**](HasSingleNamespace) | Fail |
 | [**HasUniqueOutputAttribute**](HasUniqueOutputAttribute) | Fail |
 | [**HasValidCopyright**](HasValidCopyright) | Fail |
+| [**HasValidOutputAttribute**](HasValidOutputAttribute) | Fail |
 | [**InputAttributeHasMatchingParameter**](InputAttributeHasMatchingParameter) | Fail |
 | [**InputAttributeIsUnique**](InputAttributeIsUnique) | Fail |
 | [**InputParameterStartsLower**](InputParameterStartsLower) | Fail |
