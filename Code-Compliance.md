@@ -32,7 +32,6 @@ Correct at time of writing.
 
 | Check  | Severity |
 | ------------- | ------------- |
-| [**CreateMethodFileNameMatchesReturnType**](CreateMethodFileNameMatchesReturnType) | Fail |
 | [**EngineClassMatchesFilePath**](EngineClassMatchesFilePath) | Fail |
 | [**HasDescriptionAttribute**](HasDescriptionAttribute) | Warning |
 | [**HasOutputAttribute**](HasOutputAttribute) | Warning |
@@ -50,6 +49,7 @@ Correct at time of writing.
 | [**IsPublicClass**](IsPublicClass) | Fail |
 | [**IsPublicProperty**](IsPublicProperty) | Fail |
 | [**IsStaticClass**](IsStaticClass) | Fail |
+| [**IsValidCreateMethod**](IsValidCreateMethod) | Fail |
 | [**IsValidConvertMethodName**](IsValidConvertMethodName) | Fail |
 | [**IsValidCreateMethodName**](IsValidCreateMethodName) | Fail |
 | [**IsValidEngineClassName**](IsValidEngineClassName) | Fail |
