@@ -7,7 +7,7 @@ The BHoM framework strives to adhere as much as possible to the conventions of t
 
 When some units (derived or not) are not explicitly covered by this Wiki page, it is generally safe to assume that measures expressed in SI units will not be converted by the BHoM.
 
-- Weight: kilograms [kg]
+- Mass: kilograms [kg]
 - Length: meters [m]
 - Force: Newtons [N]
 - Moments: [N*m]
