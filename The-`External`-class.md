@@ -1,7 +1,7 @@
 ### Using external libraries in the BHoM UIs
 ---
 
-The `External` class contains methods whose signature contains schemas that are not sourced from either the `BH.oM` or the `System` namespace.
+The `External` class contains methods whose signature or return type contains schemas that are not sourced from either the `BH.oM` or the `System` namespace.
 
 When creating an adapter is not possible, the BHoM gives the possibility to reflect specific assemblies that are not compliant.
 The methods of the assembly can be found in the UIs via the `External` component.
