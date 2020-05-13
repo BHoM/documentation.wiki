@@ -5,6 +5,7 @@
 	* [Query](#query)
 	* [Compute](#compute)
 	* [Convert](#convert)
+	* [External](#external)
 * [Exceptions](#exceptions)
 
 
@@ -17,6 +18,7 @@ Different static classes define specific scopes for the methods they contain. Th
 - Query - get properties from existing objects
 - Compute - perform calculation given an existing object and/or some parameters
 - Convert - transform an existing object into a different type
+- External - reflects methods from external libraries 
 
 ### Create
 - Returns a new object of the given class.
@@ -82,6 +84,12 @@ There will potentially be grey areas between methods being classed as _Query_ or
 
 All convert methods must therefore be in a Convert Namespace within an _Engine project, thus separating this simple functionally from the _Adaptor project, in any software toolkits also.
 
+### External
+- Contains a `Contructors` method, which returns a `List<ControctorInfo>` that will be automatically reflected 
+- Contains a `Methods` method, which returns a `List<MethodInfo>` that will be automatically reflected
+- Can contain any other method within the contraints presented below.
+
+For methods whose signature or return type includes one or more schemas that are not sourced from either the `BH.oM` or the `System` namespaces.
 
 ## Exceptions
 Keep GetGeometry and SetGeometery as method names - these perhaps to be still treated slightly differently through new IGeometrical interface? Discuss. 
