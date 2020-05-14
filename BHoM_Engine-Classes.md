@@ -85,9 +85,9 @@ There will potentially be grey areas between methods being classed as _Query_ or
 All convert methods must therefore be in a Convert Namespace within an _Engine project, thus separating this simple functionally from the _Adaptor project, in any software toolkits also.
 
 ### External
-- Contains a `Contructors` method, which returns a `List<ControctorInfo>` that will be automatically reflected 
+- Contains a `Constructors` method, which returns a `List<ConstructorInfo>` that will be automatically reflected 
 - Contains a `Methods` method, which returns a `List<MethodInfo>` that will be automatically reflected
-- Can contain any other method within the contraints presented below.
+- Can contain any other method within the constraints presented below.
 
 For methods whose signature or return type includes one or more schemas that are not sourced from either the `BH.oM` or the `System` namespaces.
 
