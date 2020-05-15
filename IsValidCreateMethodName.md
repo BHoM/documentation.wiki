@@ -6,4 +6,4 @@
 
 ## Details
 
-This check is related to [**CreateMethodFileNameMatchesReturnType**](CreateMethodFileNameMatchesReturnType), however, this check ensures the method name matches the file name exactly.
+This check is related to [**IsValidCreateMethod**](IsValidCreateMethod), however, this check ensures the method name matches the file name exactly.
