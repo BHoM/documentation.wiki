@@ -304,3 +304,34 @@ Example:
     }
   }
 ```
+
+## The upgrade doesn't happen - How can I debug ?
+
+The upgrader are independent exe files so you cannot reach them by attaching to your UI process as you would normally do when debugging the BHoM. They are also hidden processed so you don't have command windows popping up when opening old scripts. In case, you need to figure out what is going on in there, you can always have those upgrade processes visible by commenting two lines of code in the Versioning_Engine (situated on the code `BHoM_Engine` repo):
+
+- In the Versioning-Engine project, find the `ToNewVersion` file
+- In that file, find the `GetPipe` method 
+- Toward the end of that method, comment out the following line:
+
+```c#
+process.StartInfo.UseShellExecute = false;
+process.StartInfo.CreateNoWindow = true;
+```
+- recompile the solution and the BHoM_UI as usual
+
+You should now have command windows popping up as soon as the upgrader are needed. You should also find the BHoMUpgrader processes in your task manager.
+
+## Technical details
+
+If you want to know about how the upgrader does its job, this section is for you. Otherwise, feel free to skip it.
+
+The diagram below show the chains of calls between the 3 main upgrade methods:
+- UpgradeMethod
+- UpgradeType
+- UPgradeObject
+
+Note that `UpgradeType` is actually covering both the namespace replacement and the type name replacement. The reason behind it is that they come down to the same string replacement principles both at the beginning of an item full name (since types include their namespace in their full name too).
+
+Also note that those three are the 3 places where an older upgrader can be called if needed.
+
+![image](https://user-images.githubusercontent.com/16853390/82113415-7905ef80-9788-11ea-8d77-53c153286a2f.png)
