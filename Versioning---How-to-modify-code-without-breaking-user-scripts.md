@@ -222,6 +222,67 @@ Notice that you still have to create the key using the `VersionKey` component bu
 
 So far, we have focused on upgrading items that are used to save and restore components in the UI. But what about actual objects stored in a database or a file ? Well, if only their namespace or type name was modified, the solutions above will be enough. But what if you completely redesigned that type of object and changed the Properties that define it ?
 
+This case cannot be solved by a simple replacement of a string and will most likely require some calculations to go from the old object to the new one. This means we need a method that takes the old object in and return the new. Two things about that: 
+- The old object definition will not exist anymore so we cannot use that as the input of the conversion method. Instead we will use a Dictionary containing the properties for both input and output of that conversion method. The other benefit is that the upgrader will not have to depend on BHoM dlls to be able to do the conversion.
+- The conversion method needs to be compile and the upgrader needs to be able to access it. While there are ways to keep the conversion method decentralised, it is way simpler to have it in the versioning toolkit directly. This means this is the only case where you cannot just write the upgrade from your own repo. Luckily, this case is less frequent than the others.
+
+So what do you need to do to cover the upgrade then ?
+- First, locate the `Converter.cs` file int the project of the current upgrader.
+- In that file, write a conversion method with the following signature: `public static Dictionary<string, object> UpgradeOldClassName(Dictionary<string, object> old)`. 
+- In the `Converter` constructor, add that method to the `ToNewObject` Dictionary. the key is that object type full name (namespace + type name) and the value is the method.
+- If you want to cover backward compatibility, you can also write a `DowngradeNewClassName` method and add it to the `ToOldObject` dictionary.
+
+Here's an example:
+
+```c#
+public class Converter : Base.Converter
+{
+    /***************************************************/
+    /**** Constructors                              ****/
+    /***************************************************/
+
+    public Converter() : base()
+    {
+        PreviousVersion = "";
+
+        ToNewObject.Add("BH.oM.Versioning.OldVersion", UpgradeOldVersion); 
+    }
+
+
+    /***************************************************/
+    /**** Private Methods                           ****/
+    /***************************************************/
+
+
+    public static Dictionary<string, object> UpgradeOldVersion(Dictionary<string, object> old)
+    {
+        if (old == null)
+            return null;
+
+        double A = 0;
+        if (old.ContainsKey("A")) 
+            A = (double)old["A"];
+
+        double B = 0;
+        if (old.ContainsKey("B"))
+            B = (double)old["B"];
+
+        return new Dictionary<string, object>
+        {
+            { "_t",  "BH.oM.Versioning.NewVersion" },
+            { "AplusB", A + B },
+            { "AminusB", A - B }
+        };
+    }
+
+    /***************************************************/
+}
+```
+
+A few things to notice:
+- You are working from a Dictionary so make sure that the properties exist before using them
+- You will also need to cast them since the dictionary values are all objects
+- Make sure to provide the new object type in the dictionary by defining the "_t" property.
 
 ## Modifying property names
 
