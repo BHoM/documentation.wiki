@@ -56,6 +56,7 @@ Much of the core code is written in C#. But we also have code in JavaScript, C++
 * [The Adapter Interface](The-Adapter-Interface)
 * [Handling Exceptional Events](Handling-Exceptional-Events)
 * [BHoM Structural Conventions](BHoM-Structural-Conventions)
+* [Code Versioning](Versioning---How-to-modify-code-without-breaking-user-scripts) 
 * [Wiki Style](Wiki-Style)
 * [Coding Style](Coding-Style)
 * [Creating Icons](Icons)
