@@ -32,7 +32,7 @@ Compile **each of these, one after the other**:
 ### User interface(s)
 Compile **one or more of the following** - depending on the User interface software you want to use:
 1. [Rhinoceros_Toolkit](https://github.com/BHoM/Rhinoceros_Toolkit) and then [Grasshopper_Toolkit](https://github.com/BHoM/Grasshopper_Toolkit) (requires Rhinoceros_Toolkit)
-2. [Excel_Toolkit](https://github.com/BHoM/Grasshopper_Toolkit)
+2. [Excel_Toolkit](https://github.com/BHoM/Excel_Toolkit)
 3. [Dynamo_Toolkit](https://github.com/BHoM/Dynamo_Toolkit)
 
 
