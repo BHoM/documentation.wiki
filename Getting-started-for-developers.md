@@ -18,7 +18,7 @@ We recommend [Visual Studio Community](https://visualstudio.microsoft.com/vs/com
 > When building the project, the compiled assemblies will go in the `./Build` folder of your Repo, plus there is a Post-Build event that copies the files in the central BHoM folder: `C:\ProgramData\BHoM\Assemblies`.
 > When you build, if there is any UI open (e.g. Rhino/Grasshopper/Revit/Excel), the dlls will not be overwritten in the central folder (because they are referenced by the UI software), so you must make sure to close all UI software and reopening it if you want to see updated changes.
 >
-> A "Pro-tip" to work around this is explained [at the bottom of this page](#:beginner: Pro tip - debugging and rebuild:beginner:)
+> A 🔰 "Pro-tip" 🔰  to work around this is explained [at the bottom of this page](#beginner-pro-tip---debugging-and-rebuildbeginner)
 
 
 
