@@ -15,10 +15,11 @@ We recommend [Visual Studio Community](https://visualstudio.microsoft.com/vs/com
 > You must pick all the _Mandatory_ repos.
 
 > ### :triangular_flag_on_post: Note: Rebuilding and seeing changes in the UIs (Grasshopper/Dynamo/Excel) :triangular_flag_on_post:
-> When building the project, the compiled assemblies will go in the `./Build` folder of your Repo, plus there is a Post-Build event that copies the files in the central BHoM folder: `C:\ProgramData\BHoM\Assemblies`.
-> When you build, if there is any UI open (e.g. Rhino/Grasshopper/Revit/Excel), the dlls will not be overwritten in the central folder (because they are referenced by the UI software), so you must make sure to close all UI software and reopening it if you want to see updated changes.
+> When building in visual studio, the compiled assemblies will go in the `./Build` folder of your Repo; additionally, there is a **Post-Build event** that copies the files in the **central BHoM folder: `C:\ProgramData\BHoM\Assemblies`**.
 >
-> A 🔰 "Pro-tip" 🔰  to work around this is explained [at the bottom of this page](#beginner-pro-tip---debugging-and-rebuildbeginner)
+> When you build, **if there is any UI open** (e.g. Rhino/Grasshopper/Revit/Excel), **the dlls will not be overwritten in the central folder** because they are referenced by the UI software. Therefore, to ensure the changes are visible in the UI, you must make sure to close all UI software, then reopen it to see updated changes.
+>
+> A 🔰 "Pro-tip" 🔰  to work around this is explained [at the bottom of this page](#beginner-pro-tip---debugging-and-rebuildbeginner).
 
 
 
@@ -92,5 +93,8 @@ This way you will be able to follow code execution and check exceptions; however
 
 ### I can't Rebuild the solution: `NuGet package(s) missing` error
 Sometimes you might encounter [this error](https://user-images.githubusercontent.com/6352844/74666820-1e192800-519a-11ea-9c4e-340ea8cedbc9.png). Although Visual Studio "Rebuild All" command should take care of Restoring the NuGet packages for you, to solve this just run that manually. 
+
+### I have done some changes to my code, but when I open Grasshopper (or Dynamo, or Excel) the code still behaves as before! Why it is not updated?
+Have you read [this note](#triangular_flag_on_post-note-rebuilding-and-seeing-changes-in-the-uis-grasshopperdynamoexcel-triangular_flag_on_post)? After compiling, check that the Build was successful, by looking in the "Output" tab at the bottom of the VS interface; make sure no errors are there, and also that the Post-build event worked successfully.
 
 Right click the solution → `Restore NuGet Packages`.
