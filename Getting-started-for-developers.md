@@ -12,12 +12,6 @@ We recommend [Visual Studio Community](https://visualstudio.microsoft.com/vs/com
 
 > ### :triangular_flag_on_post: Note: Build order :triangular_flag_on_post:
 > Choose, clone and build the repos in the order specified below.
->
-> Once you have built everything you need, **you must re-build [BHoM_UI](https://github.com/BHoM/BHoM_UI)**.
-> This is because _BHoM_UI triggers a process that distributes all compiled dlls in the right UI folders_.
->
-> This means that _**every time you change your code and recompile a Toolkit, you have to recompile also BHoM_UI for the changes to appear in your UI of choice**_ (be it Rhino, Dynamo, others).
-
 
 
 ## Mandatory _base_ repos :red_circle: 
@@ -35,8 +29,6 @@ Compile **one or more of the following** - depending on the User interface softw
 2. [Excel_Toolkit](https://github.com/BHoM/Excel_Toolkit)
 3. [Dynamo_Toolkit](https://github.com/BHoM/Dynamo_Toolkit)
 
-
-**REMEMBER: after all this, whenever you do a change to any Toolkit, you must re-build BHoM_UI.** See :triangular_flag_on_post:[the note above](https://github.com/BHoM/documentation/wiki/Getting-started-for-developers/#triangular_flag_on_post-note-build-order-triangular_flag_on_post) :triangular_flag_on_post:.
 
 The following repos are optional.
 
@@ -74,8 +66,6 @@ Some examples:
    - Explore https://github.com/BHoM ...
 
 
-**REMEMBER: after all this, whenever you do a change to any Toolkit, you must re-build BHoM_UI.** See :triangular_flag_on_post:[the note above](https://github.com/BHoM/documentation/wiki/Getting-started-for-developers/#triangular_flag_on_post-note-build-order-triangular_flag_on_post) :triangular_flag_on_post:.
-
 ## :beginner: Pro tip - debugging and rebuild:beginner:
 
 When developing a Toolkit, in order to reduce rebuild iterations, you might want to:
@@ -91,8 +81,6 @@ An alternative that always works is, after steps 1 and 2 above, simply [fire up 
 This way you will be able to follow code execution and check exceptions; however, this does not allow for code modification while debugging.
 
 # FAQ - common issues
-### My Toolkit/latest changes do not appear in Grasshopper/Dynamo/Excel/etc!
-Have you :triangular_flag_on_post:[recompiled BHoM_UI](https://github.com/BHoM/documentation/wiki/Getting-started-for-developers/#triangular_flag_on_post-note-build-order-triangular_flag_on_post) :triangular_flag_on_post: ?
 
 ### I can't Rebuild the solution: `NuGet package(s) missing` error
 Sometimes you might encounter [this error](https://user-images.githubusercontent.com/6352844/74666820-1e192800-519a-11ea-9c4e-340ea8cedbc9.png). Although Visual Studio "Rebuild All" command should take care of Restoring the NuGet packages for you, to solve this just run that manually. 
