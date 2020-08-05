@@ -259,7 +259,6 @@ Polymorphism, as defined by [Wikipedia](https://en.wikipedia.org/wiki/Polymorphi
 
 The other way around doesn't work though. If you have a series of methods implementing _**Bounds()**_ for every possible ICurve, you cannot call **Bounds(ICurve curve)** and expect it to work since C# has no way of making sure that all the objects inheriting from ICurve will have the corresponding method. In order to ask C# to trust you on this one, you use the keyword _**dynamic**_ as shown on the example above. This tells C# to figure out the real type of the ICurve during execution and call the corresponding method.
 
-
 ## Polymorphic Extension Methods
 
 Alright. Let's summarize what we have learnt from the last two sections:
@@ -315,6 +314,39 @@ Two comments on that:
 - The "**I**" in front of IBounds() is **VERY IMPORTANT**. If you simply call that method **Bounds**, it will have same name as the other methods with specific type. Say you call this method with a geometry that doesn't have a corresponding **Bounds** method implemented so the only one match is **Bounds(IBHoMGeometry)**. In that case, **Bounds(IBHoMGeometry)** will call itself after the conversion to dynamic. You therefore end up with an infinite loop of the method calling itself.
 
 PS: before anyone asks, using **((dynamic)curve).Bounds();** is not an option. Not only it crashes at run-time (dynamic and extension methods are not supported together in C#), it will not provides you with the auto completion you are looking for since the real type cannot be know statically.
+
+## Fallback Methods
+
+But what if we do not have a method implemented for every type that that can be dynamically called by **IBounds**? That is what private fallback methods are for. In general fallback methods are used for handling unexpected behaviours of main method. In this case it should log an error with a proper message (see [Handling Exceptional Events](https://github.com/BHoM/documentation/wiki/Handling-Exceptional-Events) for more information) and return null or NaN.
+
+```c#
+namespace BH.Engine.Geometry
+{
+    public static partial class Query
+    {
+        ...
+
+        /***************************************************/
+        /**** Private Methods - Fallback                ****/
+        /***************************************************/
+
+        private static BoundingBox Bounds(IGeometry geometry)
+        {
+            Reflection.Compute.RecordError($"Bounds is not implemented for IGeometry of type: {geometry.GetType().Name}.");
+            return null;
+        }
+
+        /***************************************************/
+		
+        ...
+    }
+}
+```
+
+Being private and having an interface as the input prevents it from being accidentally called. It will be triggerd only if **IBounds()** couldn't find a proper method for the input type.
+
+Additional comment:
+- At this moment BHoM does not handle nullable booleans. This means it is impossible to return null from a bool method. In such cases fallback methods can throw `[NotImplementedException]`.
 
 ## What About Execution Speed ?
 
