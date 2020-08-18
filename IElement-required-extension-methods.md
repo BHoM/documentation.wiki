@@ -1,3 +1,17 @@
+The following points outlines the use of the dimensional interfaces as well as extension methods required to be implemented by them for them to function correctly in the Spatial_Engine methods.
+
+Please note that for classes that implement any of the following analytical interfaces, an default implementation already exists in the [Analytical_Engine](https://github.com/BHoM/BHoM_Engine/tree/master/Analytical_Engine) and for those classes an implementation is only needed if any extra action needs to be taken for that particular case. The analytical interfaces with default support are:
+
+| Analytical Interface | Dimensional interface implemented |
+|:-----------|:----------|
+| `INode` | `IElement0` |
+| `ILink<TNode>` | `IElement1D` |
+| `IEdge` | `IElement1D` |
+| `IOpening<TEdge>` | `IElement2D` |
+| `IPanel<TEdge, TOpening>` | `IElement2D` |
+
+Please note that the default implementations do _not_ cover the mass interface `IElementM`.
+
 1. If the [BHoM](https://github.com/BHoM/BHoM) class implements an `IElement` interface corresponding with its geometrical representation:
 
     |Interface | Implementing classes |
@@ -5,7 +19,7 @@
     | `IElement0D` | Classes which can be represented by `Point` (e.g. nodes) |
     | `IElement1D` | Classes which can be represented by `ICurve` (e.g. bars) |
     | `IElement2D` | Classes which can be represented by a planar set of <br> closed `ICurves` (e.g. planar building panels) |
-    | `IElementM` | Classes which is containing matter in the form of a material and a volume |
+    | `IElementM`  | Classes which is containing matter in the form of a material and a volume |
 
 2. It needs to have the following methods implemented in it's oM-specific Engine:
 
