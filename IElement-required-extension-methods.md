@@ -4,7 +4,7 @@ Please note that for classes that implement any of the following analytical inte
 
 | Analytical Interface | Dimensional interface implemented |
 |:-----------|:----------|
-| `INode` | `IElement0` |
+| `INode` | `IElement0D` |
 | `ILink<TNode>` | `IElement1D` |
 | `IEdge` | `IElement1D` |
 | `IOpening<TEdge>` | `IElement2D` |
