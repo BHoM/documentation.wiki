@@ -304,6 +304,7 @@ Example:
     }
   }
 ```
+## How to check your versioned changes are working ?
 
 ## The upgrade doesn't happen - How can I debug ?
 
