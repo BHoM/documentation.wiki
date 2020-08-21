@@ -4,7 +4,7 @@
 * [Modifying namespaces](#modifying-namespaces)
 * [Modifying methods](#modifying-methods)
 * [Upgrading objects](#upgrading-objects)
-* [The upgrade doesn't happen - How can I debug](#the-upgrade-doesn't-happen---how-can-i-debug)
+* [The upgrade doesn't happen - How can I debug](#the-upgrade-doesnt-happen---how-can-i-debug)
 * [Technical details](#technical-details)
 
 ## Why do we need versioning
@@ -343,3 +343,6 @@ Note that `UpgradeType` is actually covering both the namespace replacement and 
 Also note that those three are the 3 places where an older upgrader can be called if needed.
 
 ![image](https://user-images.githubusercontent.com/16853390/82113415-7905ef80-9788-11ea-8d77-53c153286a2f.png)
+## Example walk through
+* [Property name change]()
+* [Object name change]()
