@@ -22,6 +22,10 @@ In the Audience_oM I want to change the object name for `ProfileParameters` to `
 
     ![Annotation 2020-08-21 120337](https://user-images.githubusercontent.com/6618854/90884688-1dab5500-e3a8-11ea-89bf-34efc873407e.jpg).
 1. At this we can rebuild the solution and rebuild the `Versioning_Toolkit`.
+1. First I'll check the upgrade using the json string and `ToNewVersion`:
+
+    ![Annotation 2020-08-21 123930](https://user-images.githubusercontent.com/6618854/90887011-74fef480-e3ab-11ea-842c-266c57dd1b69.jpg)
+1. If this fails double check all the steps above.
 1. Open Rhino and the simple test file.
 1. We'll see the auto generated create method has correctly upgraded, but the others show errors:
 
@@ -43,6 +47,7 @@ In the Audience_oM I want to change the object name for `ProfileParameters` to `
     ![Annotation 2020-08-21 123439](https://user-images.githubusercontent.com/6618854/90886646-b2af4d80-e3aa-11ea-8402-d19007b94e96.jpg)
 
 1. For compliance I will also change the name of the file containing those methods to match the renamed object type they return `TierProfileParameters`.
-    
+1. We can now rebuild the solution and the `Versioning_Toolkit` and check again if this has worked.
 
+    ![Annotation 2020-08-21 124131](https://user-images.githubusercontent.com/6618854/90887107-aa0b4700-e3ab-11ea-971b-2577860df16b.jpg)
 
