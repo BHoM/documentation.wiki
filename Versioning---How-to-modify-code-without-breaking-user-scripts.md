@@ -1,14 +1,13 @@
-[Why do we need versioning](#Why-do-we-need-versioning-?)
+* [Why do we need versioning](#why-do-we-need-versioning)
+* [How does it work](#how-does-it-work)
+* [Decentralisation of the upgrade information](#decentralisation-of-the-upgrade-information)
+* [Modifying namespaces](#modifying-namespaces)
+* [Modifying methods](#modifying-methods)
+* [Upgrading objects](#upgrading-objects)
+* [The upgrade doesn't happen - How can I debug](#the-upgrade-doesn't-happen---how-can-i-debug)
+* [Technical details](#technical-details)
 
-[Link-name2](##How-does-it-work-?)
-[Link-name2](## Decentralisation of the upgrade information)
-[Link-name2](## Modifying namespaces)
-[Link-name2](## Modifying methods)
-[Link-name2](## Upgrading objects)
-[Link-name2](## The upgrade doesn't happen - How can I debug ?)
-[Link-name2](## Technical details)
-
-## Why do we need versioning ?
+## Why do we need versioning
 
 When a script created in one of our supported UI is saved, all the BHoM components save information about themselves so they can initialise properly when the script is re-opened. That information is simply kept in a string format (more precisely Json format) and contains details such as the component/method name, it's argument types, output types, ... 
 
@@ -16,7 +15,7 @@ If someone modifies a method definition in the code, it will become impossible t
 
 The same logic applies for saved types (e.g. types of input/output of a component) and saved objects (e.g. objects stored in a database or file).
 
-## How does it work ?
+## How does it work
 
 Alongside the dlls installed in `AppData\Roaming\BHoM\Assemblies`, you can find in the `bin` sub-folder a series of `BHoMUpgrader` exe programs. When a type/method/object fails to deserialise from its string representation (json), those upgrader are called to the rescue.
 
@@ -314,7 +313,7 @@ Example:
     }
   }
 ```
-## The upgrade doesn't happen - How can I debug ?
+## The upgrade doesn't happen - How can I debug
 
 The upgrader are independent exe files so you cannot reach them by attaching to your UI process as you would normally do when debugging the BHoM. They are also hidden processed so you don't have command windows popping up when opening old scripts. In case, you need to figure out what is going on in there, you can always have those upgrade processes visible by commenting two lines of code in the Versioning_Engine (situated on the code `BHoM_Engine` repo):
 
