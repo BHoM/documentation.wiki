@@ -345,5 +345,6 @@ Also note that those three are the 3 places where an older upgrader can be calle
 
 ![image](https://user-images.githubusercontent.com/16853390/82113415-7905ef80-9788-11ea-8d77-53c153286a2f.png)
 ## Example walk throughs
-* [Property name change]()
-* [Object name change]()
+* [Property name change](https://github.com/BHoM/documentation/wiki/Change-to-a-property-name)
+* [How to check your versioned changes are working](https://github.com/BHoM/documentation/wiki/How-to-check-your-versioned-changes-are-working-%3F)
+* [Object name change and associated custom create method](https://github.com/BHoM/documentation/wiki/Object-name-change-and-associated-custom-create method)
