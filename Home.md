@@ -48,22 +48,38 @@ Much of the core code is written in C#. But we also have code in JavaScript, C++
 * [BH.Engine: Create New Algorithms](BH.Engine-‐-Create-New-Algorithms)
 * [BH.Adapter: Connecting to external software](https://github.com/BHoM/documentation/wiki/Introduction-to-the-BHoM_Adapter)
 * [BH.UI: Expose your Code to UIs](BH.UI-‐-Expose-Your-Code-to-UIs)
-* [BHoM_Test: Raise Confidence in the Code](BHoM_Test:-Raise-Confidence-in-the-Code) _(coming soon)_
+* [The Tests: Raise Confidence in the Code](BHoM_Test:-Raise-Confidence-in-the-Code) _(coming soon)_
 
 ## Guidelines
 
-* [BHoM_Engine Namespaces](BHoM_Engine-Namespaces)
-* [The Adapter Interface](The-Adapter-Interface)
-* [Handling Exceptional Events](Handling-Exceptional-Events)
-* [BHoM Structural Conventions](BHoM-Structural-Conventions)
-* [Code Versioning](Versioning---How-to-modify-code-without-breaking-user-scripts) 
-* [Wiki Style](Wiki-Style)
-* [Coding Style](Coding-Style)
-* [Creating Icons](Icons)
-* [Changelog](Changelog)
+* [Unit convention](BHoM-Units-conventions)   
+* [Geometry](Geometry)   
+* [BHoM_Engine Classes](BHoM_Engine-Classes)   
+* [The IImmutable Interface](The-IImmutable-interface)  
+* [Handling Exceptional Events](Handling-Exceptional-Events)   
+* [BHoM Structural Conventions](BHoM-Structural-Conventions)   
+* [Code Versioning](Versioning---How-to-modify-code-without-breaking-user-scripts)   
+* [Wiki Style](Wiki-Style)      
+* [Coding Style](Coding-Style)   
+* [Code Attributes](https://github.com/BHoM/documentation/wiki/Code-Attributes)   
+* [Creating Icons](Icons)                    
+* [Changelog](Changelog)  
+* [Releases and Versioning](https://github.com/BHoM/documentation/wiki/Releases-and-Versioning)
 
-## Further Reading
+## Continuous Integration
+   
+* [Introduction](Continuous-Integration)  
+* [Check-PR-Builds](Check-PR-Builds)          
+* [Check-Core](Check-Core)  
+* [Check-Installer](Check-Installer)
+  
+## Code Compliance
 
-* [FAQ](FAQ)  
+* [Compliance](Code-Compliance)
+
+## Further Reading 
+  
+* [FAQ](FAQ)            
+* [Structural Adapters](Structural-Adapters)    
 * [Mongo_Toolkit](https://github.com/BHoM/Mongo_Toolkit/wiki)  
-* [Socket_Toolkit](https://github.com/BHoM/Socket_Toolkit/wiki)  
+* [Socket_Toolkit](https://github.com/BHoM/Socket_Toolkit/wiki)     
