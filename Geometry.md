@@ -1,6 +1,9 @@
 ## Geometry 
 ### Geometry_oM
 Geometry_oM is the core library, on which all engineering BHoM objects are based. It provides a common foundation that allows to store and represent spatial information about any type of object in any scale: building elements, their properties and others, both physical and abstract.
+
+All objects can be found [here in the Geometry_oM](https://github.com/BHoM/BHoM/tree/master/Geometry_oM)
+
 The code is divided into a few thematic domains, each stored in a separate folder:
 -	Coordinate System
 -	Curve
@@ -8,6 +11,9 @@ The code is divided into a few thematic domains, each stored in a separate folde
 -	Math
 -	Mesh
 -	Misc
+-	SettingOut
+-	ShapeProfiles
+-	Solid
 -	Surface
 -	Vector
 
