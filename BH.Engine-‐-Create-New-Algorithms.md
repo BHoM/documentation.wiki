@@ -355,3 +355,56 @@ For the most experienced developers among you, some might worried about executio
 Thankfully, tests have shown that efficiency lost is minimal even for the smallest functions. Even a method that calculates the length of a vector (1 square root, 3 multiplications and 2 additions) is running at about 75% of the speed, which is perfectly acceptable. As soon as the method become bigger, the difference becomes negligible. Even a method as light as calculating the length of a short polyline doesn't show more than a few % in speed difference.
 
 [[/images/PolymorphicExtention_SpeedTest.png]] 
+
+## RunExtensionMethod Pattern
+
+The concept of polymorphic extension methods explained above has one serious limitation: it works only if all methods aimed to be called by the dynamically cast object are contained within one class. That is not the case e.g. for `Geometry` method, which is divided into a series of `Query` classes spread across discipline-specific namespaces: `BH.Engine.Structure`, `BH.Engine.Geometry` etc. To enable `IGeometry` method, a special pattern based on `RunExtensionMethod` needs to be applied:
+
+```c#
+namespace BH.Engine.Spatial
+{
+    public static partial class Query
+    {
+        /******************************************/
+        /****            IElement0D            ****/
+        /******************************************/
+
+        [Description("Queries the defining geometrical object which all spatial operations will act on.")]
+        [Input("element0D", "The IElement0D to get the defining geometry from.")]
+        [Output("point", "The IElement0Ds base geometrical point object.")]
+        public static Point IGeometry(this IElement0D element0D)
+        {
+            return Reflection.Compute.RunExtensionMethod(element0D, "Geometry") as Point;
+        }
+
+        /******************************************/
+    }
+}
+```
+
+`RunExtensionMethod` method is a Reflection-based mechanism that runs the extension method relevant to type of the argument, regardless the class in which that actual method is implemented. In the case above, `IGeometry` method belongs to `BH.Engine.Spatial.Query` class, while e.g. the method for `BH.oM.Geometry.Point` (which implements `IElement0D` interface) would be in `BH.Engine.Geometry.Query` - thanks to calling `RunExtensionMethod` instead of dynamic casting it can be called successfully. The next code snippet shows the same mechanism for methods with more than one input argument (in this case being an `IElement0D` to be modified and a `Point` to overwrite the geometry of the former).
+
+```c#
+namespace BH.Engine.Spatial
+{
+    public static partial class Modify
+    {
+        /******************************************/
+        /****            IElement0D            ****/
+        /******************************************/
+
+        [Description("Modifies the geometry of a IElement0D to be the provided point's. The IElement0Ds other properties are unaffected.")]
+        [Input("element0D", "The IElement0D to modify the geometry of.")]
+        [Input("point", "The new point geometry for the IElement0D.")]
+        [Output("element0D", "A IElement0D with the properties of 'element0D' and the location of 'point'.")]
+        public static IElement0D ISetGeometry(this IElement0D element0D, Point point)
+        {
+            return Reflection.Compute.RunExtensionMethod(element0D, "SetGeometry", new object[] { point }) as IElement0D;
+        }
+
+        /******************************************/
+    }
+}
+```
+
+Naturally, in order to enable the use of `RunExtensionMethod` pattern by a given type, a correctly named extension method taking argument of such type needs to be implemented.
