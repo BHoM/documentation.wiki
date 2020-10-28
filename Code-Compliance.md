@@ -32,6 +32,7 @@ Correct at time of writing.
 
 | Check  | Severity |
 | ------------- | ------------- |
+| [**AttributeHasEndingPunctuation**](AttributeHasEndingPunctuation) | Warning |
 | [**EngineClassMatchesFilePath**](EngineClassMatchesFilePath) | Fail |
 | [**HasDescriptionAttribute**](HasDescriptionAttribute) | Warning |
 | [**HasOutputAttribute**](HasOutputAttribute) | Warning |
