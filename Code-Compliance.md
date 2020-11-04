@@ -40,6 +40,7 @@ Correct at time of writing.
 | [**HasSingleClass**](HasSingleClass) | Fail |
 | [**HasSingleNamespace**](HasSingleNamespace) | Fail |
 | [**HasUniqueOutputAttribute**](HasUniqueOutputAttribute) | Fail |
+| [**HasUniqueMultiOutputAttribute**](HasUniqueMultiOutputAttribute) | Fail |
 | [**HasValidCopyright**](HasValidCopyright) | Fail |
 | [**HasValidOutputAttribute**](HasValidOutputAttribute) | Fail |
 | [**HasValidMultiOutputAttribute**](HasValidMultiOutputAttribute) | Fail |
