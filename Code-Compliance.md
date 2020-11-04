@@ -30,36 +30,36 @@ Toolkit and Discipline Leads are responsible for deciding whether `warning` resu
 
 Correct at time of writing.
 
-| Check  | Severity |
-| ------------- | ------------- |
-| [**AttributeHasEndingPunctuation**](AttributeHasEndingPunctuation) | Warning |
-| [**EngineClassMatchesFilePath**](EngineClassMatchesFilePath) | Fail |
-| [**HasDescriptionAttribute**](HasDescriptionAttribute) | Warning |
-| [**HasOutputAttribute**](HasOutputAttribute) | Warning |
-| [**HasPublicGet**](HasPublicGet) | Fail |
-| [**HasSingleClass**](HasSingleClass) | Fail |
-| [**HasSingleNamespace**](HasSingleNamespace) | Fail |
-| [**HasUniqueOutputAttribute**](HasUniqueOutputAttribute) | Fail |
-| [**HasUniqueMultiOutputAttribute**](HasUniqueMultiOutputAttribute) | Fail |
-| [**HasValidCopyright**](HasValidCopyright) | Fail |
-| [**HasValidOutputAttribute**](HasValidOutputAttribute) | Fail |
-| [**HasValidMultiOutputAttribute**](HasValidMultiOutputAttribute) | Fail |
-| [**InputAttributeHasMatchingParameter**](InputAttributeHasMatchingParameter) | Fail |
-| [**InputAttributeIsUnique**](InputAttributeIsUnique) | Fail |
-| [**InputParameterStartsLower**](InputParameterStartsLower) | Fail |
-| [**IsExtensionMethod**](IsExtensionMethod) | Fail |
-| [**IsInputAttributePresent**](IsInputAttributePresent) | Warning |
-| [**IsPublicClass**](IsPublicClass) | Fail |
-| [**IsPublicProperty**](IsPublicProperty) | Fail |
-| [**IsStaticClass**](IsStaticClass) | Fail |
-| [**IsValidCreateMethod**](IsValidCreateMethod) | Fail |
-| [**IsValidConvertMethodName**](IsValidConvertMethodName) | Fail |
-| [**IsValidCreateMethodName**](IsValidCreateMethodName) | Fail |
-| [**IsValidEngineClassName**](IsValidEngineClassName) | Fail |
-| [**IsVirtualProperty**](IsVirtualProperty) | Fail |
-| [**MethodNameContainsFileName**](MethodNameContainsFileName) | Fail |
-| [**MethodNameStartsUpper**](MethodNameStartsUpper) | Fail |
-| [**ModifyReturnsSameType**](ModifyReturnsSameType) | Fail |
-| [**ObjectNameMatchesFileName**](ObjectNameMatchesFileName) | Fail |
-| [**Project References and Build Paths**](Project-References-and-Build-Paths) | Fail |
-| [**PropertyAccessorsHaveNoBody**](PropertyAccessorsHaveNoBody) | Fail |
+| Check  | Severity | Compliance Type | 
+| ------------- | ------------- | ------------- |
+| [**AttributeHasEndingPunctuation**](AttributeHasEndingPunctuation) | Warning | Documentation |
+| [**EngineClassMatchesFilePath**](EngineClassMatchesFilePath) | Fail | Code |
+| [**HasDescriptionAttribute**](HasDescriptionAttribute) | Warning | Documentation |
+| [**HasOutputAttribute**](HasOutputAttribute) | Warning | Documentation |
+| [**HasPublicGet**](HasPublicGet) | Fail | Code |
+| [**HasSingleClass**](HasSingleClass) | Fail | Code |
+| [**HasSingleNamespace**](HasSingleNamespace) | Fail | Code |
+| [**HasUniqueOutputAttribute**](HasUniqueOutputAttribute) | Fail | Documentation |
+| [**HasUniqueMultiOutputAttribute**](HasUniqueMultiOutputAttribute) | Fail | Documentation |
+| [**HasValidCopyright**](HasValidCopyright) | Fail | Copyright |
+| [**HasValidOutputAttribute**](HasValidOutputAttribute) | Fail | Documentation |
+| [**HasValidMultiOutputAttribute**](HasValidMultiOutputAttribute) | Fail | Documentation |
+| [**InputAttributeHasMatchingParameter**](InputAttributeHasMatchingParameter) | Fail | Documentation |
+| [**InputAttributeIsUnique**](InputAttributeIsUnique) | Fail | Documentation |
+| [**InputParameterStartsLower**](InputParameterStartsLower) | Fail | Code |
+| [**IsExtensionMethod**](IsExtensionMethod) | Fail | Code |
+| [**IsInputAttributePresent**](IsInputAttributePresent) | Warning | Documentation |
+| [**IsPublicClass**](IsPublicClass) | Fail | Code |
+| [**IsPublicProperty**](IsPublicProperty) | Fail | Code |
+| [**IsStaticClass**](IsStaticClass) | Fail | Code |
+| [**IsValidCreateMethod**](IsValidCreateMethod) | Fail | Code |
+| [**IsValidConvertMethodName**](IsValidConvertMethodName) | Fail | Code |
+| [**IsValidCreateMethodName**](IsValidCreateMethodName) | Fail | Code |
+| [**IsValidEngineClassName**](IsValidEngineClassName) | Fail | Code |
+| [**IsVirtualProperty**](IsVirtualProperty) | Fail | Code |
+| [**MethodNameContainsFileName**](MethodNameContainsFileName) | Fail | Code |
+| [**MethodNameStartsUpper**](MethodNameStartsUpper) | Fail | Code |
+| [**ModifyReturnsSameType**](ModifyReturnsSameType) | Fail | Code |
+| [**ObjectNameMatchesFileName**](ObjectNameMatchesFileName) | Fail | Code |
+| [**Project References and Build Paths**](Project-References-and-Build-Paths) | Fail | Project |
+| [**PropertyAccessorsHaveNoBody**](PropertyAccessorsHaveNoBody) | Fail | Code |
