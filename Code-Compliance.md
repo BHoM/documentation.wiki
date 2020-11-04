@@ -42,6 +42,7 @@ Correct at time of writing.
 | [**HasUniqueOutputAttribute**](HasUniqueOutputAttribute) | Fail |
 | [**HasValidCopyright**](HasValidCopyright) | Fail |
 | [**HasValidOutputAttribute**](HasValidOutputAttribute) | Fail |
+| [**HasValidMultiOutputAttribute**](HasValidMultiOutputAttribute) | Fail |
 | [**InputAttributeHasMatchingParameter**](InputAttributeHasMatchingParameter) | Fail |
 | [**InputAttributeIsUnique**](InputAttributeIsUnique) | Fail |
 | [**InputParameterStartsLower**](InputParameterStartsLower) | Fail |
