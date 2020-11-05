@@ -52,6 +52,7 @@ Correct at time of writing.
 | [**IsPublicClass**](IsPublicClass) | Fail | Code |
 | [**IsPublicProperty**](IsPublicProperty) | Fail | Code |
 | [**IsStaticClass**](IsStaticClass) | Fail | Code |
+| [**IsUsingCustomData**](IsUsingCustomData) | Warning | Code |
 | [**IsValidCreateMethod**](IsValidCreateMethod) | Fail | Code |
 | [**IsValidConvertMethodName**](IsValidConvertMethodName) | Fail | Code |
 | [**IsValidCreateMethodName**](IsValidCreateMethodName) | Fail | Code |
