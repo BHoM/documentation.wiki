@@ -61,5 +61,6 @@ Correct at time of writing.
 | [**MethodNameStartsUpper**](MethodNameStartsUpper) | Fail | Code |
 | [**ModifyReturnsSameType**](ModifyReturnsSameType) | Fail | Code |
 | [**ObjectNameMatchesFileName**](ObjectNameMatchesFileName) | Fail | Code |
+| [**PreviousInputNamesAttributeHasMatchingParameter**](PreviousInputNamesAttributeHasMatchingParameter) | Fail | Documentation |
 | [**Project References and Build Paths**](Project-References-and-Build-Paths) | Fail | Project |
 | [**PropertyAccessorsHaveNoBody**](PropertyAccessorsHaveNoBody) | Fail | Code |
