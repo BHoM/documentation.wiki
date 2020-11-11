@@ -44,6 +44,7 @@ Correct at time of writing.
 | [**HasValidCopyright**](HasValidCopyright) | Fail | Copyright |
 | [**HasValidOutputAttribute**](HasValidOutputAttribute) | Fail | Documentation |
 | [**HasValidMultiOutputAttribute**](HasValidMultiOutputAttribute) | Fail | Documentation |
+| [**HasValidPreviousVersionAttribute**](HasValidPreviousVersionAttribute) | Fail | Documentation |
 | [**InputAttributeHasMatchingParameter**](InputAttributeHasMatchingParameter) | Fail | Documentation |
 | [**InputAttributeIsUnique**](InputAttributeIsUnique) | Fail | Documentation |
 | [**InputParameterStartsLower**](InputParameterStartsLower) | Fail | Code |
