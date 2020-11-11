@@ -305,12 +305,12 @@ Example:
 ```
 "Property": {
     "ToNew": {
-        "BH.oM.Structure.Elements.Bar.StartNode": "BH.oM.Structure.Elements.Bar.Start",
-        "BH.oM.Structure.Elements.Bar.EndNode": "BH.oM.Structure.Elements.Bar.End"
+        "BH.oM.Structure.Elements.Bar.StartNode": "Start",
+        "BH.oM.Structure.Elements.Bar.EndNode": "End"
     },
     "ToOld": {
-        "BH.oM.Structure.Elements.Bar.Start": "BH.oM.Structure.Elements.Bar.StartNode",
-        "BH.oM.Structure.Elements.Bar.End": "BH.oM.Structure.Elements.Bar.End",
+        "BH.oM.Structure.Elements.Bar.Start": "StartNode",
+        "BH.oM.Structure.Elements.Bar.End": "End",
     }
   }
 ```
