@@ -6,11 +6,19 @@
 
 ## Details
 
-The `IsInputAttributePresent ` check ensures that an input parameter has a matching `Input` attribute explaining what the input is required for users.
+The `IsInputAttributePresent ` check ensures that an input parameter has a matching `Input` or `InputFromProperty` attribute explaining what the input is required for users.
 
-You can add a `Input` attribute with the following syntax sitting above the method:
+You can add an `Input` attribute with the following syntax sitting above the method:
 
 `[Input("variableName", "Your description here")]`
+
+Alternatively, if the methods returning object has a property which contains a description which matches the input parameter, you can use the `InputFromProperty` attribute with the following syntax:
+
+`[InputFromProperty("variableName")]`
+
+Or, if your methods returning object has a property which contains a description which matches the input parameter, but the variable name entering the method is not named the same as the object's property, you can use the `InputFromProperty` to match the two, like so:
+
+`[InputFromProperty("variableName", "objectPropertyName")]`
 
 If you have not used any attributes in your file previously, you may need to add the following using:
 
