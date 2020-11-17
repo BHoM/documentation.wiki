@@ -11,3 +11,7 @@ The `HasOneConstructor` check ensures that all BHoM objects that do have a const
 Objects which implement a constructor are permitted to also implement a parameterless constructor, but only if this is necessary.
 
 Objects which implement more than one constructor taking parameters will be flagged as failing this check.
+
+#### More information
+
+More information on the use of `IImmutable` interface within the BHoM can be found [here](https://github.com/BHoM/documentation/wiki/The-IImmutable-interface).
