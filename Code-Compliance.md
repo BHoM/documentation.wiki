@@ -36,6 +36,7 @@ Correct at time of writing.
 | [**EngineClassMatchesFilePath**](EngineClassMatchesFilePath) | Fail | Code |
 | [**HasConstructor**](HasConstructor) | Fail | Code |
 | [**HasDescriptionAttribute**](HasDescriptionAttribute) | Warning | Documentation |
+| [**HasOneConstructor**](HasOneConstructor) | Fail | Code |
 | [**HasOutputAttribute**](HasOutputAttribute) | Warning | Documentation |
 | [**HasPublicGet**](HasPublicGet) | Fail | Code |
 | [**HasSingleClass**](HasSingleClass) | Fail | Code |
