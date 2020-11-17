@@ -14,3 +14,7 @@ The following scenarios will result in this check failing:
 
  - An object which contains a constructor, and does not implement the `IImmutable` interface
  - An object which implements the `IImmutable` interface, but does not contain a constructor
+
+#### More information
+
+More information on the use of `IImmutable` interface within the BHoM can be found [here](https://github.com/BHoM/documentation/wiki/The-IImmutable-interface).
