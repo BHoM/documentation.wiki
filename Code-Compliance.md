@@ -34,6 +34,7 @@ Correct at time of writing.
 | ------------- | ------------- | ------------- |
 | [**AttributeHasEndingPunctuation**](AttributeHasEndingPunctuation) | Warning | Documentation |
 | [**EngineClassMatchesFilePath**](EngineClassMatchesFilePath) | Fail | Code |
+| [**HasConstructor**](HasConstructor) | Fail | Code |
 | [**HasDescriptionAttribute**](HasDescriptionAttribute) | Warning | Documentation |
 | [**HasOutputAttribute**](HasOutputAttribute) | Warning | Documentation |
 | [**HasPublicGet**](HasPublicGet) | Fail | Code |
