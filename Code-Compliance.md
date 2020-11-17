@@ -46,7 +46,7 @@ Correct at time of writing.
 | [**HasValidConstructor**](HasValidConstructor) | Fail | Copyright |
 | [**HasValidCopyright**](HasValidCopyright) | Fail | Copyright |
 | [**HasValidOutputAttribute**](HasValidOutputAttribute) | Fail | Documentation |
-| [**HasValidMultiOutputAttribute**](HasValidMultiOutputAttribute) | Fail | Documentation |
+| [**HasValidMultiOutputAttributes**](HasValidMultiOutputAttributes) | Fail | Documentation |
 | [**HasValidPreviousVersionAttribute**](HasValidPreviousVersionAttribute) | Fail | Documentation |
 | [**InputAttributeHasMatchingParameter**](InputAttributeHasMatchingParameter) | Fail | Documentation |
 | [**InputAttributeIsUnique**](InputAttributeIsUnique) | Fail | Documentation |
