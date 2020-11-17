@@ -2,11 +2,11 @@
 
 **Severity** - Fail
 
-**Check method** - [Here](https://github.com/BHoM/Test_Toolkit/blob/master/CodeComplianceTest_Engine/Query/Checks/HasUniqueMultiOutputAttribute.cs)
+**Check method** - [Here](https://github.com/BHoM/Test_Toolkit/blob/master/CodeComplianceTest_Engine/Query/Checks/HasUniqueMultiOutputAttributes.cs)
 
 ## Details
 
-The `HasUniqueMultiOutputAttribute` check ensures that a method returning a type of `Output<t, ..., tn>` has a matching number of `MultiOutput` attributes that have unique indexes.
+The `HasUniqueMultiOutputAttributes` check ensures that a method returning a type of `Output<t, ..., tn>` has a matching number of `MultiOutput` attributes that have unique indexes.
 
 For example, a method returning `Output<Panel, Opening>` would require 2 uniquely indexed `MultiOutput` attributes to document both the `Panel` and the `Opening`.
 
