@@ -42,7 +42,7 @@ Correct at time of writing.
 | [**HasSingleClass**](HasSingleClass) | Fail | Code |
 | [**HasSingleNamespace**](HasSingleNamespace) | Fail | Code |
 | [**HasUniqueOutputAttribute**](HasUniqueOutputAttribute) | Fail | Documentation |
-| [**HasUniqueMultiOutputAttribute**](HasUniqueMultiOutputAttribute) | Fail | Documentation |
+| [**HasUniqueMultiOutputAttributes**](HasUniqueMultiOutputAttributes) | Fail | Documentation |
 | [**HasValidConstructor**](HasValidConstructor) | Fail | Copyright |
 | [**HasValidCopyright**](HasValidCopyright) | Fail | Copyright |
 | [**HasValidOutputAttribute**](HasValidOutputAttribute) | Fail | Documentation |
