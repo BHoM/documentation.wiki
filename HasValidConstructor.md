@@ -2,7 +2,7 @@
 
 **Severity** - Fail
 
-**Check method** - [Here](https://github.com/BHoM/Test_Toolkit/blob/master/CodeComplianceTest_Engine/Query/HasValidConstructor.cs)
+**Check method** - [Here](https://github.com/BHoM/Test_Toolkit/blob/master/CodeComplianceTest_Engine/Query/Checks/HasValidConstructor.cs)
 
 ## Details
 
