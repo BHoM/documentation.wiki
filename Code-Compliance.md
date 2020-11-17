@@ -43,6 +43,7 @@ Correct at time of writing.
 | [**HasSingleNamespace**](HasSingleNamespace) | Fail | Code |
 | [**HasUniqueOutputAttribute**](HasUniqueOutputAttribute) | Fail | Documentation |
 | [**HasUniqueMultiOutputAttribute**](HasUniqueMultiOutputAttribute) | Fail | Documentation |
+| [**HasValidConstructor**](HasValidConstructor) | Fail | Copyright |
 | [**HasValidCopyright**](HasValidCopyright) | Fail | Copyright |
 | [**HasValidOutputAttribute**](HasValidOutputAttribute) | Fail | Documentation |
 | [**HasValidMultiOutputAttribute**](HasValidMultiOutputAttribute) | Fail | Documentation |
