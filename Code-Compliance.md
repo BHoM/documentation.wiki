@@ -61,6 +61,7 @@ Correct at time of writing.
 | [**IsValidConvertMethodName**](IsValidConvertMethodName) | Fail | Code |
 | [**IsValidCreateMethodName**](IsValidCreateMethodName) | Fail | Code |
 | [**IsValidEngineClassName**](IsValidEngineClassName) | Fail | Code |
+| [**IsValidIImmutableObject**](IsValidIImmutableObject) | Fail | Code |
 | [**IsVirtualProperty**](IsVirtualProperty) | Fail | Code |
 | [**MethodNameContainsFileName**](MethodNameContainsFileName) | Fail | Code |
 | [**MethodNameStartsUpper**](MethodNameStartsUpper) | Fail | Code |
