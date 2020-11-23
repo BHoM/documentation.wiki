@@ -60,6 +60,7 @@ Correct at time of writing.
 | [**IsValidCreateMethod**](IsValidCreateMethod) | Fail | Code |
 | [**IsValidConvertMethodName**](IsValidConvertMethodName) | Fail | Code |
 | [**IsValidCreateMethodName**](IsValidCreateMethodName) | Fail | Code |
+| [**IsValidDataset**](IsValidDataset) | Fail | Dataset |
 | [**IsValidEngineClassName**](IsValidEngineClassName) | Fail | Code |
 | [**IsValidIImmutableObject**](IsValidIImmutableObject) | Fail | Code |
 | [**IsVirtualProperty**](IsVirtualProperty) | Fail | Code |
