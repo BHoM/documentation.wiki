@@ -77,7 +77,7 @@ public List<object> MyMethod(List<BHoMObject> elements)
 } 
 ```
 
-There 3 levels of event you can record:
+There are 3 levels of event you can record:
 - Error: `RecordError()`
 - Warning: `RecordWarning()`
 - Note: `RecordNote()`
@@ -87,6 +87,50 @@ In Grasshopper, they will look like this:
 [[/images/39418136-2796ab84-4c8b-11e8-9848-04628313bf95.png]]
 
 So the UI components will automatically expose all the events that occurred during their execution.
+
+### So when should I use each type of event?
+
+Besides fatal errors, `RecordError()` should be used in cases when we are not able to return any result for the provided input:
+```c#
+public static Point Centroid(this PolyCurve curve, double tolerance)
+{
+  if (!curve.IsClosed(tolerance))
+  {
+    Reflection.Compute.RecordError("Input curve is not closed. Cannot calculate centroid.");
+    return null;
+  }
+  [...]
+}
+```
+Note that errors most often go with returning `null` (or `.NaN` in case of doubles).
+
+
+`RecordWarning()` is for all kind of situations when the result is possible to compute, but we cannot ensure if it is 100% correct. It is also suitable if provided object has been modified in not certainly desired way:
+```c#
+public static Vector Normal(this PolyCurve curve, double tolerance)
+{
+  if (curve.IsSelfIntersecting(tolerance))
+    Reflection.Compute.RecordWarning("Input curve is self-intersecting. Resulting normal vector might be flipped.");
+
+  [...]
+}
+```
+
+At last `RecordNote()` is meant for the cases when everything run correctly but there is still some info that we would like to communicate to the end user:
+```c#
+public override List<object> Push([...])
+{
+  [...]
+  if (pushConfig == null)
+  {
+    BH.Engine.Reflection.Compute.RecordNote("Revit Push Config has not been specified. Default Revit Push Config is used.");
+    pushConfig = new RevitPushConfig();
+  }
+  [...]
+}
+```  
+  
+As one can see, there is no very strict convention on when to use each level of event. However, these examples should illustrate their intended purpose.
 
 ## Accessing All Events Since the Start
 
