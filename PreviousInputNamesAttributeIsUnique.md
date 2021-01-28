@@ -24,7 +24,7 @@ public static void HelloWorld(double hello)
 The correct implementation should instead look like this:
 
 ```
-[PreviousInputNamesAttributeIsUnique("hello", "notHello")]
+[PreviousInputNamesAttributeIsUnique("hello", "notHello, alsoNotHello")]
 public static void HelloWorld(double hello)
 {
     
