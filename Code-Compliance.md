@@ -66,7 +66,7 @@ Correct at time of writing.
 | [**IsVirtualProperty**](IsVirtualProperty) | Fail | Code |
 | [**MethodNameContainsFileName**](MethodNameContainsFileName) | Fail | Code |
 | [**MethodNameStartsUpper**](MethodNameStartsUpper) | Fail | Code |
-| [**ModifyReturnsSameType**](ModifyReturnsSameType) | Fail | Code |
+| [**ModifyReturnsDifferentType**](ModifyReturnsDifferentType) | Fail | Code |
 | [**ObjectNameMatchesFileName**](ObjectNameMatchesFileName) | Fail | Code |
 | [**PreviousInputNamesAttributeHasMatchingParameter**](PreviousInputNamesAttributeHasMatchingParameter) | Fail | Documentation |
 | [**PreviousInputNamesAttributeIsUnique**](PreviousInputNamesAttributeIsUnique) | Fail | Documentation |
