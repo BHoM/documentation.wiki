@@ -17,18 +17,18 @@ The pages within this section detail the CI checks we currently have operating, 
 | [Check PR Builds](Check-PR-Builds) | AppVeyor | Triggered automatically, can only be retriggered by CI/CD | 
 | [Check Core](Check-Core) | BHoMBot & Azure DevOps | Triggered automatically, can be retriggered by commenting on the PR. For BHoMBot do `@BHoMBot check core`. For Azure do `/azp run <Your_Toolkit>.CheckCore` |
 | [Check Installer](Check-Installer) | BHoMBot & Azure DevOps | Triggered by PR comment. For BHoMBot do `@BHoMBot check installer`. For Azure do `/azp run <Your_Toolkit>.CheckInstaller` |  
-| [Check Project Compliance]() | BHoMBot | Triggered by PR Comment `@BHoMBot check project compliance` | 
-| [Check Code Compliance]() | BHoMBot | Triggered by PR Comment `@BHoMBot check code compliance` | 
-| [Check Documentation Compliance]() | BHoMBot | Triggered by PR Comment `@BHoMBot check documentation compliance` | 
-| [Check Copyright Compliance]() | BHoMBot | Triggered by PR Comment `@BHoMBot check copyright compliance` | 
-| [Check Branch Compliance]() | BHoMBot | Triggered by PR Comment `@BHoMBot check branch compliance` | 
-| [Check Unit Tests]() | BHoMBot | Triggered by PR Comment `@BHoMBot check unit tests` | 
-| [Check Dataset Compliance]() | BHoMBot | Triggered by PR Comment `@BHoMBot check dataset compliance` | 
-| [Check Serialisation]() | BHoMBot | Triggered by PR Comment `@BHoMBot check serialisation` | 
-| [Check Versioning]() | BHoMBot | Triggered by PR Comment `@BHoMBot check versioning` | 
-| [Check Ready to Merge]() | BHoMBot | Triggered by PR Comment `@BHoMBot check ready-to-merge` |
-| [Check Compliance]() | BHoMBot | Triggered by PR Comment `@BHoMBot check compliance` |  
-| [Check All]() | BHoMBot | Triggered by PR Comment `@BHoMBot check all` | 
+| [Check Project Compliance](Check-Project-Compliance) | BHoMBot | Triggered by PR Comment `@BHoMBot check project compliance` | 
+| [Check Code Compliance](Check-Code-Compliance) | BHoMBot | Triggered by PR Comment `@BHoMBot check code compliance` | 
+| [Check Documentation Compliance](Check-Documentation-Compliance) | BHoMBot | Triggered by PR Comment `@BHoMBot check documentation compliance` | 
+| [Check Copyright Compliance](Check-Copyright-Compliance) | BHoMBot | Triggered by PR Comment `@BHoMBot check copyright compliance` | 
+| [Check Branch Compliance](Check-Branch-Compliance) | BHoMBot | Triggered by PR Comment `@BHoMBot check branch compliance` | 
+| [Check Unit Tests](Check-Unit-Tests) | BHoMBot | Triggered by PR Comment `@BHoMBot check unit tests` | 
+| [Check Dataset Compliance](Check-Dataset-Compliance) | BHoMBot | Triggered by PR Comment `@BHoMBot check dataset compliance` | 
+| [Check Serialisation](Check-Serialisation) | BHoMBot | Triggered by PR Comment `@BHoMBot check serialisation` | 
+| [Check Versioning](Check-Versioning) | BHoMBot | Triggered by PR Comment `@BHoMBot check versioning` | 
+| [Check Ready To Merge](Check-Ready-To-Merge) | BHoMBot | Triggered by PR Comment `@BHoMBot check ready-to-merge` |
+| [Check Compliance](Check-Compliance) | BHoMBot | Triggered by PR Comment `@BHoMBot check compliance` |  
+| [Check All](Check-All) | BHoMBot | Triggered by PR Comment `@BHoMBot check all` | 
 
 ***
 
