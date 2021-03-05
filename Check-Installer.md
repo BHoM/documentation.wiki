@@ -1,18 +1,27 @@
 # Check-Installer
 
 The Check-Installer pipeline answers the question of:
- > If this PR is merged to `master`, could we build a deployable installer from it?
+ > If this pull request is merged to `master`, could we build a deployable installer from it?
 
-This checks all of the files within [BHoM_Installer](https://github.com/BHoM/BHoM_Installer) against the branch of the PR of the toolkit being checked, and ensures all repositories included within the installer are built successfully. Any problems are then identified early and able to be handled appropriately.
+This checks all of the repositories included within the [BHoM_Installer](https://github.com/BHoM/BHoM_Installer) against the branch of the pull request of the toolkit being checked, and ensures all repositories included within the installer are built successfully. Any problems are then identified early and able to be handled appropriately.
 
-## Triggering the check
-The Check-Installer check is a computationally intensive check, and will grow as we add more repositories to the installer as time goes on, so this check is not run every time a commit is made to a PR.
+If any part of the installer fails to build successfully then a failed check will be returned to the pull request.
 
-To run the check, you need to provide a comment on your PR thread containing
- > /azp run <Your_Toolkit>.CheckInstaller  
+For BHoMBot, if you have dependant pull requests linked as part of a series, running the check on one pull request will trigger a check result (success or failure depending on the outcome) to all pull requests in the series, as they will have all been tested when requested.
 
-for example `/azp run BHoM_Engine.CheckInstaller`  
-  
- 
-After a short period the Azure-Pipeline Bot will respond.  
-This assumes you have named the pipeline appropriately when setting it up ([see here](https://github.com/BHoM/Test_Toolkit/wiki/Adding-CI-to-a-BHoM-Repository#setting-up-the-ci---azure-devops))
+For Azure, each check has to be triggered on each pull request individually.
+
+***
+
+### Trigger commands:
+
+**BHoMBot**
+> `@BHoMBot check installer`
+
+**Azure DevOps** 
+>`/azp run <Your_Toolkit>.CheckInstaller`
+
+(where `<Your_Toolkit>` is the name of your repository).
+
+
+***
