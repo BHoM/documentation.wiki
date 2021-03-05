@@ -21,9 +21,9 @@ The pages within this section detail the CI checks we currently have operating, 
 | [Check Code Compliance](Check-Code-Compliance) | BHoMBot | Triggered by PR Comment `@BHoMBot check code compliance` | 
 | [Check Documentation Compliance](Check-Documentation-Compliance) | BHoMBot | Triggered by PR Comment `@BHoMBot check documentation compliance` | 
 | [Check Copyright Compliance](Check-Copyright-Compliance) | BHoMBot | Triggered by PR Comment `@BHoMBot check copyright compliance` | 
+| [Check Dataset Compliance](Check-Dataset-Compliance) | BHoMBot | Triggered by PR Comment `@BHoMBot check dataset compliance` | 
 | [Check Branch Compliance](Check-Branch-Compliance) | BHoMBot | Triggered by PR Comment `@BHoMBot check branch compliance` | 
 | [Check Unit Tests](Check-Unit-Tests) | BHoMBot | Triggered by PR Comment `@BHoMBot check unit tests` | 
-| [Check Dataset Compliance](Check-Dataset-Compliance) | BHoMBot | Triggered by PR Comment `@BHoMBot check dataset compliance` | 
 | [Check Serialisation](Check-Serialisation) | BHoMBot | Triggered by PR Comment `@BHoMBot check serialisation` | 
 | [Check Versioning](Check-Versioning) | BHoMBot | Triggered by PR Comment `@BHoMBot check versioning` | 
 | [Check Ready To Merge](Check-Ready-To-Merge) | BHoMBot | Triggered by PR Comment `@BHoMBot check ready-to-merge` |
