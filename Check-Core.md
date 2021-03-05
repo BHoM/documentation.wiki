@@ -10,9 +10,12 @@ Providing the compilation is successful, the check will return a pass. If the pu
 
 ### Trigger commands:
 
-**BHoMBot** `@BHoMBot check core`
+**BHoMBot**
+>`@BHoMBot check core`
 
-**Azure DevOps** `/azp run <Your_Toolkit>.CheckCore` (where `<Your_Toolkit>` is the name of your repository).
+**Azure DevOps**>`/azp run <Your_Toolkit>.CheckCore`
+
+(where `<Your_Toolkit>` is the name of your repository).
 
 
 ***
