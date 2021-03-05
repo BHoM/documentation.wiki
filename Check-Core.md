@@ -1,4 +1,4 @@
-# Check-Core
+# Check Core
 
 This check will confirm the pull request will compile successfully on its own. This check is operated by both BHoMBot (all repositories) and Azure DevOps (selected repositories).
 
