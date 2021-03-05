@@ -1,4 +1,4 @@
-# Check-Installer
+# Check Installer
 
 The Check-Installer pipeline answers the question of:
  > If this pull request is merged to `master`, could we build a deployable installer from it?
