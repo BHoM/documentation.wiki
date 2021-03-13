@@ -109,7 +109,7 @@ Despite being one of the pillars of OOP, data encapsulation has been systematica
 
 ***C. Orthogonal properties***
 
-> With all object properties public, it is paramount for those to be independent from each other. This also means the objects are crafted with the minimal required information needed to construct them. All derived properties a expose as methods in the engine.
+> With all object properties public, it is paramount for those to be independent from each other. This also means the objects are crafted with the minimal required information needed to construct them. All derived properties are exposed as methods in the engine.
 
 
 <br/>
