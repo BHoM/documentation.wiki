@@ -33,7 +33,7 @@
 [**BHoM_Engine Classes**](BHoM_Engine-Classes)   
 [**The IImmutable Interface**](The-IImmutable-interface)  
 [**Handling Exceptional Events**](Handling-Exceptional-Events)   
-[**BHoM Structural Conventions**](BHoM-Structural-Conventions) 
+[**BHoM Structural Conventions**](BHoM-Structural-Conventions)   
 [**Code Versioning**](Versioning---How-to-modify-code-without-breaking-user-scripts)   
 [**Wiki Style**](Wiki-Style)      
 [**Coding Style**](Coding-Style)   
