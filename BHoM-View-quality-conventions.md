@@ -1,1 +1,1 @@
-![cvalue calculation](https://user-images.githubusercontent.com/6618854/111156253-6f5a3d80-858d-11eb-8318-4467c63d75e9.png)
+![cvalue calculation](https://user-images.githubusercontent.com/6618854/111163966-7e44ee00-8595-11eb-8eb0-cdf4e8dcac67.png)
