@@ -9,10 +9,10 @@ Jump to the section of interest:
 * [Measure Evalues](#measure-evalues)
 # Measure Cvalues
 [Method in Humans_Engine](https://github.com/BHoM/BHoM_Engine/blob/master/Humans_Engine/Query/CvalueAnalysis.cs)
-![cvalue calculation](https://user-images.githubusercontent.com/6618854/111186558-0aaddb80-85ab-11eb-94ca-0272f42132a1.png)
+![cvalue calculation](https://user-images.githubusercontent.com/6618854/111189354-e69fc980-85ad-11eb-8a18-4a2bb901d7d9.png)
 # Find focal points
 [Method in Humans_Engine](https://github.com/BHoM/BHoM_Engine/blob/1210c894accd9b6e9539ca8a7fd3b91302b33356/Humans_Engine/Query/CvalueAnalysis.cs#L102)
-![focalpoint](https://user-images.githubusercontent.com/6618854/111186279-c7ec0380-85aa-11eb-93dd-037587e4a81d.png)
+![focalpoint](https://user-images.githubusercontent.com/6618854/111189362-e8698d00-85ad-11eb-8d5a-d691733b146f.png)
 # Measure Avalues
 [Method in Humans_Engine](https://github.com/BHoM/BHoM_Engine/blob/master/Humans_Engine/Query/AvalueAnalysis.cs)
 
