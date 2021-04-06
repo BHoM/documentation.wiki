@@ -82,20 +82,23 @@ Used on methods that are not yet implemented. Method with this tag will not be e
         }
 ```
 
-### Deprecated
-Used on a method that is being deprecated and is to be deleted in coming versions. This attribute will hide the method from the method tree in the UIs as long as the `FromVersion` property is lower or equal to the assembly file version and thereby make it impossible to create any new instances of the method. Any existing scripts will still work and reference the method. To read more about method deprecation strategy [please see here](https://github.com/BHoM/documentation/wiki/Backwards-compatibility).
+### PreviousVersion
+The previous version attribute helps with code versioning of methods when a method has been changed in terms of name, namespace or input parameters. Example of how to use it see [Method versioning](https://github.com/BHoM/documentation/wiki/Versioning---How-to-modify-code-without-breaking-user-scripts#modifying-methods)
+
+### Replaced
+Used on a method that is being replaced by another method and is to be deleted in coming versions while no automatic versioning is possible. **_This attribute should only be used when [Versioning](https://github.com/BHoM/documentation/wiki/Versioning---How-to-modify-code-without-breaking-user-scripts) is impossible!_** This attribute will hide the method from the method tree in the UIs as long as the `FromVersion` property is lower or equal to the assembly file version and thereby make it impossible to create any new instances of the method. Any existing scripts will still work and reference the method. To read more about method deprecation strategy [please see here](https://github.com/BHoM/documentation/wiki/Backwards-compatibility).
 
 The deprecated attribute has four properties:
 
-- `string` Description - Description as to why the method is being deprecated.
-- `Version` FromVersion - Which version was this method deprecated. Here you generally only have to specify the first two digits, for example `2.3`.
+- `string` Description - Description as to why the method is being replaced.
+- `Version` FromVersion - Which version was this method replaced. Here you generally only have to specify the first two digits, for example `2.3`.
 - `Type` ReplaceingType - Where can you find any replacing method (if it exists)
 - `string` ReplacingMethod - What is the name of the replacing method (if it exists)
 
 Example:
 
 ```
-        [Deprecated(new Version(2,3), "Replaced with CurveIntersections.", null, "CurveIntersections")]
+        [Replaced(new Version(2,3), "Replaced with CurveIntersections.", null, "CurveIntersections")]
         public static List<Point> CurvePlanarIntersections(this Arc curve1, Circle curve2, double tolerance = Tolerance.Distance)
         {
             //....code
