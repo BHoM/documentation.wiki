@@ -104,3 +104,6 @@ Example:
             //....code
         }
 ```
+
+### ToBeRemoved
+Attribute only to tag a class or method that is to be removed. **_This attribute should only be used when [Versioning](https://github.com/BHoM/documentation/wiki/Versioning---How-to-modify-code-without-breaking-user-scripts) is impossible!_** This attribute will hide the method from the method tree in the UIs as long as the `FromVersion` property is lower or equal to the assembly file version and thereby make it impossible to create any new instances of the method.
