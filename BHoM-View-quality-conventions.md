@@ -4,7 +4,7 @@ The description is intended to be a non-technical guide and provide universal ac
 
 Jump to the section of interest:
 * [Measure Cvalues](#measure-cvalues)
-* [Find focal points](#find-focal-points)
+  * [Find focal points](#find-focal-points)
 * [Measure Avalues](#measure-avalues)
 * [Measure Evalues](#measure-evalues)
 # Measure Cvalues
