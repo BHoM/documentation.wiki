@@ -16,9 +16,9 @@ Jump to the section of interest:
 ![focalpoint](https://user-images.githubusercontent.com/6618854/111189362-e8698d00-85ad-11eb-8d5a-d691733b146f.png)
 # Measure Avalues
 [Method in Humans_Engine](https://github.com/BHoM/BHoM_Engine/blob/master/Humans_Engine/Query/AvalueAnalysis.cs)
-![avalue calculation](https://user-images.githubusercontent.com/6618854/114199767-81d95400-994c-11eb-9548-a2e33c08ba6f.jpg)
+![avalue calculation](https://user-images.githubusercontent.com/6618854/114210034-36787300-9957-11eb-8a8c-f6606007a3cf.jpg)
 ## Measure Occlusion
-![occlusion](https://user-images.githubusercontent.com/6618854/114199484-3fb01280-994c-11eb-9d8f-7b098d37b6f5.jpg)
+![occlusion](https://user-images.githubusercontent.com/6618854/114209869-07fa9800-9957-11eb-9e6b-f16d7b5c73f8.jpg)
 
 # Measure Evalues
 [Method in Humans_Engine](https://github.com/BHoM/BHoM_Engine/blob/master/Humans_Engine/Query/EvalueAnalysis.cs)
