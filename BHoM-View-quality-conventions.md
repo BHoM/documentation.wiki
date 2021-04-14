@@ -16,6 +16,9 @@ Jump to the section of interest:
 ![focalpoint](https://user-images.githubusercontent.com/6618854/111189362-e8698d00-85ad-11eb-8d5a-d691733b146f.png)
 # Measure Avalues
 [Method in Humans_Engine](https://github.com/BHoM/BHoM_Engine/blob/master/Humans_Engine/Query/AvalueAnalysis.cs)
+
+Avalue is the percentage of the spectator's view filled with the playing area.
+![18](https://user-images.githubusercontent.com/6618854/114669590-f9670480-9cf9-11eb-9f1e-b35e1b1bee7f.jpg)
 ![avalue calculation](https://user-images.githubusercontent.com/6618854/114210034-36787300-9957-11eb-8a8c-f6606007a3cf.jpg)
 ## Measure Occlusion
 ![occlusion](https://user-images.githubusercontent.com/6618854/114209869-07fa9800-9957-11eb-9e6b-f16d7b5c73f8.jpg)
