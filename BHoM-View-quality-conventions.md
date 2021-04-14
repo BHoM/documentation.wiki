@@ -8,6 +8,7 @@ Jump to the section of interest:
 * [Measure Avalues](#measure-avalues)
   * [Measure Occlusion](#measure-occlusion)
 * [Measure Evalues](#measure-evalues)
+* [Background Information](#background-information)
 # Measure Cvalues
 [Method in Humans_Engine](https://github.com/BHoM/BHoM_Engine/blob/master/Humans_Engine/Query/CvalueAnalysis.cs)
 ![cvalue calculation](https://user-images.githubusercontent.com/6618854/111189354-e69fc980-85ad-11eb-8a18-4a2bb901d7d9.png)
@@ -30,3 +31,8 @@ Occlusion is the percentage of the spectator's view filled with occluding heads.
 [Method in Humans_Engine](https://github.com/BHoM/BHoM_Engine/blob/master/Humans_Engine/Query/EvalueAnalysis.cs)
 
 Description coming soon...
+
+# Background Information
+## References
+
+Hudson and Westlake. [Simulating human visual experience in stadiums.](https://github.com/BHoM/BHoM_Engine/files/6309099/simulatinghumanexperience.pdf) Proceedings of the Symposium on Simulation for Architecture & Urban Design. Society for Computer Simulation International, (2015).
