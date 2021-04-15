@@ -29,6 +29,7 @@ The pages within this section detail the CI checks we currently have operating, 
 | [Check Versioning](Check-Versioning) | BHoMBot | Triggered by PR Comment `@BHoMBot check versioning` | 
 | [Check Ready To Merge](Check-Ready-To-Merge) | BHoMBot | Triggered by PR Comment `@BHoMBot check ready-to-merge` |
 | [Check Compliance](Check-Compliance) | BHoMBot | Triggered by PR Comment `@BHoMBot check compliance` |  
+| [Check Required](Check-Required) | BHoMBot | Triggered by PR Comment `@BHoMBot check required` |  
 
 ***
 
