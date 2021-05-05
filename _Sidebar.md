@@ -41,7 +41,7 @@
 [**Code Attributes**](https://github.com/BHoM/documentation/wiki/Code-Attributes)   
 [**Creating Icons**](Icons)                    
 [**Changelog**](Changelog)  
-[**Releases and Versioning**](https://github.com/BHoM/documentation/wiki/Releases-and-Versioning)
+[**Releases and Versioning**](https://github.com/BHoM/documentation/wiki/Releases-and-Versioning)  
 [**Open Sourcing Procedure**](https://github.com/BHoM/documentation/wiki/Open-Sourcing-Procedure)
 
 - _Continuous Integration_:   
