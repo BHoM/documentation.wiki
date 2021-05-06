@@ -21,11 +21,11 @@ Jump to the section of interest:
 Avalue is the percentage of the spectator's view cone filled with the playing area.
 ![overview](https://user-images.githubusercontent.com/6618854/117262086-cb806600-ae48-11eb-9ad5-dcf2107fb587.jpg)
 
-![avalue calculation](https://user-images.githubusercontent.com/6618854/114210034-36787300-9957-11eb-8a8c-f6606007a3cf.jpg)
+![p1v2](https://user-images.githubusercontent.com/6618854/117304577-cede1680-ae75-11eb-92e0-95964d45ad1c.png)
 ## Measure Occlusion
 
-Occlusion is the percentage of the spectator's view filled with occluding heads.
-![19](https://user-images.githubusercontent.com/6618854/114672021-99259200-9cfc-11eb-9d83-83bb163c6633.jpg)
+Occlusion is the percentage of the spectator's view occluded by the heads of spectators in front.
+![occlusion](https://user-images.githubusercontent.com/6618854/117308559-92141e80-ae79-11eb-9050-0836dd5a5a0c.jpg)
 ![occlusion](https://user-images.githubusercontent.com/6618854/114209869-07fa9800-9957-11eb-9e6b-f16d7b5c73f8.jpg)
 
 # Measure Evalues
