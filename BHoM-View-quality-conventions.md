@@ -18,8 +18,9 @@ Jump to the section of interest:
 # Measure Avalues
 [Method in Humans_Engine](https://github.com/BHoM/BHoM_Engine/blob/master/Humans_Engine/Query/AvalueAnalysis.cs)
 
-Avalue is the percentage of the spectator's view filled with the playing area.
-![18](https://user-images.githubusercontent.com/6618854/114669590-f9670480-9cf9-11eb-9f1e-b35e1b1bee7f.jpg)
+Avalue is the percentage of the spectator's view cone filled with the playing area.
+![overview](https://user-images.githubusercontent.com/6618854/117262086-cb806600-ae48-11eb-9ad5-dcf2107fb587.jpg)
+
 ![avalue calculation](https://user-images.githubusercontent.com/6618854/114210034-36787300-9957-11eb-8a8c-f6606007a3cf.jpg)
 ## Measure Occlusion
 
