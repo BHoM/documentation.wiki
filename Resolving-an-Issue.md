@@ -46,8 +46,7 @@ Board](Using-the-SCRUM-Board) - it's easy!
 
 
 ### B. Solving the issue
-1. Select an __Issue__ from the _Project SCRUM Board_ or raise one. [see
-   here](Submitting-an-Issue). If you raised a new issue, and [add the card to the _Project SCRUM Board_](https://github.com/BHoM/documentation/wiki/Using-the-SCRUM-Board#creating-a-card), the `automation` will move the card into the "Priority this Sprint" column.
+1. Select an __Issue__ or raise one.
 
 1. Create a __Branch__ for the specific __Issue__ - using the correct [naming
    convention](#branch-naming-conventions)
