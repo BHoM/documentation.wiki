@@ -8,7 +8,7 @@ https://docs.microsoft.com/en-us/dotnet/csharp/tour-of-csharp/classes-and-object
 
 https://docs.microsoft.com/en-us/dotnet/csharp/tour-of-csharp/types-and-variables
 
-Although, to guarantee a high level of clarity and transparency, we also follow some additional rules.
+Although, to attain a higher level of clarity and transparency, we also follow some additional rules and style guidelines.
 
 ---
 ### Filenames, objects and methods
@@ -30,4 +30,33 @@ For a `class`, an `Attribute`, and `Enum`, an `Interface`, the folder structure 
 
 - The same rule as B. applies to:
   - `Attribute` => `Attributes`
-  - `interface` => `Interfaces`
+  - `Interface` => `Interfaces`
+
+---
+### Enum ordering
+
+The order an Enum is written is the order in which it is displayed in the UI dropdown options. This order is therefore important to the UX of using the Enum within a workflow. The order should therefore follow one of the following conventions. There may be occasions when an Enum order does not follow the conventions below. These occasions should be clearly documented with the reasons why a different convention has been followed.
+
+#### Alphabetical
+
+The order of the Enum should be alphabetical (following British-English spelling conventions) in ascending order (i.e. A-z).
+
+**Caveat for `Undefined`**
+
+If your Enum option has an `Undefined` option to denote a default unset option, then this should go as the first option at the top of the Enum.
+
+For an example of an Enum following this convention, see the [Environment Panel Type Enum](https://github.com/BHoM/BHoM/blob/master/Environment_oM/Elements/Enums/PanelType.cs).
+
+#### Logical
+
+The order of the Enum can be in a logical order instead where this makes more sense than alphabetical. An example of such an Enum might be one that records the size of an object. In this case, the options might be:
+
+```
+ExtraSmall
+Small
+Normal
+Large
+ExtraLarge
+```
+
+This order for the Enum makes logical sense and provides a good UX where users will have context from the name of the Enum that the order might be different to alphabetical (e.g. the name might be `UnitSize`).
