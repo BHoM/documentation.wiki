@@ -10,19 +10,20 @@ https://docs.microsoft.com/en-us/dotnet/csharp/tour-of-csharp/types-and-variable
 
 Although, to attain a higher level of clarity and transparency, we also follow some additional rules and style guidelines.
 
+These rules and guidelines are in place to help ensure the code matches what is seen in the UIs, enabling developers to quickly find the portions of code needing examining.
+
 ---
 ### Filenames, objects and methods
 - A `.cs` file can contain only 1 (one) `class`, and there is no concept as a `Helper` or `Utils` class.
-- The name of the `.cs` file is the Name (excluding the namespace) of the class, e.g. the `Line` class is in the `Line.cs` file
-- For **methods**, a file can only contain methods whose name is the same as their file, e.g. `Flip(Line line)` and `Flip(Arc arc)` are in the same file `Flip.cs`. As a corollary, `RandomFlip` cannot lie in the `Flip.cs` file, and must have a `RandomFlip.cs` file by its own.
-
+- For **oM objects** the name of the `.cs` file is the Name (excluding the namespace) of the Object (class), e.g. the `Line` class is in the `Line.cs` file.
+- For **engine methods**, a file can only contain methods whose name start or end with the name of their file file, e.g. `Flip(Line line)` and `Flip(Arc arc)` are in the same file `Flip.cs`, and `FilterPanels` and `FilterOpenings` can both reside inside a `Filter.cs` file.
 
 ---
 ### Folders and namespaces
 
 Namespaces and the folder structure that contains the `.cs` files have a close relationship. To define the correct folder structure helps keeping the relationship with the namespaces. This, in turn enables additional functionalities, such as deriving the [web address]() of the source code of a method.
 
-For a `class`, an `Attribute`, and `Enum`, an `Interface`, the folder structure respects the following rules:
+For a `Class`, an `Attribute`, an `Enum`, and an `Interface`, the folder structure respects the following rules:
 
 - If a file is in a sub folder, the namespace of the entity must follow: if `Bar` is in a sub folder `Elements`, its namespace must suffix the `Elements` word `BH.oM.Structure.Elements`.
 
