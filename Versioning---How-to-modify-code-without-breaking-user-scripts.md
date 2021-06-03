@@ -4,6 +4,7 @@
 * [Modifying namespaces](#modifying-namespaces)
 * [Modifying methods](#modifying-methods)
 * [Upgrading objects](#upgrading-objects)
+* [Message for deleted items or items without upgrades](#message-for-deleted-items-or-items-without-upgrades)
 * [The upgrade doesn't happen - How can I debug ?](#the-upgrade-doesnt-happen---how-can-i-debug-)
 * [Technical details](#technical-details)
 * [Example walk throughs](#example-walk-throughs)
