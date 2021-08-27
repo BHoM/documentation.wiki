@@ -45,7 +45,7 @@
 [**Releases and Versioning**](https://github.com/BHoM/documentation/wiki/Releases-and-Versioning)  
 [**Open Sourcing Procedure**](https://github.com/BHoM/documentation/wiki/Open-Sourcing-Procedure)
 
-- _Foundational Interfaces_: 
+- _Foundational Interfaces_:  
 [**IElement Required Extension Methods**](IElement-required-extension-methods)
 
 - _Continuous Integration_:   
