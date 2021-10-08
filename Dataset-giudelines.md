@@ -46,4 +46,4 @@ The Dataset comes from a reliable source and matches the source based on extensi
 
 Highest level of confidence for BHoM datasets, and should generally be the aspiration for all Datasets included with the BHoM.
 
-To achieve this, a clear testing procedure should generally be in place, which outlines how all of the data points in the Dataset have been checked against the source data and/or verified by other means to be correct.
+To achieve this, a clear testing procedure should generally be in place, which outlines how _all_ of the data points in the Dataset have been checked against the source data and/or verified by other means to be correct.
