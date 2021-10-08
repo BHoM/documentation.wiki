@@ -34,6 +34,12 @@ In order to prevent duplicate DLLs, some of which may be out of date, being plac
 
 This check will also ensure this and flag any DLLs which do not have their `copy local` property set to `false`.
 
+### Specific Version
+
+In order to prevent DLLs being locked to specific versions, some of which may be out of date, the `specific version` property for all BHoM references should be set to `false`.
+
+This check will also ensure this and flag any DLLs which do not have their `specific version` property set to `false`.
+
 ### Build Folder
 
 In order to facilitate the above, a projects output folder should be set to `..\Build\` to put all DLLs from your solution file in the correct folder. The `Build` folder is where the BHoM_UI looks to take DLLs for the install process when building locally.
