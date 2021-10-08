@@ -19,7 +19,7 @@ The title of the publication/paper/website/... from which the data has been take
 A http link to the source. Important to allow users of the data to easily identify where the data is coming from.
 
 ### Confidence
-Level of confidence both in the source as well as how well the serialised data in the BHoM dataset has been ensured to match the source. It should be noted that, independent of the confidence level on the Dataset, all Datasets distributed with the BHoM are subject to the [general disclaimer](https://github.com/BHoM/BHoM_Engine/blob/main/Library_Engine/Query/GeneralDisclaimer.cs).
+Level of confidence both in the source as well as how well the serialised data in the BHoM dataset has been ensured to match the source. It should be noted that, independent of the confidence level on the Dataset, all Datasets distributed with the BHoM are subject to the [General Disclaimer](https://github.com/BHoM/BHoM_Engine/blob/main/Library_Engine/Query/GeneralDisclaimer.cs).
 
 The confidence is split into 5 distinct categories, and the creator/distributor/maintainer of the dataset should always aim for the highest level of confidence as is achievable.
 
