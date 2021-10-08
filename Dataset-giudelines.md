@@ -6,11 +6,11 @@ The data should be serialised in a [Dataset](https://github.com/BHoM/BHoM/blob/m
 
 ## Compliance
 
-Compliance regulations for Datasets are outlines in https://github.com/BHoM/documentation/wiki/IsValidDataset
+Compliance regulations for Datasets are outlined in https://github.com/BHoM/documentation/wiki/IsValidDataset
 
 # Source
 
-For users of the data to be able to verify where it is coming from, it is important to populate the [Source](https://github.com/BHoM/BHoM/blob/main/Data_oM/Library/Source.cs) object for the dataset. As many of the properties of the source as available should generally be populated, with an emphasis of the following:
+For users of the data to be able to verify where it is coming from, it is important to populate the [Source](https://github.com/BHoM/BHoM/blob/main/Data_oM/Library/Source.cs) object for the dataset. As many of the properties of the source as available should generally be populated, with an emphasis on the following:
 
 ### Title
 The title of the publication/paper/website/... from which the data has been taken.
@@ -21,7 +21,7 @@ A http link to the source. Important to allow users of the data to easily identi
 ### Confidence
 Level of confidence both in the source as well as how well the serialised data in the BHoM dataset has been ensured to match the source:
 
-The confidence is split into 5 distinct categories, and the creator/distributor/maintainer of the dataset should always aim for as high level of confidence as achievable.
+The confidence is split into 5 distinct categories, and the creator/distributor/maintainer of the dataset should always aim for the highest level of confidence as is achievable.
 
 
 #### Undefined
@@ -32,11 +32,11 @@ Should generally be avoided when adding a new Dataset for distribution with the 
 #### None
 The Dataset may not have a reliable source and/or fidelity to the source has not been tested.
 
-To be used for prototype Datasets where no reliable data is available, and generally not for distribution with the BHoM. 
+To be used for prototype Datasets where no reliable data is available, and not for general distribution within the BHoM. 
 #### Low
-The Dataset comes from an unreliable source and matches the source based on initial checks.
+The Dataset comes from an unreliable source but the data matches the source based on initial checks.
 
-For cases where no reliable source for the data type is available. Can be allowed to be distributed with the BHoM in circumstances where no reliable source can be found and the data still can be deemed usefull.
+For cases where no reliable source for the data type is available. Can be allowed to be distributed with the BHoM in circumstances where no reliable source can be found and the data still can be deemed useful.
 #### Medium
 The Dataset comes from a reliable source and matches the source based on initial checks.
 
