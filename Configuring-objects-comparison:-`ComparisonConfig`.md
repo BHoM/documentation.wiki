@@ -29,14 +29,14 @@ You can specify either the simple name of the property (e.g. `StartNode`), or th
 
 To clarify the above, here are examples using the [`Bar` class](https://github.com/BHoM/BHoM/blob/afb17a5a206da0747f671bca286c368d37f498b2/Structure_oM/Elements/Bar.cs#L39-L71) as a reference: 
 
-#### Property name VS Property Full Name - example
+#### Property name VS Property Full Name - examples
 - Specifying the property name `StartNode` would ignore the `StartNode` property. It follows that any sub-property of `StartNode` is also ignored.
 - Specifying the property **Full Name** `BH.oM.Structure.Element.Bar.StartNode` would achieve the same result of the previous bullet point if your target object is a [`Bar`](https://github.com/BHoM/BHoM/blob/afb17a5a206da0747f671bca286c368d37f498b2/Structure_oM/Elements/Bar.cs#L39-L71), but it is more _precise_ and safe.  
   If for example you are using this `comparisonConfig` setting while Diffing, and your input objects are not only [`Bar`s](https://github.com/BHoM/BHoM/blob/afb17a5a206da0747f671bca286c368d37f498b2/Structure_oM/Elements/Bar.cs#L39-L71) but also [`GraphLink`s](https://github.com/BHoM/BHoM/blob/main/Data_oM/Collections/GraphLink.cs), both those classes own a `StartNode` property, and you risk ignoring both unintentionally if you only specify the property name `StartNode` in the `PropertyExceptions`.  
   Specifying the property full name is safer.
 
 
-#### Sub-properties example
+#### Sub-properties examples
 - Specifying `StartNode.Position`, would ignore any change in the [`Position` property of the start Node](https://github.com/BHoM/BHoM/blob/afb17a5a206da0747f671bca286c368d37f498b2/Structure_oM/Elements/Node.cs#L40), but [all the other properties of `StartNode`](https://github.com/BHoM/BHoM/blob/afb17a5a206da0747f671bca286c368d37f498b2/Structure_oM/Elements/Node.cs#L42-L46) would still be considered.
 - Specifying `StartNode.Position.X`, would ignore any change in the [`X` property of the start Node's Position property](https://github.com/BHoM/BHoM/blob/afb17a5a206da0747f671bca286c368d37f498b2/Geometry_oM/Vector/Point.cs#L37), but [all the other properties of `StartNode.Position`](https://github.com/BHoM/BHoM/blob/afb17a5a206da0747f671bca286c368d37f498b2/Geometry_oM/Vector/Point.cs#L39-L43) would still be considered.
 
