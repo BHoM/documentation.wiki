@@ -2,12 +2,16 @@
 
 As seen in the Diffing and the [`Hash()`](https://github.com/BHoM/documentation/wiki/Hash:-an-object's-identity) wiki pages, the real power of object comparison is given by the options that you have when performing it. For this reason, we expose options to customise these operations in `comparisonConfig` objects.
 
+Here is an example of the ComparisonConfig object seen from Grasshopper:
+![image](https://user-images.githubusercontent.com/6352844/145396563-6b95d803-7e02-463e-ba93-ed1d2d759213.png)
+
+There are also "Toolkit-specific" `comparisonConfig` objects that extend the available options when dealing with certain objects, for example Revit's [`RevitComparisonConfig`](https://github.com/BHoM/Revit_Toolkit/blob/main/Revit_oM/Config/RevitComparisonConfig.cs) gives further options when dealing with Revit objects.
+
 > ### Note for developers
-> The "default" [`comparisonConfig` object](https://github.com/BHoM/BHoM/blob/main/BHoM/ComparisonConfig.cs) inherits from the [`BaseComparisonConfig` abstract class](https://github.com/BHoM/BHoM/blob/main/BHoM/BaseComparisonConfig.cs), which defines all the "basic" options. There are also "Toolkit-specific" `comparisonConfig` objects that extend the available options when dealing with certain objects, for example Revit's [`RevitComparisonConfig`](https://github.com/BHoM/Revit_Toolkit/blob/main/Revit_oM/Config/RevitComparisonConfig.cs).
+> The "default" [`comparisonConfig` object](https://github.com/BHoM/BHoM/blob/main/BHoM/ComparisonConfig.cs) inherits from the [`BaseComparisonConfig` abstract class](https://github.com/BHoM/BHoM/blob/main/BHoM/BaseComparisonConfig.cs), which defines all the "basic" options. This abstract class can be extended by the "Toolkit-specific" `comparisonConfig`s, so you can include additional options to deal with certain objects in your Toolkit, of which [`RevitComparisonConfig`](https://github.com/BHoM/Revit_Toolkit/blob/main/Revit_oM/Config/RevitComparisonConfig.cs) is an example.  
+> If you implement your own Toolkit-specific `comparisonConfig` object, you will need to implement the functions that deal with it too, which are a  toolkit-specific `Diffing()` method and a toolkit-specific `HashString()` method. More details on this later.
 
-For this reasons, we expose many configurations in 
-
-Let's see these options in detail.
+Let's see the `comparisonConfig` options in detail.
 
 ### PropertyExceptions
 
