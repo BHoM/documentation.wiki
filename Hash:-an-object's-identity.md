@@ -25,6 +25,6 @@ This method's most important parameters are:
 
 The real potential of the Hash algorithm is given by its customisation options, which we call [`ComparisonConfig`](https://github.com/BHoM/documentation/wiki/Configuring-objects-comparison:-%60ComparisonConfig%60#propertyexceptions) (comparison configurations).
 
-For example, you may want to configure the Hash algorithm so it only considers numerical proprieties that changed within a certain tolerance. This way, you can determine if an object changed by looking at changes in the Hash, and you will be alerted only if the change was a numerical change greater than the given tolerance.
+For example, you may want to configure the Hash algorithm so it only considers numerical properties that changed within a certain tolerance. This way, you can determine if an object changed by looking at changes in the Hash, and you will be alerted only if the change was a numerical change greater than the given tolerance.
 
 For this reasons, we expose many configurations in a `ComparisonConfig` object. See its [dedicated Wiki page](https://github.com/BHoM/documentation/wiki/Configuring-objects-comparison:-%60ComparisonConfig%60#propertyexceptions) for details on it.
