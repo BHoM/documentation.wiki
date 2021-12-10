@@ -4,7 +4,8 @@ As seen in the Diffing and the [`Hash()`](https://github.com/BHoM/documentation/
 
 Here is an example of the ComparisonConfig object seen from Grasshopper:
 
-![image](https://user-images.githubusercontent.com/6352844/145397637-4d01d7ae-f021-4890-b901-fb9ba0281925.png)
+![2021-12-09 16_07_51-Grasshopper - ComparisonConfig versioning check_](https://user-images.githubusercontent.com/6352844/145563306-e3415a33-3e42-41fb-8054-614dfd61eab1.png)
+
 
 
 There are also "Toolkit-specific" `comparisonConfig` objects that extend the available options when dealing with certain objects, for example Revit's [`RevitComparisonConfig`](https://github.com/BHoM/Revit_Toolkit/blob/main/Revit_oM/Config/RevitComparisonConfig.cs) gives further options when dealing with Revit objects. More details on it in its dedicated page.
@@ -111,12 +112,108 @@ Like for the `PropertyExceptions` option, you can specify the property names as 
 > </details>
 
 
+## CustomDataKeysExceptions
+
+This works similarly to [`PropertyExceptions`](#PropertyExceptions), but is used only for BHoMObjects [CustomData dictionary](https://github.com/BHoM/BHoM/blob/afb17a5a206da0747f671bca286c368d37f498b2/BHoM/BHoMObject.cs#L42) keys. 
+
+Setting a key name in `CustomDataKeysExceptions` means that if that key is found on in the CustomData dictionary of an object, it will not be considered.
+
+This option does not support wildcard, unlike `PropertyExceptions`.
+
+## CustomDataKeysToConsider
+
+Setting a key name in `CustomDataKeysToConsider` means that only that dictionary key will be considered amongst any BHoMObject's CustomData. If no matching CustomData key is found on the object, no CustomData entry will be considered.
+
+This option does not support wildcard.
+
+## TypeExceptions
+
+You can input any Type here. Any object or property of corresponding types will not be considered.
+
+## NamespaceExceptions
+
+You can input the name of any namespace here. An example of a namespace is `BH.oM.Structure.Elements`.
+
+Any object or property that belong to the corresponding namespace will not be considered.
+
+This option does not support wildcard.
+
+## MaxNesting
+
+This option limits the depth of property discovery when computing Diffing or an object's Hash.
+
+Properties whose **Nesting Level** is equal to or larger than `MaxNesting` will not be considered.
+
+> ### Property Nesting Level definition
+> The nesting level of a property defines how deep we are in the object property tree.  
+> For example:
+> - a [`Bar`'s](https://github.com/BHoM/BHoM/blob/afb17a5a206da0747f671bca286c368d37f498b2/Structure_oM/Elements/Bar.cs#L39-L71) `StartNode` property is at Nesting Level 1 (it is also called a  "top-level" property of the object)
+> - a [`Bar`'s](https://github.com/BHoM/BHoM/blob/afb17a5a206da0747f671bca286c368d37f498b2/Structure_oM/Elements/Bar.cs#L39-L71) `StartNode.Position` property is at Nesting Level 2, because `Position` is a sub-property of `StartNode`.
+
+Top-level properties are at level 1. Setting `MaxNesting` to 1 will make the Hash or Diffing consider only top-level properties. Setting `MaxNesting` to 0 will disregard any object property (only the class name will end up in the Hash, and Diffing will not find any differences).
+
+This option is better used as a safety measure to avoid excessive computation time when diffing or computing the hash for objects that may occasionally have one or more deeply nested properties of which we do not care about.
+
+## MaxPropertyDifferences
+
+When Diffing, this indicates the maximum number of Property Differences that will be collected and returned. This setting does not affect the Hash calculation (in fact, this option should be moved in [DiffingConfig](https://github.com/BHoM/BHoM/blob/afb17a5a206da0747f671bca286c368d37f498b2/Diffing_oM/DiffingConfig.cs#L34-L55) instead). 
+
+You can not control what properties are returned and what remain excluded due to this numeric limit. Hence, this option is better used as a safety measure to avoid excessive computation time when:
+- we care about finding different objects, but do not care about what properties did change between them, although a better and faster option for this would be to use [`DiffingConfig.EnablePropertyDiffing`](https://github.com/BHoM/BHoM/blob/afb17a5a206da0747f671bca286c368d37f498b2/Diffing_oM/DiffingConfig.cs#L43-L46) set to `false`;
+- we are okay with finding only the first n differences between objects, whatever those may be.
+
+## NumericTolerance
+
+This option sets the Numeric tolerance applied when considering any numerical property of objects.
+For example, a [`Bar`'s](https://github.com/BHoM/BHoM/blob/afb17a5a206da0747f671bca286c368d37f498b2/Structure_oM/Elements/Bar.cs#L39-L71) `StartNode.Position.X` property is a numerical property.
+
+When a numerical property is encountered, the function [`BH.Engine.Base.RoundWithTolerance()`](https://github.com/BHoM/BHoM_Engine/blob/main/BHoM_Engine/Query/RoundWithTolerance.cs) is applied to its value, which becomes approximated with the given `NumericTolerance`.
+
+Therefore, when Hashing, the property's approximate value will be recorded in the Hash. When Diffing, the property approximate value will be used for the comparison.
+
+
+> ### `RoundWithTolerance()` details
+> 
+> The function [`BH.Engine.Base.RoundWithTolerance`](https://github.com/BHoM/BHoM_Engine/blob/main/BHoM_Engine/Query/RoundWithTolerance.cs) will approximate the input value with the given tolerance, which is done by rounding (to floor) to the nearest tolerance multiplier.
+> 
+> Some examples of `RoundWithTolerance()` are:
+> 
+> | Input number | Input Tolerance | Result (approximated number) |
+> |--------------|-----------------|------------------------------|
+> | 12           | 20              | 0                            |
+> | 121          | 2               | 120                          |
+> | 1.2345       | 1.1             | 1.1                          |
+> | 0.014        | 0.01            | 0.01                         |
+> | 0.014        | 0.02            | 0                            |
+
+
+## PropertyNumericTolerance
+
+This option applies a given `NumericTolerance` to a specific property name.
+
+In order to use it, you have to create a [`NamedNumericTolerance` object](https://github.com/BHoM/BHoM/blob/afb17a5a206da0747f671bca286c368d37f498b2/BHoM/NamedNumericTolerance.cs#L27-L40), that is an object on which you will set:
+- the `Name` of the property you want to target; this supports `*` wildcard usage;
+- the `Tolerance` that you want to apply to the given property.
+
+The approximation will work exactly as per the [`NumericTolerance`](#NumericTolerance) option, only it will target exclusively the properties with the name specified in the [`NamedNumericTolerance`s object](https://github.com/BHoM/BHoM/blob/afb17a5a206da0747f671bca286c368d37f498b2/BHoM/NamedNumericTolerance.cs#L27-L40) input.
+
+The `Name` field supports wildcard usage. Some examples:
+- `BH.oM.Geometry.Vector`: applies the corresponding tolerance to all numerical properties of Vectors, i.e. X, Y, Z
+- `BH.oM.Structure.Elements.*.Position`: applies the corresponding tolerance to all numerical properties of properties named `Position` under any Structural Element, e.g. `Bar.Position.X`, `Bar.Position.Y`, `Bar.Position.Z` and at the same time also `Node.Position.X`, `Node.Position.Y,` `Node.Position.Z`.
+
+## SignificantFigures
 
 
 
-If any name is specified here, only properties corresponding to that name will be considered in the hash." +
-   "\nE.g. For BH.oM.Structure.Elements.Bar, specifying `StartNode` will only check if that property is different." +
-   "\nYou can List specify sub-properties or partial paths, e.g. `StartNode.Name` or `*.Name`.
+
+, applied to all numerical properties. Defaults to double.MinValue: no rounding applied." +
+            "\nApplies rounding for numbers smaller than this." +
+            "\nYou can override on a per-property basis by using `PropertyNumericTolerances`." +
+            "\nIf conflicting values/multiple matches are found among the Configurations on numerical precision, the largest approximation among all (least precise number) is registered.
+
+
+
+
 
 
 ```cs
