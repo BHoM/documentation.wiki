@@ -7,7 +7,6 @@ Here is an example of the ComparisonConfig object seen from Grasshopper:
 ![2021-12-09 16_07_51-Grasshopper - ComparisonConfig versioning check_](https://user-images.githubusercontent.com/6352844/145563306-e3415a33-3e42-41fb-8054-614dfd61eab1.png)
 
 
-
 There are also "Toolkit-specific" `comparisonConfig` objects that extend the available options when dealing with certain objects, for example Revit's [`RevitComparisonConfig`](https://github.com/BHoM/Revit_Toolkit/blob/main/Revit_oM/Config/RevitComparisonConfig.cs) gives further options when dealing with Revit objects. More details on it in its dedicated page.
 
 > ### Note for developers
@@ -19,6 +18,20 @@ There are also "Toolkit-specific" `comparisonConfig` objects that extend the ava
 Let's see the `comparisonConfig` options in detail.  
 
 Many of the following examples use the [`Bar` class](https://github.com/BHoM/BHoM/blob/afb17a5a206da0747f671bca286c368d37f498b2/Structure_oM/Elements/Bar.cs#L39-L71) as a reference object.
+
+
+* [PropertyExceptions](#propertyexceptions)
+* [Properties to Consider](#properties-to-consider)
+* [CustomDataKeysExceptions](#customdatakeysexceptions)
+* [CustomDataKeysToConsider](#customdatakeystoconsider)
+* [TypeExceptions](#typeexceptions)
+* [NamespaceExceptions](#namespaceexceptions)
+* [MaxNesting](#maxnesting)
+* [MaxPropertyDifferences](#maxpropertydifferences)
+* [NumericTolerance](#numerictolerance)
+* [PropertyNumericTolerance](#propertynumerictolerance)
+* [SignificantFigures](#significantfigures)
+* [PropertySignificantFigures](#propertysignificantfigures)
 
 
 ## PropertyExceptions
