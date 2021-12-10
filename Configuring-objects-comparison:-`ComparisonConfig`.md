@@ -164,7 +164,7 @@ You can not control what properties are returned and what remain excluded due to
 
 ## NumericTolerance
 
-This option sets the Numeric tolerance applied when considering any numerical property of objects.
+This option sets the Numeric tolerance applied when considering any _numerical property_ of objects.
 For example, a [`Bar`'s](https://github.com/BHoM/BHoM/blob/afb17a5a206da0747f671bca286c368d37f498b2/Structure_oM/Elements/Bar.cs#L39-L71) `StartNode.Position.X` property is a numerical property.
 
 When a numerical property is encountered, the function [`BH.Engine.Base.RoundWithTolerance()`](https://github.com/BHoM/BHoM_Engine/blob/main/BHoM_Engine/Query/RoundWithTolerance.cs) is applied to its value, which becomes approximated with the given `NumericTolerance`.
@@ -174,7 +174,7 @@ Therefore, when Hashing, the property's approximate value will be recorded in th
 
 > ### `RoundWithTolerance()` details
 > 
-> The function [`BH.Engine.Base.RoundWithTolerance`](https://github.com/BHoM/BHoM_Engine/blob/main/BHoM_Engine/Query/RoundWithTolerance.cs) will approximate the input value with the given tolerance, which is done by rounding (to floor) to the nearest tolerance multiplier.
+> The function [`BH.Engine.Base.RoundWithTolerance()`](https://github.com/BHoM/BHoM_Engine/blob/main/BHoM_Engine/Query/RoundWithTolerance.cs) will approximate the input value with the given tolerance, which is done by rounding (to floor) to the nearest tolerance multiplier.
 > 
 > Some examples of `RoundWithTolerance()` are:
 > 
@@ -189,13 +189,13 @@ Therefore, when Hashing, the property's approximate value will be recorded in th
 
 ## PropertyNumericTolerance
 
-This option applies a given `NumericTolerance` to a specific property name.
+This option applies a given Numeric Tolerance to a specific property, therefore considering its value approximated using the given tolerance.
 
-In order to use it, you have to create a [`NamedNumericTolerance` object](https://github.com/BHoM/BHoM/blob/afb17a5a206da0747f671bca286c368d37f498b2/BHoM/NamedNumericTolerance.cs#L27-L40), that is an object on which you will set:
+In order to use it, you have to create and input in `PropertyNumericTolerance` one or more [`NamedNumericTolerance` objects](https://github.com/BHoM/BHoM/blob/afb17a5a206da0747f671bca286c368d37f498b2/BHoM/NamedNumericTolerance.cs#L27-L40), where you set:
 - the `Name` of the property you want to target; this supports `*` wildcard usage;
 - the `Tolerance` that you want to apply to the given property.
 
-The approximation will work exactly as per the [`NumericTolerance`](#NumericTolerance) option, only it will target exclusively the properties with the name specified in the [`NamedNumericTolerance`s object](https://github.com/BHoM/BHoM/blob/afb17a5a206da0747f671bca286c368d37f498b2/BHoM/NamedNumericTolerance.cs#L27-L40) input.
+The approximation will work exactly as per the [`NumericTolerance`](#NumericTolerance) option, only it will target exclusively the properties with the name specified via the [`NamedNumericTolerance` objects](https://github.com/BHoM/BHoM/blob/afb17a5a206da0747f671bca286c368d37f498b2/BHoM/NamedNumericTolerance.cs#L27-L40).
 
 The `Name` field supports wildcard usage. Some examples:
 - `BH.oM.Geometry.Vector`: applies the corresponding tolerance to all numerical properties of Vectors, i.e. X, Y, Z
@@ -203,62 +203,39 @@ The `Name` field supports wildcard usage. Some examples:
 
 ## SignificantFigures
 
+This option sets the Significant Figures considered for any _numerical property_ of objects.
+For example, a [`Bar`'s](https://github.com/BHoM/BHoM/blob/afb17a5a206da0747f671bca286c368d37f498b2/Structure_oM/Elements/Bar.cs#L39-L71) `StartNode.Position.X` property is a numerical property.
 
+When a numerical property is encountered, the function [`BH.Engine.Base.RoundToSignificantFigures()`](https://github.com/BHoM/BHoM_Engine/blob/main/BHoM_Engine/Query/RoundToSignificantFigures.cs) is applied to its value, which becomes approximated with the given `SignificantFigures`.
 
+Therefore, when Hashing, the property's approximate value will be recorded in the Hash. When Diffing, the property approximate value will be used for the comparison.
 
-, applied to all numerical properties. Defaults to double.MinValue: no rounding applied." +
-            "\nApplies rounding for numbers smaller than this." +
-            "\nYou can override on a per-property basis by using `PropertyNumericTolerances`." +
-            "\nIf conflicting values/multiple matches are found among the Configurations on numerical precision, the largest approximation among all (least precise number) is registered.
+> ### `RoundToSignificantFigures()` details
+>
+> The function [`BH.Engine.Base.RoundToSignificantFigures()`](https://github.com/BHoM/BHoM_Engine/blob/main/BHoM_Engine/Query/RoundWithTolerance.cs) will approximate the input value with the given Significant Figures. Some examples:
+>
+> | Input number | Input Significant Figures | Result (approximated number) |
+> |--------------|-----------------|------------------------------|
+> | 1050.67 | 1 | 1000 |
+> | 1050.67 | 2 | 1100 |
+> | 1050.67 | 3 | 1050 |
+> | 1050.67 | 4 | 1051 |
+> | 1050.67 | 5 | 1050.7 |
+> | 123456.123 | 7 | 123456.1 |
+> | 123456.123 | 1 | 100000 |
+> | 0.0000000000000000000123456789 | 5 | 1.2346E-20 |
+> | 0.0000000000000000000123456789 | 99 | 1.23456789E-20 |
 
+## PropertySignificantFigures
 
+This option applies the approximation with given Significant Figures to a specific property.
 
+In order to use it, you have to create and input in `PropertyNumericTolerance` one or more [`NamedSignificantFigures` objects](https://github.com/BHoM/BHoM/blob/afb17a5a206da0747f671bca286c368d37f498b2/BHoM/NamedSignificantFigures.cs#L27-L40), where you set:
+- the `Name` of the property you want to target; this supports `*` wildcard usage;
+- the `SignificantFigures ` that you want to consider when evaluating the given property.
 
+The approximation will work exactly as per the [`SignificantFigures`](#SignificantFigures) option, only it will target exclusively the properties with the name specified via the [`NamedSignificantFigures` objects](https://github.com/BHoM/BHoM/blob/afb17a5a206da0747f671bca286c368d37f498b2/BHoM/NamedSignificantFigures.cs#L27-L40).
 
-
-```cs
-[Description("Any corresponding namespace is ignored. E.g. `BH.oM.Structure`.")]
-public virtual List<string> NamespaceExceptions { get; set; } = new List<string>();
-
-[Description("Any corresponding type is ignored. E.g. `typeof(Guid)`.")]
-public virtual List<Type> TypeExceptions { get; set; } = new List<Type>();
-
-[Description("Keys of the BHoMObjects' CustomData dictionary that should be exclusively included. Adding keys to this List will exclude any key that is not in this List. I.e. for every object, if it has CustomData keys present in this List, we then exclude any other CustomData key found in it.")]
-public virtual List<string> CustomdataKeysToInclude { get; set; } = new List<string>() { };
-
-[Description("Keys of the BHoMObjects' CustomData dictionary that should be ignored.\nBy default it includes `RenderMesh`.")]
-public virtual List<string> CustomdataKeysExceptions { get; set; } = new List<string>() { "RenderMesh" };
-
-
-[Description("If any property is nested into the object over that level, it is ignored. Useful to limit the runtime." +
-	"Defaults to unlimited.")]
-public virtual int MaxNesting { get; set; } = int.MaxValue;
-
-[Description("Sets the maximum number of property differences to be determined before stopping. Useful to limit the runtime." +
-	"Defaults to unlimited.")]
-public virtual int MaxPropertyDifferences { get; set; } = int.MaxValue;
-
-[Description("Numeric tolerance for property values, applied to all numerical properties. Defaults to double.MinValue: no rounding applied." +
-	"\nApplies rounding for numbers smaller than this." +
-	"\nYou can override on a per-property basis by using `PropertyNumericTolerances`." +
-	"\nIf conflicting values/multiple matches are found among the Configurations on numerical precision, the largest approximation among all (least precise number) is registered.")]
-public virtual double NumericTolerance { get; set; } = double.MinValue;
-
-[Description("Number of significant figures allowed for numerical data." +
-	"\nDefaults to `int.MaxValue`: no approximation applied." +
-	"\nYou can override on a per-property basis by using `PropertySignificantDigits`." +
-	"\nIf conflicting values/multiple matches are found among the Configurations on numerical precision, the largest approximation among all (least precise number) is registered.")]
-public virtual int SignificantFigures { get; set; } = int.MaxValue;
-
-[Description("Tolerance used for individual properties. When computing Hash or the property Diffing, if the analysed property name is found in this collection, the corresponding tolerance is applied." +
-	"\nSupports * wildcard in the property name matching. E.g. `StartNode.Point.*, 2`." +
-	"\nIf a match is found, this take precedence over the global `NumericTolerance`." +
-	"\nIf conflicting values/multiple matches are found among the Configurations on numerical precision, the largest approximation among all (least precise number) is registered.")]
-public virtual HashSet<NamedNumericTolerance> PropertyNumericTolerances { get; set; } = new HashSet<NamedNumericTolerance>();
-
-[Description("Number of significant figures allowed for numerical data on a per-property base. " +
-	 "\nSupports * wildcard in the property name matching. E.g. `StartNode.Point.*, 2`." +
-	 "\nIf a match is found, this take precedence over the global `SignificantFigures`." +
-	 "\nIf conflicting values/multiple matches are found among the Configurations on numerical precision, the largest approximation among all (least precise number) is registered.")]
-public virtual HashSet<NamedSignificantFigures> PropertySignificantFigures { get; set; } = new HashSet<NamedSignificantFigures>();
-```
+The `Name` field supports wildcard usage. Some examples:
+- `BH.oM.Geometry.Vector`: applies the corresponding tolerance to all numerical properties of Vectors, i.e. X, Y, Z
+- `BH.oM.Structure.Elements.*.Position`: applies the corresponding tolerance to all numerical properties of properties named `Position` under any Structural Element, e.g. `Bar.Position.X`, `Bar.Position.Y`, `Bar.Position.Z` and at the same time also `Node.Position.X`, `Node.Position.Y,` `Node.Position.Z`.
