@@ -51,6 +51,7 @@ To explain why using the property Full Name is safer, consider the example where
 ### Sub-properties examples
 - Specifying `StartNode.Position`, would ignore any change in the [`Position` property of the start Node](https://github.com/BHoM/BHoM/blob/afb17a5a206da0747f671bca286c368d37f498b2/Structure_oM/Elements/Node.cs#L40), but [all the other properties of `StartNode`](https://github.com/BHoM/BHoM/blob/afb17a5a206da0747f671bca286c368d37f498b2/Structure_oM/Elements/Node.cs#L42-L46) would still be considered.
 - Specifying `StartNode.Position.X`, would ignore any change in the [`X` property of the start Node's Position property](https://github.com/BHoM/BHoM/blob/afb17a5a206da0747f671bca286c368d37f498b2/Geometry_oM/Vector/Point.cs#L37), but [all the other properties of `StartNode.Position`](https://github.com/BHoM/BHoM/blob/afb17a5a206da0747f671bca286c368d37f498b2/Geometry_oM/Vector/Point.cs#L39-L43) would still be considered.
+- Again, you can specify the Full Name even for sub-properties, like `BH.oM.Structure.Elements.Bar.StartNode.Position.X`, and as seen above, this is safer.
 
 
 ### Wildcard examples
