@@ -8,9 +8,9 @@ Typically, the two sets of objects are two versions of the same thing (of a pull
 The [Diffing_Engine](https://github.com/BHoM/BHoM_Engine/tree/main/Diffing_Engine) gives many ways to perform diffing on sets of objects. Let's see them.
 
 
-## IDiffing method
+# IDiffing method
 
-The most universal method for diffing is the [`BH.Engine.Diffing.Compute.Diffing()` method](https://github.com/BHoM/BHoM_Engine/blob/main/Diffing_Engine/Compute/IDiffing.cs), also called `IDiffing`. 
+The most universal method for diffing is the [`BH.Engine.Diffing.Compute.Diffing()` method](https://github.com/BHoM/BHoM_Engine/blob/main/Diffing_Engine/Compute/IDiffing.cs), also called `IDiffing`. Ideally, you should always use this Diffing method, although other alternatives exist for specific cases.
 
 This method can be found in any UI by simply looking for `diffing`:
 ![image](https://user-images.githubusercontent.com/6352844/146007504-68efd77b-2cf7-4448-95a8-cd43a0a0bab8.png)
@@ -22,7 +22,9 @@ The method takes three inputs:
 - `followingObjects`: objects belonging to a following version, a version that was created after the `pastObject`'s version.
 - `diffingConfig`: configurations for the diffing, where you can set your `ComparisonConfig` object, see below.
 
-### `DiffingConfig` and `ComparisonConfig`
+A `diff` object is returned as output, which we will describe in a section below.
+
+## `DiffingConfig` and `ComparisonConfig`
 
 The `DiffingConfig` object allows you to specify options for the Diffing comparison. 
 
@@ -32,6 +34,55 @@ The `DiffingConfig` object allows you to specify options for the Diffing compari
 - `EnablePropertyDiffing`: optional, defaults to `true`. If disabled, Diffing does not checks all the property-level differences, running much faster but potentially ignoring important changes.
 - `IncludedUnchangedObjects`: optional, defaults to `true`. When diffing large sets of objects, you may want to not include the objects that did not change in the diffing output, to save RAM.
 - `AllowDuplicateIds`: optional, defaults to `false`. The diffing generally uses identifiers to track "who is who" and decide which objects to compare; in such operations, duplicates should never be allowed, but there could be edge cases where it is useful to keep them.
+
+## The Diffing output: the `Diff` object
+
+The output of any Diffing method is an object of type [`Diff`](https://github.com/BHoM/BHoM/blob/5ec4a0ec34f95382f64530779aafda34252dbbfa/Diffing_oM/Diff.cs#L34-L57). The `diff` output can be _`Explode`d_ to reveal all the available outputs: 
+
+![image](https://user-images.githubusercontent.com/6352844/146033707-f4b7c1a1-063e-4c0e-8bcd-c415afd732e6.png)
+
+
+- `AddedObjects`: objects present in the second set that are not present in the first set.
+- `RemovedObjects`: objects not present in the second set that were present in the first set.
+- `ModifiedObjects `: objects that are recognised as present both in the first set and the second set, but that have some property that is different. The rules that were used to recognise modification are in the `DiffingConfig.ComparisonConfig`.
+- `UnchangedObjects`: objects that are recognised as the same in the first and second set.
+- `ModifiedObjectsDifferences`: all the differences found between the two input sets of objects.
+- `DiffingConfig`: the specific instance of `DiffingConfig` that was used to calculate this `Diff`. Useful in scenarios where a `Diff` is stored and later inspected.
+
+The `ModifiedObjectDifferences` output contains a List of  [`ObjectDifferences` objects](https://github.com/BHoM/BHoM/blob/5ec4a0ec34f95382f64530779aafda34252dbbfa/Diffing_oM/ObjectDifferences.cs#L34-L45), one for each modified object, that contains information about the modified objects. These can be further _`Explode`d_:
+
+![image](https://user-images.githubusercontent.com/6352844/146036787-2ecddb03-86bf-4a63-aad8-1b72c99a7e69.png)
+
+
+- `PastObject`: the object in the `pastObjs` set that was identified as modified (i.e., a different version of the same object was found in the `followingObjs` set).
+- `FollowingObject`: the object in the `followingObjs` set that was identified as modified (i.e., a different version of the same object was found in the `pastObjs` set).
+- `Differences`: all the differences found between the two versions of the modified object. This is a List of [`PropertyDifference` objects](https://github.com/BHoM/BHoM/blob/5ec4a0ec34f95382f64530779aafda34252dbbfa/Diffing_oM/PropertyDifference.cs#L34-L48), one for each difference found on the modified object.
+
+Finally, exploding the `Differences` object, we find:
+
+![image](https://user-images.githubusercontent.com/6352844/146034910-62c8bded-4024-4fc7-a2bc-0b960fd307b6.png)
+
+- `DisplayName`: name given to the difference found. This is generally the PropertyName (name of the property that changed), but it can also indicate other things. For example, if a `ComparisonInclusion()` extension method is defined for some of the input objects ([like it happens for Revit's `RevitParameter`s](https://github.com/BHoM/Revit_Toolkit/blob/a71d99fa93ab5fbad0c01ac14885e090c186ab91/Revit_Engine/Query/ComparisonInclusion.cs#L39-L77)), then the `DisplayName` may also contain some specific naming useful to identify the difference (in the case of `RevitParameter`, this is the name of the `RevitParameter` that changed in the modified object).  
+An example of a DisplayName could be `StartNode.Position.X` (given a modified object of type `BH.oM.Structure.Elements.Bar`).
+- `PastValue`: the modified value in the `PastObject`.
+- `FollowingValue`: the modified value in the `FollowingObject`.
+- `FullName`: this is the modified property **Full Name**. An object difference can always be linked to a precise object property that is different; this is given in the Full Name form, which includes the namespace. An example of this could be `BH.oM.Structure.Elements.Bar.StartNode.Position.X`. Note that this FullName can be significantly different from `DisplayName` (as happens for `RevitParameter`s, where the Full Name will be something like e.g. `BH.oM.Adapters.Revit.Parameters[3].RevitParameter.Value`).
+
+# Other Diffing methods
+
+In addition to the main Diffing method `IDiffing()`, there are several other methods that can be used to perform Diffing. These are a bit more advanced and should be used only for specific cases.
+
+## DiffWithCustomIds
+
+## DiffWithFragmentId
+
+## DiffWithCustomDataKeyId
+
+## DiffOneByOne
+
+## DiffWithHash
+
+## DiffRevisions
 
 
 
