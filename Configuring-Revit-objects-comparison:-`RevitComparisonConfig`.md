@@ -35,3 +35,6 @@ This works similarly to the [`PropertyNumericTolerance` option](https://github.c
 ## `ParameterSignificantFigures`
 
 This works similarly to the [`PropertySignificantFigures` option](https://github.com/BHoM/documentation/wiki/Configuring-objects-comparison:-%60ComparisonConfig%60#propertysignificantfigures), but it applies to Revit Parameters only. See that wiki section for more details on how to use it.
+
+
+For a description of all remaining options, see https://github.com/BHoM/documentation/wiki/Configuring-objects-comparison:-%60ComparisonConfig%60.
