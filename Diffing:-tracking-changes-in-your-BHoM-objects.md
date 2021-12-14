@@ -62,7 +62,7 @@ Finally, exploding the `Differences` object, we find:
 
 ![image](https://user-images.githubusercontent.com/6352844/146034910-62c8bded-4024-4fc7-a2bc-0b960fd307b6.png)
 
-- `DisplayName`: name given to the difference found. This is generally the PropertyName (name of the property that changed), but it can also indicate other things. For example, if a `ComparisonInclusion()` extension method is defined for some of the input objects ([like it happens for Revit's `RevitParameter`s](https://github.com/BHoM/Revit_Toolkit/blob/a71d99fa93ab5fbad0c01ac14885e090c186ab91/Revit_Engine/Query/ComparisonInclusion.cs#L39-L77)), then the `DisplayName` may also contain some specific naming useful to identify the difference (in the case of `RevitParameter`, this is the name of the `RevitParameter` that changed in the modified object).  
+- `DisplayName`: name given to the difference found. This is generally the PropertyName (name of the property that changed), but it can also indicate other things. For example, if a `ComparisonInclusion()` extension method is defined for some of the input objects ([like it happens for Revit's `RevitParameter`s](https://github.com/BHoM/Revit_Toolkit/blob/a71d99fa93ab5fbad0c01ac14885e090c186ab91/Revit_Engine/Query/ComparisonInclusion.cs#L39-L77)), then the `DisplayName` may also contain some specific naming useful to identify the difference (in the case of `RevitParameter`, this is the name of the RevitParameter that changed in the modified object).  
 An example of a DisplayName could be `StartNode.Position.X` (given a modified object of type `BH.oM.Structure.Elements.Bar`).
 - `PastValue`: the modified value in the `PastObject`.
 - `FollowingValue`: the modified value in the `FollowingObject`.
