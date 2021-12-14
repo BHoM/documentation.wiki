@@ -1,4 +1,4 @@
-As seen in the Diffing and the [`Hash()`](https://github.com/BHoM/documentation/wiki/Hash:-an-object's-identity) wiki pages, the real power of object comparison is given by the options that you have when performing it. For this reason, we expose options to customise these operations via the `ComparisonConfig` object. 
+As seen in the Diffing and the [Hash](https://github.com/BHoM/documentation/wiki/Hash:-an-object's-identity) wiki pages, the real power of object comparison is given by the options that you have when performing it. For this reason, we expose options to customise these operations via the `ComparisonConfig` object. 
 
 Here is an example of the ComparisonConfig object seen from Grasshopper:
 
