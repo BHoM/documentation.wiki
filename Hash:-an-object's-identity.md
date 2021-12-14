@@ -14,14 +14,22 @@ The Hash for objects can be used in many different kinds of _comparisons_. Examp
 BHoM exposes a `Hash()` method to calculate the Hash for any BHoM object (any object implementing the `IObject` interface).
 
 
-This method is defined in the base BHoM_Engine:  
-[`BH.Engine.Base.Query.Hash(this IObject iObj, BaseComparisonConfig comparisonConfig = null)`](https://github.com/BHoM/BHoM_Engine/blob/6cf19b04a34803fcdc904bdfaaab3245f5869514/BHoM_Engine/Query/Hash.cs#L47-L52)
+This method is defined in the base BHoM_Engine: [`BH.Engine.Base.Query.Hash()`](https://github.com/BHoM/BHoM_Engine/blob/6cf19b04a34803fcdc904bdfaaab3245f5869514/BHoM_Engine/Query/Hash.cs#L47-L52). Here is an example of how the method can be used in Grasshopper:
 
-This method's most important parameters are:
+![image](https://user-images.githubusercontent.com/6352844/145988611-bd7df512-48d8-4aa5-99a1-830f51991a40.png)
+
+The method returns a `string`, a textual Hash code that uniquely represents the input object.
+
+This method's most parameters are:
 - the `IObject` you want to get the Hash for;
-- `comparisonConfig` configurations on how the Hash is calculated.
+- `comparisonConfig` configurations on how the Hash is calculated (see the dedicated section);
+- `hashFromFragment`: if instead of computing the Hash of the object, you want to retrieve a Hash that was previously stored in the object's Fragments.  
+  In order to set the HashFragment on a BHoMObject's Fragment, you can use the [`SetHashFrament()` method](https://github.com/BHoM/BHoM_Engine/blob/main/BHoM_Engine/Modify/SetHashFragment.cs): ![image](https://user-images.githubusercontent.com/6352844/145989383-600d33fe-fefa-4e13-b8e8-22c3d2c54d2a.png)
 
-## Hash configurations
+
+
+
+## Hash `ComparisonConfig`: options to compute the Hash
 
 The real potential of the Hash algorithm is given by its customisation options, which we call [`ComparisonConfig`](https://github.com/BHoM/documentation/wiki/Configuring-objects-comparison%3A-%60ComparisonConfig%60) (comparison configurations).
 
