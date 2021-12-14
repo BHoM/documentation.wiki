@@ -183,6 +183,8 @@ When a numerical property is encountered, the function [`BH.Engine.Base.RoundWit
 
 Therefore, when Hashing, the property's approximate value will be recorded in the Hash. When Diffing, the property approximate value will be used for the comparison.
 
+If both `NumericTolerance` and `SignificantFigures` are provided in the ComparisonConfig, both approximations are executed, and the largest approximation among all (the least precise number) is registered.
+
 
 > ### `RoundWithTolerance()` details
 > 
@@ -224,6 +226,8 @@ For example, a [`Bar`'s](https://github.com/BHoM/BHoM/blob/afb17a5a206da0747f671
 When a numerical property is encountered, the function [`BH.Engine.Base.RoundToSignificantFigures()`](https://github.com/BHoM/BHoM_Engine/blob/main/BHoM_Engine/Query/RoundToSignificantFigures.cs) is applied to its value, which becomes approximated with the given `SignificantFigures`.
 
 Therefore, when Hashing, the property's approximate value will be recorded in the Hash. When Diffing, the property approximate value will be used for the comparison.
+
+If both `SignificantFigures` and `NumericTolerance` are provided in the ComparisonConfig, both approximations are executed, and the largest approximation among all (the least precise number) is registered.
 
 > ### `RoundToSignificantFigures()` details
 >
