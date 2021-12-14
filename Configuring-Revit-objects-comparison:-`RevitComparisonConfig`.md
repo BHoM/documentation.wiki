@@ -16,3 +16,26 @@ Notice how most options are already covered by the [`ComparisonConfig` object](h
 
 Let's see the `RevitComparisonConfig` options in detail.  
 
+## `ParametersExceptions`
+
+Allows to specify Revit Parameter names that should not be considered while Diffing or computing an object's Hash.
+
+This supports `*` wildcard matching.
+
+## `ParametersToConsider`
+
+The `ParametersToConsider` input allows you to add parameter names that should be considered while Diffing or computing an object's Hash.
+
+If you add a parameter name in this field, only the value held in that parameter will be considered.
+
+If the parameter name that you specified is not found on the object, then no parameter will be considered for that object.
+
+This input supports `*` wildcard matching.
+
+## `ParameterNumericTolerance`
+
+This works similarly to the [`PropertyNumericTolerance` option](https://github.com/BHoM/documentation/wiki/Configuring-objects-comparison:-%60ComparisonConfig%60#propertynumerictolerance), but it applies to Revit Parameters only. See that wiki section for more details on how to use it.
+
+## `ParameterSignificantFigures`
+
+This works similarly to the [`PropertySignificantFigures` option](https://github.com/BHoM/documentation/wiki/Configuring-objects-comparison:-%60ComparisonConfig%60#propertysignificantfigures), but it applies to Revit Parameters only. See that wiki section for more details on how to use it.
