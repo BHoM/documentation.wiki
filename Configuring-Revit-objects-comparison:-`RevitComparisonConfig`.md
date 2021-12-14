@@ -2,8 +2,10 @@ As we've seen in the Diffing and [Hash](https://github.com/BHoM/documentation/wi
 
 In addition to the basic `ComparisonConfig` that we can use with any object, we also have a Revit-specific [`RevitComparisonConfig` object](https://github.com/BHoM/Revit_Toolkit/blob/ffe1406c8abac574ac5bfcbf25609da1e5db049a/Revit_oM/Config/RevitComparisonConfig.cs#L32-L59) that expands the available options.
 
-Below is an example of how the `RevitComparisonConfig` looks in Grasshopper. Notice how most options are already covered by the [`ComparisonConfig` object](https://github.com/BHoM/documentation/wiki/Configuring-objects-comparison:-%60ComparisonConfig%60) base wiki.
+Below is an example of how the `RevitComparisonConfig` looks in Grasshopper.
 ![image](https://user-images.githubusercontent.com/6352844/145990764-8e8ae057-e81c-4489-b644-2e2e6e583a52.png)
+
+Notice how most options are already covered by the [`ComparisonConfig` object](https://github.com/BHoM/documentation/wiki/Configuring-objects-comparison:-%60ComparisonConfig%60) base wiki. The new Revit-specific options are the first 4.
 
 
 > ### Note for developers: Toolkit-specific `ComparisonConfig` objects
