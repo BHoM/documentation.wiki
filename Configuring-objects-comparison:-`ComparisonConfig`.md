@@ -209,6 +209,9 @@ In order to use it, you have to create and input in `PropertyNumericTolerance` o
 
 The approximation will work exactly as per the [`NumericTolerance`](#NumericTolerance) option, only it will target exclusively the properties with the name specified via the [`NamedNumericTolerance` objects](https://github.com/BHoM/BHoM/blob/afb17a5a206da0747f671bca286c368d37f498b2/BHoM/NamedNumericTolerance.cs#L27-L40).
 
+If a match is found, this takes precedence over the `NumericTolerance` option.  
+If conflicting values/multiple matches are found among the `ComparisonConfig`'s numerical precision options, the largest approximation among all (least precise number) is registered.
+
 The `Name` field supports wildcard usage. Some examples:
 - `BH.oM.Geometry.Vector`: applies the corresponding tolerance to all numerical properties of Vectors, i.e. X, Y, Z
 - `BH.oM.Structure.Elements.*.Position`: applies the corresponding tolerance to all numerical properties of properties named `Position` under any Structural Element, e.g. `Bar.Position.X`, `Bar.Position.Y`, `Bar.Position.Z` and at the same time also `Node.Position.X`, `Node.Position.Y,` `Node.Position.Z`.
@@ -247,6 +250,9 @@ In order to use it, you have to create and input in `PropertyNumericTolerance` o
 - the `SignificantFigures ` that you want to consider when evaluating the given property.
 
 The approximation will work exactly as per the [`SignificantFigures`](#SignificantFigures) option, only it will target exclusively the properties with the name specified via the [`NamedSignificantFigures` objects](https://github.com/BHoM/BHoM/blob/afb17a5a206da0747f671bca286c368d37f498b2/BHoM/NamedSignificantFigures.cs#L27-L40).
+
+If a match is found, this takes precedence over the `SignificantFigures` option.  
+If conflicting values/multiple matches are found among the `ComparisonConfig`'s numerical precision options, the largest approximation among all (least precise number) is registered.
 
 The `Name` field supports wildcard usage. Some examples:
 - `BH.oM.Geometry.Vector`: applies the corresponding tolerance to all numerical properties of Vectors, i.e. X, Y, Z
