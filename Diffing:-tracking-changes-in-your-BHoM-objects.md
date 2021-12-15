@@ -22,7 +22,7 @@ The method takes three inputs:
 - `followingObjects`: objects belonging to a following version, a version that was created after the `pastObject`'s version.
 - `diffingConfig`: configurations for the diffing, where you can set your `ComparisonConfig` object, see below.
 
-The IDiffing method takes the input objects and, as a first thing, tries to find an **identifier** stored on each object that can be used to match objects, deciding which to compare to which. The identifier looked for is of type `IPersistentAdapterId` and is searched in the object's Fragments; this is typically stored on objects when they are Pulled from an Adapter. This means that the IDiffing works best with objects pulled from a BHoM Adapter that stores the object Id on the object (most of them do).
+The IDiffing, like all diffing methods, relies on an **identifier** assigned to each object, which can be used to match objects, so it knows which to compare to which even across multiple versions of the objects. The identifer is generally a unique number assigned to each object, and this number is assumed to remain always the same even if the object is modified. The identifier looked for is of type `IPersistentAdapterId`, searched in the object's Fragments; this is typically stored on objects when they are Pulled from an Adapter. This means that the IDiffing works best with objects pulled from a BHoM Adapter that stores the object Id on the object (most of them do).
 
 In case no Identifier can be found on the objects, the IDiffing attempts other diffing methods on the objects; this is explained in more detail in the diffing guide for developers.
 
@@ -75,6 +75,12 @@ An example of a DisplayName could be `StartNode.Position.X` (given a modified ob
 # Other Diffing methods
 
 In addition to the main Diffing method `IDiffing()`, there are several other methods that can be used to perform Diffing. These are a bit more advanced and should be used only for specific cases. All diffing methods can be found in the [Compute folder of Diffing_Engine](https://github.com/BHoM/BHoM_Engine/tree/main/Diffing_Engine/Compute).
+
+Most diffing methods are simply relying on an ID that is associated to the input objects.
+Once a match is found, the two matched objects (one from the `pastObjects` set and one from the `followingObjects` set) are sent to the `ObjectDifferences()` method, as illustrated by the following diagram:
+
+![Diffing methods](https://user-images.githubusercontent.com/6352844/146188816-5b413ef0-f005-458d-ae80-6657857ebf6f.png)
+
 
 ## DiffWithCustomIds
 
