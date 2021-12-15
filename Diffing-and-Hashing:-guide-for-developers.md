@@ -60,7 +60,7 @@ The loop to iterate over the differences found by Kellerman is also useful to fu
 # Customising the Diffing output: `ComparisonInclusion()` extension method
 
 In order to customise our diffing output, we want to customise how the `ObjectDifferences()` method determines the differences between objects.
-This is done through a specific `ComparisonInclusion()` extension method that is [invoked when we loop through the differences](https://github.com/BHoM/BHoM_Engine/blob/82c1276ecb10d3d773a6a8e28643787f742e6a43/Diffing_Engine/Query/ObjectDifferences.cs#L118-L136) found by the Kellerman library. 
+This is done through a specific `ComparisonInclusion()` extension method that is [invoked when we loop through the differences](https://github.com/BHoM/BHoM_Engine/blob/82c1276ecb10d3d773a6a8e28643787f742e6a43/Diffing_Engine/Query/ObjectDifferences.cs#L118-L136) found by the Kellerman library. This is essentially an application of the [_Extension Method discovery pattern_](https://github.com/BHoM/BHoM_Engine/blob/b7b03a0785fc21a7dea21680925a4f94c760ef77/Reflection_Engine/Compute/TryRunExtensionMethod.cs) that is often leveraged in many BHoM methods.
 
 You can implement a `ObjectDifferences()` method in your Toolkit to customise how the difference between two specific objects is to be considered by the diffing. This method must have the following inputs, in this order:
 - a fist object input (which will be the object coming from the `pastObjs` set);
@@ -92,7 +92,7 @@ Note that this method supports Toolkit-specific `ComparisonConfig` objects, like
 
 # Customising the Hash: `HashString()` extension method
 
-If you want a specific object to be Hashed in a particular way, you can implement a `HashString()` extension method for that object in your Toolkit. The `HashString()` method will get invoked [when computing the Hash()](https://github.com/BHoM/BHoM_Engine/blob/82c1276ecb10d3d773a6a8e28643787f742e6a43/BHoM_Engine/Query/Hash.cs#L217-L221).
+If you want a specific object to be Hashed in a particular way, you can implement a `HashString()` extension method for that object in your Toolkit. The `HashString()` method will get invoked [when computing the Hash()](https://github.com/BHoM/BHoM_Engine/blob/82c1276ecb10d3d773a6a8e28643787f742e6a43/BHoM_Engine/Query/Hash.cs#L217-L221). This is essentially an application of the [_Extension Method discovery pattern_](https://github.com/BHoM/BHoM_Engine/blob/b7b03a0785fc21a7dea21680925a4f94c760ef77/Reflection_Engine/Compute/TryRunExtensionMethod.cs) that is often leveraged in many BHoM methods.
 
 This method must have the following inputs, in this order:
 - An object input, which will be the object for which we are calculating the Hash.
