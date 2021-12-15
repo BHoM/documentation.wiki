@@ -108,9 +108,11 @@ If matched objects are equal, they are "unchanged", otherwise, they are "modifie
 
 ## DiffWithHash
 
-Simply computes the hash of every object for both lists. 
+The `DiffWithHash()` method simply does a Venn Diagram of the input objects lists:
 
-If objects with the same hash are found, those are "unchanged", otherwise they are "added" or "removed" depending if they are exclusive to the following/past list.
+![image](https://user-images.githubusercontent.com/6352844/146240551-33b43deb-6ac2-4c48-aef6-07bd172c25d2.png)
+
+The Venn Diagram is computed by means of a [`HashComparer`](https://github.com/BHoM/BHoM_Engine/blob/6cf19b04a34803fcdc904bdfaaab3245f5869514/BHoM_Engine/Objects/EqualityComparers/HashComparer.cs#L39), which simply means that the Hash of all input objects gets computed; then, if objects with the same hash are found, those are "unchanged", otherwise they are "added" or "removed" depending if they are exclusive to the following/past input list.
 
 ## DiffRevisions
 
