@@ -94,7 +94,15 @@ Note that this method supports Toolkit-specific `ComparisonConfig` objects, like
 
 If you want a specific object to be Hashed in a particular way, you can implement a `HashString()` method for that object in your Toolkit.
 
-Here is an example [for Revit's `RevitParameter` object](https://github.com/BHoM/Revit_Toolkit/blob/main/Revit_Engine/Query/HashString.cs). The `HashString()` method will get invoked [when computing the Hash()](https://github.com/BHoM/BHoM_Engine/blob/82c1276ecb10d3d773a6a8e28643787f742e6a43/BHoM_Engine/Query/Hash.cs#L217-L221).
+This method must have the following inputs, in this order:
+- An object input, which will be the object for which we are calculating the Hash.
+- A `string` input, which will indicated the FullName of the property being analysed by the Hash() method (for example when the input object is a property of another object; this can be useful in certain cases, and if not useful can simply be ignored).
+- A `BaseComparisonConfig` input, which can be used to  will be passed in by the `Hash()` method.
+
+Here is an example [for Revit's `RevitParameter` object](https://github.com/BHoM/Revit_Toolkit/blob/main/Revit_Engine/Query/HashString.cs):
+
+
+ The `HashString()` method will get invoked [when computing the Hash()](https://github.com/BHoM/BHoM_Engine/blob/82c1276ecb10d3d773a6a8e28643787f742e6a43/BHoM_Engine/Query/Hash.cs#L217-L221).
 
 # Toolkit-specific `ComparisonConfig` options
 
