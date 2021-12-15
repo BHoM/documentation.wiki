@@ -88,7 +88,7 @@ public static ComparisonInclusion ComparisonInclusion(this RevitParameter parame
 }
 ```
 
-Note that this method supports Toolkit-specific `ComparisonConfig` objects. See its dedicated section for more details.
+Note that this method supports Toolkit-specific `ComparisonConfig` objects. See [its dedicated section](https://github.com/BHoM/documentation/wiki/Diffing-and-Hashing:-guide-for-developers#toolkit-specific-comparisonconfig-options) for more details.
 
 # Toolkit-specific `ComparisonConfig` options.
 
