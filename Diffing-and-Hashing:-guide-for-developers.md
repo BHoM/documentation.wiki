@@ -39,7 +39,7 @@ In addition to the main Diffing method `IDiffing()`, there are several other met
 
 Most diffing methods are simply relying on an ID that is associated to the input objects, or a similar way to determine which object should be compared to which. Once a match is found, the two matched objects (one from the `pastObjects` set and one from the `followingObjects` set) are sent to the `ObjectDifferences()` method, as illustrated by the following diagram.  
 
-This diagram also illustrates that only the `DiffWithHash()` diffing method does not rely on the `ObjectDifferences()` method. That method is rather simple and limited, in that it cannot identify Modified objects but only new/old ones, and it is described [here](https://github.com/BHoM/documentation/wiki/Diffing:-tracking-changes-in-your-BHoM-objects#other-diffing-methods).
+This diagram also illustrates that only the `DiffWithHash()` method does not rely on the `ObjectDifferences()` method. The `DiffWithHash()` is a rather simple and limited method, in that it cannot identify Modified objects but only new/old ones, and it is described [here](https://github.com/BHoM/documentation/wiki/Diffing:-tracking-changes-in-your-BHoM-objects#other-diffing-methods).
 
 ![Diffing methods-simplified](https://user-images.githubusercontent.com/6352844/146228227-b826c68b-6b4f-4be5-b41f-3b09b7e9653b.png)
 
