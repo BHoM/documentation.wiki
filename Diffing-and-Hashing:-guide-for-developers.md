@@ -57,6 +57,43 @@ The general compatibility strategy is:
 
 The loop to iterate over the differences found by Kellerman is also useful to further customise the output, as shown by the following section.
 
-###
+### Customising the Diffing output: `ComparisonInclusion()` extension method
 
-In order to customise our output, This means that we iterate over the differences found by Kellerman, and this allows us also to customise the output by invoking more methods following our [_Extension Method discovery pattern_](https://github.com/BHoM/BHoM_Engine/blob/b7b03a0785fc21a7dea21680925a4f94c760ef77/Reflection_Engine/Compute/TryRunExtensionMethod.cs). The `ObjectDifferences()` method in fact also tries to invoke a `ComparisonInclusion()` method, which 
+In order to customise our diffing output, we want to customise how the `ObjectDifferences()` method determines the differences between objects.
+This is done through a specific `ComparisonInclusion()` extension method that is [invoked when we loop through the differences](https://github.com/BHoM/BHoM_Engine/blob/82c1276ecb10d3d773a6a8e28643787f742e6a43/Diffing_Engine/Query/ObjectDifferences.cs#L118-L136) found by the Kellerman library. 
+
+You can implement a `ObjectDifferences()` method in your Toolkit to customise how the difference between two specific objects is to be considered by the diffing. This method must have the following inputs, in this order:
+- a fist object input (which will be the object coming from the `pastObjs` set);
+- a second object input, of the same type as the first object (which will be the object coming from the `followingObjs` set);
+- a `string` input, which will contain the Full Name of the property difference found by the `ObjectDifferences()` method;
+- a `BaseComparisonConfig` input, which will be passed in by the `ObjectDifferences()` method.
+
+The method must return a `ComparisonInclusion` object, which will contain information on whether the difference should be included or not, and how to display it.
+
+Here is an example of [`ObjectDifferences()` for RevitParameters](https://github.com/BHoM/Revit_Toolkit/blob/a71d99fa93ab5fbad0c01ac14885e090c186ab91/Revit_Engine/Query/ComparisonInclusion.cs#L39-L44):
+```cs
+public static ComparisonInclusion ComparisonInclusion(this RevitParameter parameter1, RevitParameter parameter2, string propertyFullName, BaseComparisonConfig comparisonConfig)
+{
+    // Initialise the result.   
+    ComparisonInclusion result = new ComparisonInclusion();
+    
+    // Differences in any property of RevitParameters will be displayed like this.
+    result.DisplayName = parameter1.Name + " (RevitParameter)"; 
+
+    // Check if we have a RevitComparisonConfig input.
+    RevitComparisonConfig rcc = comparisonConfig as RevitComparisonConfig;
+
+    // Other logic
+    ...
+}
+```
+
+Note that this method supports Toolkit-specific `ComparisonConfig` objects. See its dedicated section for more details.
+
+# Toolkit-specific `ComparisonConfig` options.
+
+There are cases where you may want to define more options in addition to the ones that can be found in the `BaseComparisonConfig` class.
+you can then just create your own Toolkit's `ComparisonConfig` object that extends the `BaseComparisonConfig` class with more options.
+
+
+
