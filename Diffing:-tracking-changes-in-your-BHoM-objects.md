@@ -76,12 +76,6 @@ An example of a DisplayName could be `StartNode.Position.X` (given a modified ob
 
 In addition to the main Diffing method `IDiffing()`, there are several other methods that can be used to perform Diffing. These are a bit more advanced and should be used only for specific cases. All diffing methods can be found in the [Compute folder of Diffing_Engine](https://github.com/BHoM/BHoM_Engine/tree/main/Diffing_Engine/Compute).
 
-Most diffing methods are simply relying on an ID that is associated to the input objects.
-Once a match is found, the two matched objects (one from the `pastObjects` set and one from the `followingObjects` set) are sent to the `ObjectDifferences()` method, as illustrated by the following diagram:
-
-![Diffing methods](https://user-images.githubusercontent.com/6352844/146189447-d9b78107-a7a7-4472-aa00-f6ed1e09422d.png)
-
-
 
 ## DiffWithCustomIds
 
