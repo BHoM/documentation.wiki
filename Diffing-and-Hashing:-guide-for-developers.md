@@ -1,5 +1,18 @@
 This page gives a more in-depth technical explanation about some diffing methods, and also serves as a guide for developers to build functionality on top of existing diffing code.
 
+### Contents
+
+* [Developing Toolkit-specific diffing methods](#developing-toolkit-specific-diffing-methods)
+* [IDiffing() method: internal workings](#idiffing-method-internal-workings)
+	* [Invoking of the Toolkit-specific diffing methods](#invoking-of-the-toolkit-specific-diffing-methods)
+	* [What happens for objects that do not have a Toolkit-specific diffing method](#what-happens-for-objects-that-do-not-have-a-toolkit-specific-diffing-method)
+* [Other Diffing methods inner workings](#other-diffing-methods-inner-workings)
+	* [ObjectDifferences() method inner workings](#objectdifferences-method-inner-workings)
+		* [Mapping our ComparisonConfig to Kellerman library](#mapping-our-comparisonconfig-to-kellerman-library)
+* [Customising the Diffing output: ComparisonInclusion() extension method](#customising-the-diffing-output-comparisoninclusion-extension-method)
+* [Customising the Hash: HashString() extension method](#customising-the-hash-hashstring-extension-method)
+* [Toolkit-specific ComparisonConfig options](#toolkit-specific-comparisonconfig-options)
+
 # Developing _Toolkit-specific diffing methods_
 
 The [`IDiffing()` method](https://github.com/BHoM/documentation/wiki/Diffing:-tracking-changes-in-your-BHoM-objects#idiffing-method) is designed to be a "universal" entry point for users wanting to diff their objects; for this reason, it has an automated mechanism to call any _Toolkit-specific diffing method_ that can is compatible with the input objects. This work similarly to the [_Extension Method discovery pattern_](https://github.com/BHoM/BHoM_Engine/blob/b7b03a0785fc21a7dea21680925a4f94c760ef77/Reflection_Engine/Compute/TryRunExtensionMethod.cs) that is often leveraged in many BHoM methods.
