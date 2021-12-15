@@ -1,4 +1,5 @@
-This page gives a more in-depth technical explanation about some diffing methods, and also serves as a guide for developers to build functionality on top of existing diffing code.
+This page gives a more in-depth technical explanation about some diffing methods, and also serves as a guide for developers to build functionality on top of existing diffing code.  
+See the [Diffing](https://github.com/BHoM/documentation/wiki/Diffing:-tracking-changes-in-your-BHoM-objects) and the [Hash](https://github.com/BHoM/documentation/wiki/Hash:-an-object's-identity) wiki pages for a more quick-start guide.
 
 ### Contents
 
