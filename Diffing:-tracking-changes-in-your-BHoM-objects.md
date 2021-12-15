@@ -88,16 +88,29 @@ Both method then call the `DiffWithCustomIds()` to perform the comparison with t
 
 ## `DiffWithCustomIds()`
 
+The [`DiffWithCustomIds()` method](https://github.com/BHoM/BHoM_Engine/blob/82c1276ecb10d3d773a6a8e28643787f742e6a43/Diffing_Engine/Compute/DiffWithCustomIds.cs#L52) allows you to provide:
+- Two input objects sets that you want to compare, `pastObjs` and `followingObjs`;
+- Two input identifiers sets, `pastObjsIds` and `followingObjsIds`, with the Ids associated to the `pastObjs` and `followingObjs`.
+
+You can specify some `null` Ids in the `pastObjsIds` and `followingObjsIds`; however these two lists must have the same number of elements as `pastObjs` and `followingObjs`, respectively.
+
 The IDs are then used to match the objects from the `pastObjs` set to objects in the `followingObjs` set, to decide who should be compared to who:
 - If an object in the `pastObjs` does not have a corresponding object in the `followingObjs` set, it means that it has been deleted in the following version, so it is identified as "Removed" (old).
 - If an object in the `followingObjs` does not have a corresponding object in the `pastObjs` set, it means that it has been deleted in the past version, so it is identified as "Added" (new).
-- If an object in the `pastObjs` matches by ID an object in the `followingObjs`, then it is identified as "Modified" (it changed between the two versions).
+- If an object in the `pastObjs` matches by ID an object in the `followingObjs`, then it is identified as "Modified" (it changed between the two versions). This means that the two objects will be compared and all their differences will be found. This is done by invoking the `ObjectDifferences()` method, that is [explained in detail here](https://github.com/BHoM/documentation/wiki/Diffing-and-Hashing:-guide-for-developers#objectdifferences-method-inner-workings).
 
-If an identifier is found, then 
 
 ## DiffOneByOne
 
+Assumes input lists have the objects in the same order and compares each object one-by-one. 
+
+If matched objects are equal, they are "unchanged", otherwise, they are "modified" and their property difference is returned.
+
 ## DiffWithHash
+
+Simply computes the hash of every object for both lists. 
+
+If objects with the same hash are found, those are "unchanged", otherwise they are "added" or "removed" depending if they are exclusive to the following/past list.
 
 ## DiffRevisions
 
