@@ -77,17 +77,35 @@ An example of a DisplayName could be `StartNode.Position.X` (given a modified ob
 In addition to the main Diffing method `IDiffing()`, there are several other methods that can be used to perform Diffing. These are a bit more advanced and should be used only for specific cases. All diffing methods can be found in the [Compute folder of Diffing_Engine](https://github.com/BHoM/BHoM_Engine/tree/main/Diffing_Engine/Compute).
 
 
-## DiffWithCustomIds
+## `DiffWithFragmentId()` and `DiffWithCustomDataKeyId()`
 
-## DiffWithFragmentId
+These two methods are "ID-based" diffing methods. They simply retrieve an Identifier associated to the input objects, and use it to match objects from the `pastObjs` set to objects in the `followingObjs` set, deciding who should be compared to who.
 
-## DiffWithCustomDataKeyId
+- The [`DiffWithFragmentId()`](https://github.com/BHoM/BHoM_Engine/blob/82c1276ecb10d3d773a6a8e28643787f742e6a43/Diffing_Engine/Compute/DiffWithFragmentId.cs#L52) retrieves object identifiers from the objects' Fragments. You can specify which Fragment you want to get the ID from, and which property of the fragment is the ID. 
+- The `DiffWithCustomDataKeyId(https://github.com/BHoM/BHoM_Engine/blob/82c1276ecb10d3d773a6a8e28643787f742e6a43/Diffing_Engine/Compute/DiffWithCustomDataKeyId.cs#L53)` retrieves object identifiers from the objects' CustomData dictionary. You can specify which dictionary Key you want to get the ID from.
+
+Both method then call the `DiffWithCustomIds()` to perform the comparison with the extracted Ids. See the section below.
+
+## `DiffWithCustomIds()`
+
+The IDs are then used to match the objects from the `pastObjs` set to objects in the `followingObjs` set, to decide who should be compared to who:
+- If an object in the `pastObjs` does not have a corresponding object in the `followingObjs` set, it means that it has been deleted in the following version, so it is identified as "Removed" (old).
+- If an object in the `followingObjs` does not have a corresponding object in the `pastObjs` set, it means that it has been deleted in the past version, so it is identified as "Added" (new).
+- If an object in the `pastObjs` matches by ID an object in the `followingObjs`, then it is identified as "Modified" (it changed between the two versions).
+
+If an identifier is found, then 
 
 ## DiffOneByOne
 
 ## DiffWithHash
 
 ## DiffRevisions
+
+This method was designed for the [AECDeltas workflow](https://github.com/aecdeltas/aec-deltas-spec) and is currently not widely used. 
+
+It essentially expects the input objects to be wrapped into a [`Revision` object](https://github.com/BHoM/BHoM/blob/5ec4a0ec34f95382f64530779aafda34252dbbfa/Diffing_oM/Revision.cs#L34-L62), which is useful to attach additional Versioning properties to them. 
+The Revisions can then be provided as an input to `DiffRevisions()`, and the logic works very similarly to the other diffing methods seen above.
+
 
 
 
