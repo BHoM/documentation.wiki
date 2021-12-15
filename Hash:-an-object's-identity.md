@@ -36,3 +36,12 @@ The real potential of the Hash algorithm is given by its customisation options, 
 For example, you may want to configure the Hash algorithm so it only considers numerical properties that changed within a certain tolerance. This way, you can determine if an object changed by looking at changes in the Hash, and you will be alerted only if the change was a numerical change greater than the given tolerance.
 
 For this reasons, we expose many configurations in a `ComparisonConfig` object. See its [dedicated Wiki page](https://github.com/BHoM/documentation/wiki/Configuring-objects-comparison%3A-%60ComparisonConfig%60) for details on it.
+
+
+> ## Note for developers: customising an object's Hash
+>
+> If you want a specific object to be Hashed in a particular way, you can implement a specific `HashString()` method for that object in your Toolkit.
+> 
+> Here is an example [for Revit's `RevitParameter` object](https://github.com/BHoM/Revit_Toolkit/blob/main/Revit_Engine/Query/HashString.cs). The `HashString()` method will get invoked [hen computing the Hash(). 
+>
+> More info in the [Diffing and Hash: guide for developers](https://github.com/BHoM/documentation/wiki/Diffing-and-Hashing:-guide-for-developers#customising-the-hash-output-hashstring-extension-method) wiki page.
