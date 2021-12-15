@@ -37,8 +37,8 @@ If the previous step does not find any `Toolkit-specific diffing method` compati
 
 In addition to the main Diffing method `IDiffing()`, there are several other methods that can be used to perform Diffing. These are a bit more advanced and should be used only for specific cases. All diffing methods can be found in the [Compute folder of Diffing_Engine](https://github.com/BHoM/BHoM_Engine/tree/main/Diffing_Engine/Compute).
 
-Most diffing methods are simply relying on an ID that is associated to the input objects, or a similar way to determine which object should be compared to which.  
-Once a match is found, the two matched objects (one from the `pastObjects` set and one from the `followingObjects` set) are sent to the `ObjectDifferences()` method, as illustrated by the following diagram:
+Most diffing methods are simply relying on an ID that is associated to the input objects, or a similar way to determine which object should be compared to which. Once a match is found, the two matched objects (one from the `pastObjects` set and one from the `followingObjects` set) are sent to the `ObjectDifferences()` method, as illustrated by the following diagram.  
+This diagram also illustrates that other diffing methods exist that do not use the `ObjectDifferences()` method. They are described [here](https://github.com/BHoM/documentation/wiki/Diffing:-tracking-changes-in-your-BHoM-objects#other-diffing-methods).
 
 ![Diffing methods-simplified](https://user-images.githubusercontent.com/6352844/146228227-b826c68b-6b4f-4be5-b41f-3b09b7e9653b.png)
 
