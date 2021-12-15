@@ -13,7 +13,7 @@ A _Toolkit-specific Diffing method_ is defined as a method:
   - any number of optional parameters;
   - a final `DiffingConfig` parameter (that should default to `null`, and be auto initialised if null within the implementation).
 
-Any method that respect these criteria is discovered and stored during the assembly loading [through this method](https://github.com/BHoM/BHoM_Engine/blob/main/Diffing_Engine/Query/AdaptersDiffingMethods.cs). It gets [invoked by the IDiffing as explained here](https://github.com/BHoM/documentation/wiki/Diffing:-guide-for-developers#invoking-of-the-toolkit-specific-diffing-methods).
+Any method that respect these criteria is discovered and stored during the assembly loading [through this method](https://github.com/BHoM/BHoM_Engine/blob/main/Diffing_Engine/Query/AdaptersDiffingMethods.cs). It gets [invoked by the `IDiffing()` as explained here](https://github.com/BHoM/documentation/wiki/Diffing:-guide-for-developers#invoking-of-the-toolkit-specific-diffing-methods).
 
 # `IDiffing()` method: internal workings
 
