@@ -44,4 +44,4 @@ For this reasons, we expose many configurations in a `ComparisonConfig` object. 
 > 
 > Here is an example [for Revit's `RevitParameter` object](https://github.com/BHoM/Revit_Toolkit/blob/main/Revit_Engine/Query/HashString.cs). The `HashString()` method will get invoked [hen computing the Hash(). 
 >
-> More info in the [Diffing and Hash: guide for developers](https://github.com/BHoM/documentation/wiki/Diffing-and-Hashing:-guide-for-developers#customising-the-hash-output-hashstring-extension-method) wiki page.
+> More info in the [Diffing and Hash: guide for developers](https://github.com/BHoM/documentation/wiki/Diffing-and-Hashing:-guide-for-developers#customising-the-hash-hashstring-extension-method) wiki page.
