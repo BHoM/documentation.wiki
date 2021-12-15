@@ -40,7 +40,7 @@ In addition to the main Diffing method `IDiffing()`, there are several other met
 Most diffing methods are simply relying on an ID that is associated to the input objects, or a similar way to determine which object should be compared to which.  
 Once a match is found, the two matched objects (one from the `pastObjects` set and one from the `followingObjects` set) are sent to the `ObjectDifferences()` method, as illustrated by the following diagram:
 
-![Diffing methods-simplified](https://user-images.githubusercontent.com/6352844/146191920-cc7658c2-b990-4643-a8ca-5e6b0dd8f07f.png)
+![Diffing methods-simplified](https://user-images.githubusercontent.com/6352844/146228227-b826c68b-6b4f-4be5-b41f-3b09b7e9653b.png)
 
 ## `ObjectDifferences()` method inner workings
 
