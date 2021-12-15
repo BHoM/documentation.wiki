@@ -32,3 +32,22 @@ If the previous step does not find any `Toolkit-specific diffing method` compati
 
 ![IDiffing1](https://user-images.githubusercontent.com/6352844/146181923-e6a5004d-3e39-48e3-a034-2495caf18fb5.png)
 
+
+# Other Diffing methods inner workings
+
+In addition to the main Diffing method `IDiffing()`, there are several other methods that can be used to perform Diffing. These are a bit more advanced and should be used only for specific cases. All diffing methods can be found in the [Compute folder of Diffing_Engine](https://github.com/BHoM/BHoM_Engine/tree/main/Diffing_Engine/Compute).
+
+Most diffing methods are simply relying on an ID that is associated to the input objects, or a similar way to determine which object should be compared to which.  
+Once a match is found, the two matched objects (one from the `pastObjects` set and one from the `followingObjects` set) are sent to the `ObjectDifferences()` method, as illustrated by the following diagram:
+
+![Diffing methods-simplified](https://user-images.githubusercontent.com/6352844/146191920-cc7658c2-b990-4643-a8ca-5e6b0dd8f07f.png)
+
+## `ObjectDifferences()` method inner workings
+
+As shown above, the method that does most of the work in diffing is the [`BH.Engine.Diffing.Query.ObjectDifferences()` method](https://github.com/BHoM/BHoM_Engine/blob/main/Diffing_Engine/Query/ObjectDifferences.cs). 
+
+This is the method that has the task of finding all the differences between two input objects. This method currently leverages an open-source, free library called [`CompareNETObjects` by Kellerman software](https://github.com/GregFinzer/Compare-Net-Objects). It maps our [`ComparisonConfig` options](https://github.com/BHoM/documentation/wiki/Configuring-objects-comparison%3A-%60ComparisonConfig%60) to the equivalent class in the `CompareNETObjects` library (called `CompareLogic`), and then executes the comparison using it.
+
+Because not all of the options available in the [ComparisonConfig](https://github.com/BHoM/documentation/wiki/Configuring-objects-comparison%3A-%60ComparisonConfig%60) are mappable to Kellerman's, the `ObjectDifferences()` method has to adopt some workarounds; for example, our [numerical approximation options](https://github.com/BHoM/BHoM/blob/5ec4a0ec34f95382f64530779aafda34252dbbfa/BHoM/BaseComparisonConfig.cs#L70-L88) are not directly compatible. The general compatibility strategy is:
+- if an option is mappable/convertible, map/convert it from our `ComparisonConfig` to Kellerman's `CompareLogic` object. [This is true for most of them](https://github.com/BHoM/BHoM_Engine/blob/82c1276ecb10d3d773a6a8e28643787f742e6a43/Diffing_Engine/Query/ObjectDifferences.cs#L72-L78).
+- for options that are not compatible (like our [numerical approximation options](https://github.com/BHoM/BHoM/blob/5ec4a0ec34f95382f64530779aafda34252dbbfa/BHoM/BaseComparisonConfig.cs#L70-L88)), set Kellerman `CompareLogic` so it finds all possible differences (like we do for [numerical differences](https://github.com/BHoM/BHoM_Engine/blob/82c1276ecb10d3d773a6a8e28643787f742e6a43/Diffing_Engine/Query/ObjectDifferences.cs#L80-L84)), then iterate the differences found and cull out those that are non relevant ([example for the numerical differences](https://github.com/BHoM/BHoM_Engine/blob/82c1276ecb10d3d773a6a8e28643787f742e6a43/Diffing_Engine/Query/ObjectDifferences.cs#L189-L191)).
