@@ -70,7 +70,7 @@ You can implement a `ObjectDifferences()` method in your Toolkit to customise ho
 
 The method must return a `ComparisonInclusion` object, which will contain information on whether the difference should be included or not, and how to display it.
 
-Here is an example of [`ObjectDifferences()` for RevitParameters](https://github.com/BHoM/Revit_Toolkit/blob/a71d99fa93ab5fbad0c01ac14885e090c186ab91/Revit_Engine/Query/ComparisonInclusion.cs#L39-L44):
+Here is an example of [`ComparisonInclusion()` for RevitParameters](https://github.com/BHoM/Revit_Toolkit/blob/a71d99fa93ab5fbad0c01ac14885e090c186ab91/Revit_Engine/Query/ComparisonInclusion.cs#L39-L44):
 ```cs
 public static ComparisonInclusion ComparisonInclusion(this RevitParameter parameter1, RevitParameter parameter2, string propertyFullName, BaseComparisonConfig comparisonConfig)
 {
@@ -92,8 +92,12 @@ Note that this method supports Toolkit-specific `ComparisonConfig` objects. See 
 
 # Toolkit-specific `ComparisonConfig` options.
 
-There are cases where you may want to define more options in addition to the ones that can be found in the `BaseComparisonConfig` class.
-you can then just create your own Toolkit's `ComparisonConfig` object that extends the `BaseComparisonConfig` class with more options.
+There are cases where you may need more options to further customise the Hash or Diffing process, to refine how they work with your Toolkit's objects.
 
+The "default" [`comparisonConfig` object](https://github.com/BHoM/BHoM/blob/main/BHoM/ComparisonConfig.cs) gives all the default options, and it inherits from the [`BaseComparisonConfig` abstract class](https://github.com/BHoM/BHoM/blob/main/BHoM/BaseComparisonConfig.cs). This abstract class can be extended by the "Toolkit-specific" `comparisonConfig`s, so you can include additional options to deal with certain objects in your Toolkit.  
+See an example with Revit's [`RevitComparisonConfig`](https://github.com/BHoM/Revit_Toolkit/blob/main/Revit_oM/Config/RevitComparisonConfig.cs).
 
-
+If you implement your own Toolkit-specific `ComparisonConfig` object, you will need to implement the functions that deal with it too, which should include at least one of:
+- A toolkit-specific `Diffing()` method ([example in Revit](https://github.com/BHoM/Revit_Toolkit/blob/main/Revit_Engine/Compute/RevitDiffing.cs)), which your users can call independently, or that may be automatically called by the IDiffing method, [as shown here](https://github.com/BHoM/documentation/wiki/Diffing-and-Hashing%3A-guide-for-developers/#developing-toolkit-specific-diffing-methods).
+- A toolkit-specific `HashString()` method ([example in Revit](https://github.com/BHoM/Revit_Toolkit/blob/main/Revit_Engine/Query/HashString.cs)), which will get [invoked when computing the Hash()](https://github.com/BHoM/BHoM_Engine/blob/82c1276ecb10d3d773a6a8e28643787f742e6a43/BHoM_Engine/Query/Hash.cs#L217-L221). 
+- Any number of `ComparisonInclusion()` methods that you might want to customise the diffing output per each object ([example in Revit for RevitParameters](https://github.com/BHoM/Revit_Toolkit/blob/a71d99fa93ab5fbad0c01ac14885e090c186ab91/Revit_Engine/Query/ComparisonInclusion.cs#L39-L44)). 
