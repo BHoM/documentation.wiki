@@ -90,9 +90,9 @@ public static ComparisonInclusion ComparisonInclusion(this RevitParameter parame
 
 Note that this method supports Toolkit-specific `ComparisonConfig` objects, like e.g. `RevitComparisonConfig`. See [the section below](https://github.com/BHoM/documentation/wiki/Diffing-and-Hashing:-guide-for-developers#toolkit-specific-comparisonconfig-options) for more details.
 
-# Customising the Hash output: `HashString()` extension method
+# Customising the Hash: `HashString()` extension method
 
-If you want a specific object to be Hashed in a particular way, you can implement a specific `HashString()` method for that object in your Toolkit.
+If you want a specific object to be Hashed in a particular way, you can implement a `HashString()` method for that object in your Toolkit.
 
 Here is an example [for Revit's `RevitParameter` object](https://github.com/BHoM/Revit_Toolkit/blob/main/Revit_Engine/Query/HashString.cs). The `HashString()` method will get invoked [when computing the Hash()](https://github.com/BHoM/BHoM_Engine/blob/82c1276ecb10d3d773a6a8e28643787f742e6a43/BHoM_Engine/Query/Hash.cs#L217-L221).
 
