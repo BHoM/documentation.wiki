@@ -92,17 +92,32 @@ Note that this method supports Toolkit-specific `ComparisonConfig` objects, like
 
 # Customising the Hash: `HashString()` extension method
 
-If you want a specific object to be Hashed in a particular way, you can implement a `HashString()` method for that object in your Toolkit.
+If you want a specific object to be Hashed in a particular way, you can implement a `HashString()` extension method for that object in your Toolkit. The `HashString()` method will get invoked [when computing the Hash()](https://github.com/BHoM/BHoM_Engine/blob/82c1276ecb10d3d773a6a8e28643787f742e6a43/BHoM_Engine/Query/Hash.cs#L217-L221).
 
 This method must have the following inputs, in this order:
 - An object input, which will be the object for which we are calculating the Hash.
 - A `string` input, which will indicated the FullName of the property being analysed by the Hash() method (for example when the input object is a property of another object; this can be useful in certain cases, and if not useful can simply be ignored).
 - A `BaseComparisonConfig` input, which can be used to  will be passed in by the `Hash()` method.
 
-Here is an example [for Revit's `RevitParameter` object](https://github.com/BHoM/Revit_Toolkit/blob/main/Revit_Engine/Query/HashString.cs):
+Here is an example of [`HashString()` for RevitParameters](https://github.com/BHoM/Revit_Toolkit/blob/main/Revit_Engine/Query/HashString.cs):
 
+```cs
+public static string HashString(this RevitParameter revitParameter, string propertyFullName = null, BaseComparisonConfig comparisonConfig = null)
+{
+    // Null check.
+    if (revitParameter == null) return null;
 
- The `HashString()` method will get invoked [when computing the Hash()](https://github.com/BHoM/BHoM_Engine/blob/82c1276ecb10d3d773a6a8e28643787f742e6a43/BHoM_Engine/Query/Hash.cs#L217-L221).
+    string hashString = revitParameter.Name + revitParameter.Value;
+
+    // Check if we have a RevitComparisonConfig input.
+    RevitComparisonConfig rcc = comparisonConfig as RevitComparisonConfig;
+
+    // Other logic
+    ...
+}
+```
+
+Note that this method supports Toolkit-specific `ComparisonConfig` objects, like e.g. `RevitComparisonConfig`. See [the section below](https://github.com/BHoM/documentation/wiki/Diffing-and-Hashing:-guide-for-developers#toolkit-specific-comparisonconfig-options) for more details.
 
 # Toolkit-specific `ComparisonConfig` options
 
