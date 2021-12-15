@@ -55,9 +55,9 @@ The general compatibility strategy is:
 - if an option is mappable/convertible, map/convert it from our `ComparisonConfig` to Kellerman's `CompareLogic` object. [This is true for most of them](https://github.com/BHoM/BHoM_Engine/blob/82c1276ecb10d3d773a6a8e28643787f742e6a43/Diffing_Engine/Query/ObjectDifferences.cs#L72-L78).
 - if an option is not compatible with Kellerman (like our [numerical approximation options](https://github.com/BHoM/BHoM/blob/5ec4a0ec34f95382f64530779aafda34252dbbfa/BHoM/BaseComparisonConfig.cs#L70-L88)), set Kellerman `CompareLogic` so it finds all possible differences with regards to that option (like we do for [numerical differences](https://github.com/BHoM/BHoM_Engine/blob/82c1276ecb10d3d773a6a8e28643787f742e6a43/Diffing_Engine/Query/ObjectDifferences.cs#L80-L84)), then **iterate the differences found** and cull out those that are non relevant ([example for the numerical differences](https://github.com/BHoM/BHoM_Engine/blob/82c1276ecb10d3d773a6a8e28643787f742e6a43/Diffing_Engine/Query/ObjectDifferences.cs#L189-L191)).
 
-The loop to iterate over the differences found by Kellerman is also useful to further customise the output, as shown by the following section.
+The loop to iterate over the differences found by Kellerman is also useful to further customise the output, as shown by the [following section](https://github.com/BHoM/documentation/wiki/Diffing-and-Hashing%3A-guide-for-developers/#customising-the-diffing-output-comparisoninclusion-extension-method).
 
-### Customising the Diffing output: `ComparisonInclusion()` extension method
+# Customising the Diffing output: `ComparisonInclusion()` extension method
 
 In order to customise our diffing output, we want to customise how the `ObjectDifferences()` method determines the differences between objects.
 This is done through a specific `ComparisonInclusion()` extension method that is [invoked when we loop through the differences](https://github.com/BHoM/BHoM_Engine/blob/82c1276ecb10d3d773a6a8e28643787f742e6a43/Diffing_Engine/Query/ObjectDifferences.cs#L118-L136) found by the Kellerman library. 
@@ -88,7 +88,13 @@ public static ComparisonInclusion ComparisonInclusion(this RevitParameter parame
 }
 ```
 
-Note that this method supports Toolkit-specific `ComparisonConfig` objects, like e.g. `RevitComparisonConfig`. See [its dedicated section](https://github.com/BHoM/documentation/wiki/Diffing-and-Hashing:-guide-for-developers#toolkit-specific-comparisonconfig-options) for more details.
+Note that this method supports Toolkit-specific `ComparisonConfig` objects, like e.g. `RevitComparisonConfig`. See [the section below](https://github.com/BHoM/documentation/wiki/Diffing-and-Hashing:-guide-for-developers#toolkit-specific-comparisonconfig-options) for more details.
+
+# Customising the Hash output: `HashString()` extension method
+
+If you want a specific object to be Hashed in a particular way, you can implement a specific `HashString()` method for that object in your Toolkit.
+
+Here is an example [for Revit's `RevitParameter` object](https://github.com/BHoM/Revit_Toolkit/blob/main/Revit_Engine/Query/HashString.cs). The `HashString()` method will get invoked [when computing the Hash()](https://github.com/BHoM/BHoM_Engine/blob/82c1276ecb10d3d773a6a8e28643787f742e6a43/BHoM_Engine/Query/Hash.cs#L217-L221).
 
 # Toolkit-specific `ComparisonConfig` options
 
