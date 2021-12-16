@@ -31,12 +31,17 @@ This method's most parameters are:
 
 ## Hash `ComparisonConfig`: options to compute the Hash
 
-The real potential of the Hash algorithm is given by its customisation options, which we call [`ComparisonConfig`](https://github.com/BHoM/documentation/wiki/Configuring-objects-comparison%3A-%60ComparisonConfig%60) (comparison configurations).
+The real potential of the Hash algorithm is given by its customisation options, which we call [_ComparisonConfig_](https://github.com/BHoM/documentation/wiki/Configuring-objects-comparison%3A-%60ComparisonConfig%60) (comparison configurations).
 
 For example, you may want to configure the Hash algorithm so it only considers numerical properties that changed within a certain tolerance. This way, you can determine if an object changed by looking at changes in the Hash, and you will be alerted only if the change was a numerical change greater than the given tolerance.
 
-For this reasons, we expose many configurations in a `ComparisonConfig` object. See its [dedicated Wiki page](https://github.com/BHoM/documentation/wiki/Configuring-objects-comparison%3A-%60ComparisonConfig%60) for details on it.
+For this reasons, we expose many configurations in a `ComparisonConfig` object:
 
+![image](https://user-images.githubusercontent.com/6352844/146352031-edcebdcc-b6db-49d1-8a1b-903c1c2ae6ce.png)
+
+See the [Wiki page dedicated to `ComparisonConfig`](https://github.com/BHoM/documentation/wiki/Configuring-objects-comparison%3A-%60ComparisonConfig%60) for details on it.
+
+<br></br>
 
 > ## Note for developers: customising an object's Hash
 >
