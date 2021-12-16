@@ -28,11 +28,11 @@ In case no Identifier can be found on the objects, the IDiffing attempts other d
 
 The output of every diffing method is always a **`diff` object**, which we will describe in a section below.
 
-## `DiffingConfig` and `ComparisonConfig`
+## `DiffingConfig` (and `ComparisonConfig`)
 
 The `DiffingConfig` object allows you to specify options for the Diffing comparison. 
 
-![image](https://user-images.githubusercontent.com/6352844/146012638-6a4ae5a4-2d2b-4380-bf9f-9c67913bf8c4.png)
+![New Project (12)](https://user-images.githubusercontent.com/6352844/146351680-1617c046-9507-47d6-a202-7bd213c43ffa.png)
 
 - **`ComparisonConfig`** is the most important input, as it allows you to specify all the object comparison options; **see [its dedicated page](https://github.com/BHoM/documentation/wiki/Configuring-objects-comparison:-%60ComparisonConfig%60)**.
 - `EnablePropertyDiffing`: optional, defaults to `true`. If disabled, Diffing does not checks all the property-level differences, running much faster but potentially ignoring important changes.
