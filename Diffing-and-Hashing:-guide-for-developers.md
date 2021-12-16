@@ -145,3 +145,9 @@ If you implement your own Toolkit-specific `ComparisonConfig` object, you will n
 - A toolkit-specific `Diffing()` method ([example in Revit](https://github.com/BHoM/Revit_Toolkit/blob/main/Revit_Engine/Compute/RevitDiffing.cs)), which your users can call independently, or that may be automatically called by the IDiffing method, [as shown here](https://github.com/BHoM/documentation/wiki/Diffing-and-Hashing%3A-guide-for-developers/#developing-toolkit-specific-diffing-methods).
 - A toolkit-specific `HashString()` method ([example in Revit](https://github.com/BHoM/Revit_Toolkit/blob/main/Revit_Engine/Query/HashString.cs)), which will get [invoked when computing the Hash()](https://github.com/BHoM/BHoM_Engine/blob/82c1276ecb10d3d773a6a8e28643787f742e6a43/BHoM_Engine/Query/Hash.cs#L217-L221). 
 - Any number of `ComparisonInclusion()` methods that you might need to customise the diffing output per each object ([example in Revit for RevitParameters](https://github.com/BHoM/Revit_Toolkit/blob/a71d99fa93ab5fbad0c01ac14885e090c186ab91/Revit_Engine/Query/ComparisonInclusion.cs#L39-L44)), as explained [here](https://github.com/BHoM/documentation/wiki/Diffing-and-Hashing:-guide-for-developers#customising-the-diffing-output-comparisoninclusion-extension-method). 
+
+
+# Testing and profiling
+
+In addition to testing Diffing and Hash in the Grasshopper script, we also have a [DiffingTests repo](https://github.com/BHoM/DiffingTests_Prototypes) which contains Unit Tests and profiling functions.
+
