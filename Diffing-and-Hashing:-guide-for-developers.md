@@ -13,6 +13,7 @@ See the [Diffing](https://github.com/BHoM/documentation/wiki/Diffing:-tracking-c
 * [Customising the Diffing output: ComparisonInclusion() extension method](#customising-the-diffing-output-comparisoninclusion-extension-method)
 * [Customising the Hash: HashString() extension method](#customising-the-hash-hashstring-extension-method)
 * [Toolkit-specific ComparisonConfig options](#toolkit-specific-comparisonconfig-options)
+* [Testing and profiling](https://github.com/BHoM/documentation/wiki/Diffing-and-Hashing%3A-guide-for-developers/_edit#testing-and-profiling)
 
 # Developing _Toolkit-specific diffing methods_
 
