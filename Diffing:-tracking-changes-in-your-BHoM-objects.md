@@ -108,13 +108,17 @@ For this reason, this method is not able to discover "Added" (new) or "Removed" 
 
 ## DiffWithHash()
 
-The [`DiffWithHash()`](https://github.com/BHoM/BHoM_Engine/blob/main/Diffing_Engine/Compute/DiffWithHash.cs) method simply does a Venn Diagram of the input objects lists:
+The [`DiffWithHash()`](https://github.com/BHoM/BHoM_Engine/blob/main/Diffing_Engine/Compute/DiffWithHash.cs) method simply does a Venn Diagram of the input objects' [Hashes](https://github.com/BHoM/documentation/wiki/Hash:-an-object's-identity):
 
 ![image](https://user-images.githubusercontent.com/6352844/146240551-33b43deb-6ac2-4c48-aef6-07bd172c25d2.png)
 
-The Venn Diagram is computed by means of a [`HashComparer`](https://github.com/BHoM/BHoM_Engine/blob/6cf19b04a34803fcdc904bdfaaab3245f5869514/BHoM_Engine/Objects/EqualityComparers/HashComparer.cs#L39), which simply means that the Hash of all input objects gets computed; then, if objects with the same hash are found, those are "Unchanged", otherwise they are "Added" (new) or "Removed" (old) depending if they are exclusive to the following/past input list.
+The Venn Diagram is computed by means of a [`HashComparer`](https://github.com/BHoM/BHoM_Engine/blob/6cf19b04a34803fcdc904bdfaaab3245f5869514/BHoM_Engine/Objects/EqualityComparers/HashComparer.cs#L39), which simply means that the [Hash](https://github.com/BHoM/documentation/wiki/Hash:-an-object's-identity) of all input objects gets computed.  
 
-For this reason, this method is not able to discover "Modified" objects.
+If objects with the same hash are found they are identified as "Unchanged"; otherwise, objects are either "Added" (new) or "Removed" (old) depending if their hash exists exclusively in following or past set. For this reason, this method is **not able to discover "Modified" objects**.
+
+The Hash is leveraged by this method so you are able to customise how the diffing behaves by specifying a [`ComparisonConfig` options](https://github.com/BHoM/documentation/wiki/Configuring-objects-comparison:-%60ComparisonConfig%60) in the `DiffingConfig`.
+
+
 
 ## DiffRevisions
 
