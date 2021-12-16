@@ -2,6 +2,8 @@ Diffing is the process of determining what changed between two sets of objects.
 
 Typically, the two sets of objects are two versions of the same thing (of a pulled Revit model, of a Structural Model that we want to Push to an Adapter, etc), in which case Diffing can effectively be used as a Version Control tool.
 
+🤖 **Developers**: check out also the [Diffing and Hash: Guide for developers](https://github.com/BHoM/documentation/wiki/Diffing-and-Hashing:-guide-for-developers).
+
 ![image](https://user-images.githubusercontent.com/6352844/146008221-15ebcb4b-8b0c-410d-8dcb-ddf576664931.png)
 
 
