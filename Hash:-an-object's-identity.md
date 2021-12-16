@@ -41,6 +41,8 @@ For this reasons, we expose many configurations in a `ComparisonConfig` object:
 
 See the [Wiki page dedicated to `ComparisonConfig`](https://github.com/BHoM/documentation/wiki/Configuring-objects-comparison%3A-%60ComparisonConfig%60) for details on it.
 
+Note that some ComparisonConfig options may slow down the computation of the Hash, which becomes particularly noticeable when hashing large sets of objects. An option that may have particular negative impact when computing the Hash is `PropertiesToConsider`, as explained [here](https://github.com/BHoM/documentation/wiki/Configuring-objects-comparison:-%60ComparisonConfig%60#note-hash-performance-when-using-propertiestoconsider).
+
 <br></br>
 
 > ## Note for developers: customising an object's Hash
