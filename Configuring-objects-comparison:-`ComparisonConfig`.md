@@ -20,7 +20,7 @@ Many of the following examples use the [`Bar` class](https://github.com/BHoM/BHo
 
 
 * [PropertyExceptions](#propertyexceptions)
-* [Properties to Consider](#properties-to-consider)
+* [PropertiesToConsider](#propertiestoconsider)
 * [CustomDataKeysExceptions](#customdatakeysexceptions)
 * [CustomDataKeysToConsider](#customdatakeystoconsider)
 * [TypeExceptions](#typeexceptions)
@@ -87,7 +87,7 @@ You can specify `*` wildcards within property names, so you can match multiple p
   so if this is specified in the `PropertyExceptions`, and both [`Bar`s](https://github.com/BHoM/BHoM/blob/afb17a5a206da0747f671bca286c368d37f498b2/Structure_oM/Elements/Bar.cs#L39-L71) and [`BarRelease`s](https://github.com/BHoM/BHoM/blob/main/Structure_oM/Constraints/BarRelease.cs) are in the input objects, all those 7 properties will be ignored.  
 If instead you only had `Bar`s in the input objects, the `BH.oM.Structure.*.Start*.*Y` would only match the first 3 properties in the list above.
 
-## Properties to Consider
+## PropertiesToConsider
 
 The `PropertiesToConsider` input allows you to add property names that should be considered in the comparison.  
 
