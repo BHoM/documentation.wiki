@@ -150,5 +150,5 @@ If you implement your own Toolkit-specific `ComparisonConfig` object, you will n
 
 # Testing and profiling
 
-In addition to testing Diffing and Hash in the Grasshopper script, we also have a [DiffingTests repo](https://github.com/BHoM/DiffingTests_Prototypes) which contains Unit Tests and profiling functions.
+We have a [DiffingTests repo](https://github.com/BHoM/DiffingTests_Prototypes) which contains Unit Tests and profiling functions. These are required given the amount of options and use cases that both offer.
 
