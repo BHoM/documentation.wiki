@@ -31,7 +31,7 @@ Compile **each of these, one after the other**:
 - [BHoM_Engine](https://github.com/BHoM/BHoM_Engine)
 - [BHoM_Adapter](https://github.com/BHoM/BHoM_Adapter) 
 - [BHoM_UI](https://github.com/BHoM/BHoM_UI)
-- [Csharp_Toolkit](https://github.com/BHoM/CSharp_Toolkit)
+- [CSharp_Toolkit](https://github.com/BHoM/CSharp_Toolkit)
    
 ### User interface(s)
 Compile **one or more of the following** - depending on the User interface software you want to use:
