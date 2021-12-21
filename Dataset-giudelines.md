@@ -1,19 +1,18 @@
 # Introduction
 
-Datasets are a way to store and distribute BHoMObjects for use by others. This could for example be a list of standard [structural materials](https://github.com/BHoM/BHoM_Datasets/tree/main/DataSets/Materials) or [section properties](https://github.com/BHoM/BHoM_Datasets/tree/main/DataSets/SectionProperties) as well as [global warming potential](https://github.com/BHoM/LifeCycleAssessment_Toolkit/tree/main/DataSets) for various materials.
+Datasets are a way to store and distribute BHoMObjects for use by others. For example, a list of standard [structural materials](https://github.com/BHoM/BHoM_Datasets/tree/main/DataSets/Materials) or [section properties](https://github.com/BHoM/BHoM_Datasets/tree/main/DataSets/SectionProperties) as well as [global warming potential](https://github.com/BHoM/LifeCycleAssessment_Toolkit/tree/main/DataSets) for various materials.
 
-The data should be serialised in a [Dataset](https://github.com/BHoM/BHoM/blob/main/Data_oM/Library/Dataset.cs) object, and the relevant .csproj file in the repo in which the Dataset is stored should have a post build event implemented that ensures that the Dataset is copied to the C:\ProgramData\BHoM\Datasets folder, for it to be picked up by the `Library_Engine`.
+The data should be serialised in a [Dataset](https://github.com/BHoM/BHoM/blob/main/Data_oM/Library/Dataset.cs) object, and the relevant .csproj file in the repo, in which the Dataset is stored, should have a post build event implemented that ensures that the Dataset is copied to the C:\ProgramData\BHoM\Datasets folder. This will allow it to be picked up by the `Library_Engine`.
 
 # Generate a new dataset
 
 To generate a new dataset to be used with the BHoM the following steps should be taken.
 
-1. Generate the objects to be stored in the new Dataset. This means simply constructing the BHoMObject of the correct type in any of the supported UIs. 
- Shown below is an example of creation of some standard European steel materials in Grasshopper. Remember to give the created objects a easily identifiable name as the name is what will show up when using the data in the dropdowns.
+1. Generate the objects to be stored in the new Dataset. This means creating the BHoMObject of the correct type in any of the supported UIs. See below for an example of how to create a handful of standard European steel materials in Grasshopper. Remember to give the created objects an easily identifiable name as the name is what will show up when using the data in the dropdowns.
 
 ![Create Steel](https://github.com/BHoM/documentation/blob/main/wiki/images/Datasets/Example%20generate%20data.PNG)
 
-2. Store the created objects in a [Dataset](https://github.com/BHoM/BHoM/blob/main/Data_oM/Library/Dataset.cs) object and give the dataset an appropriate name.
+2. Store the created objects in a [Dataset](https://github.com/BHoM/BHoM/blob/main/Data_oM/Library/Dataset.cs) object and give the dataset an appropriate name. This is the name for the dataset - the name that appears in the UI is described the next step.
 
 ![Assign objects to dataset](https://github.com/BHoM/documentation/blob/main/wiki/images/Datasets/AssignObejctsToDataset.PNG)
 
