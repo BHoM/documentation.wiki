@@ -8,11 +8,12 @@ The data should be serialised in a [Dataset](https://github.com/BHoM/BHoM/blob/m
 
 To generate a new dataset to be used with the BHoM the following steps should be taken.
 
-1. Generate the objects to be stored in the new Dataset. This means simply constructing the BHoMObject of the correct type in any of the supported UIs. shown below is an example of creation of some standard European steel materials. Remember to give the created objects a easily identifiable name as the name is what will show up when using the data in the dropdowns.
+1. Generate the objects to be stored in the new Dataset. This means simply constructing the BHoMObject of the correct type in any of the supported UIs. 
+ Shown below is an example of creation of some standard European steel materials in Grasshopper. Remember to give the created objects a easily identifiable name as the name is what will show up when using the data in the dropdowns.
 
 ![Create Steel](https://github.com/BHoM/documentation/blob/main/wiki/images/Datasets/Example%20generate%20data.PNG)
 
-2. Store put the created objects in a [Dataset](https://github.com/BHoM/BHoM/blob/main/Data_oM/Library/Dataset.cs) object and give the dataset an appropriate name.
+2. Store the created objects in a [Dataset](https://github.com/BHoM/BHoM/blob/main/Data_oM/Library/Dataset.cs) object and give the dataset an appropriate name.
 
 ![Assign objects to dataset](https://github.com/BHoM/documentation/blob/main/wiki/images/Datasets/AssignObejctsToDataset.PNG)
 
@@ -20,7 +21,7 @@ To generate a new dataset to be used with the BHoM the following steps should be
 
 ![Assign source](https://github.com/BHoM/documentation/blob/main/wiki/images/Datasets/AssignSourceToDataset.PNG)
 
-4. Convert the dataset object and store it to a single line json file. This is easiest done using the [FileAdapter](https://github.com/BHoM/File_Toolkit). The library engine relies on the json files to be a single line per object, while the default json output from the FileAdapter is putting the json over multiple lines. To make sure the produced json file is in the correct format for the library engine, provide a [FIle.PushConfig](https://github.com/BHoM/File_Toolkit/blob/main/File_oM/Config/PushConfig.cs) with `UseDatasetSerialization` set to true and `BeautifyJson` set to false to the push command.
+4. Convert the dataset object and store it to a single line json file. This is easiest done using the [FileAdapter](https://github.com/BHoM/File_Toolkit). The library engine relies on the json files to be a single line per object, while the default json output from the FileAdapter is putting the json over multiple lines. Name the file something clearly identifiable, as the name of the file will be what is used to identify the dataset by the library engine, and will be what it is called in the UI menu. To make sure the produced json file is in the correct format for the library engine, provide a [FIle.PushConfig](https://github.com/BHoM/File_Toolkit/blob/main/File_oM/Config/PushConfig.cs) with `UseDatasetSerialization` set to true and `BeautifyJson` set to false to the push command.
 
 ![Store json to file](https://github.com/BHoM/documentation/blob/main/wiki/images/Datasets/SaveDatasetToFile.PNG)
 
