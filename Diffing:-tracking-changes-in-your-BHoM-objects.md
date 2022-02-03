@@ -32,7 +32,7 @@ The output of every diffing method is always a **`diff` object**, which we will 
 
 ## `DiffingConfig` (and `ComparisonConfig`)
 
-The `DiffingConfig` object allows you to specify options for the Diffing comparison. 
+The `DiffingConfig` object can be attached to any Diffing method and allows you to specify options for the Diffing comparison. 
 
 ![New Project (12)](https://user-images.githubusercontent.com/6352844/146351680-1617c046-9507-47d6-a202-7bd213c43ffa.png)
 
