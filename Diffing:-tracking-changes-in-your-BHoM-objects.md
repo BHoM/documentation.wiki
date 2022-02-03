@@ -35,8 +35,9 @@ The output of every diffing method is always a **`diff` object**, which we will 
 The `DiffingConfig` object can be attached to any Diffing method and allows you to specify options for the Diffing comparison. 
 
 ![New Project (12)](https://user-images.githubusercontent.com/6352844/146351680-1617c046-9507-47d6-a202-7bd213c43ffa.png)
+The Diffing config has the following inputs:
 
-- **`ComparisonConfig`** is the most important input, as it allows you to specify all the object comparison options; **see [its dedicated page](https://github.com/BHoM/documentation/wiki/Configuring-objects-comparison:-%60ComparisonConfig%60)**.
+- **`ComparisonConfig`** allows you to specify all the object comparison options; **see [its dedicated page](https://github.com/BHoM/documentation/wiki/Configuring-objects-comparison:-%60ComparisonConfig%60)**.
 - `EnablePropertyDiffing`: optional, defaults to `true`. If disabled, Diffing does not checks all the property-level differences, running much faster but potentially ignoring important changes.
 - `IncludedUnchangedObjects`: optional, defaults to `true`. When diffing large sets of objects, you may want to not include the objects that did not change in the diffing output, to save RAM.
 - `AllowDuplicateIds`: optional, defaults to `false`. The diffing generally uses identifiers to track "who is who" and decide which objects to compare; in such operations, duplicates should never be allowed, but there could be edge cases where it is useful to keep them.
