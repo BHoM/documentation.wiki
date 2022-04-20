@@ -4,10 +4,10 @@ The BHoM framework makes use of [attributes](https://docs.microsoft.com/en-us/do
 
 The information provided in the attributes will be used by the UI and help control what is exposed as well as give the end user a better understanding of what your method is supposed to do.
 
-To make use of the custom attributes you will need to make sure that your project has a reference to the `Reflection_oM`. You will also need to to make sure that the following usings exists in the .cs file you want to use the attributes in:
+To make use of the custom attributes you will need to make sure that your project has a reference to the `Base_oM`. You will also need to to make sure that the following usings exists in the .cs file you want to use the attributes in:
 
 ```
-using BH.oM.Reflection.Attributes;
+using BH.oM.Base.Attributes;
 using System.ComponentModel;
 ```
 
