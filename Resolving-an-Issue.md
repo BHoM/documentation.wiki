@@ -23,16 +23,11 @@ Board](Using-the-SCRUM-Board) - it's easy!
 ### A. Preparatory work
 **Preparatory work is mandatory**. Before doing anything _review the activity_ in relevant repos and speak to team
    working in similar areas of the code. You can not start working on any part
-   of the code before you have:
-   1. Checked that there are no Pull Requests open for the _Project_ or for the
+   of the code before you have checked that there are no Pull Requests open for the _Project_ or for the
       entire repo you want to modify. See [naming
       convention](Resolving-an-Issue#branch-naming-conventions)
-   1. Checked that there is no card in the "In Progress", "Review in Progress" or "Reviewer accepted"
-      columns of the [Project SCRUM
-      board](https://github.com/orgs/BHoM/projects/3)
-      blocking the _Project_
 
-**If any of the above steps is not fulfilled**, _coordinate_ with the person
+**If the above steps are not fulfilled**, _coordinate_ with the person
    working on that branch. Either work on the same branch if possible,
    expanding the pull request to cover more issues (make sure you link all
    issues in the conversation of the pull request), or [work
@@ -59,7 +54,7 @@ Board](Using-the-SCRUM-Board) - it's easy!
    as possible. Always review what files you are committing. And make sure your
    sprint is not drifting from the original issue.
 
-1. When your code is ready to be reviewed, [change the stage of the pull request](https://help.github.com/en/articles/changing-the-stage-of-a-pull-request). Also remember to:
+1. When your code is ready to be reviewed, [change the stage of the pull request](https://help.github.com/en/articles/changing-the-stage-of-a-pull-request) by marking the pull request as `ready for review`. Also remember to:
    1. use the [fixes
       keyword](https://help.github.com/articles/closing-issues-using-keywords/)
       to reference your issue
@@ -67,23 +62,19 @@ Board](Using-the-SCRUM-Board) - it's easy!
    1. include links to any __test files__ that have been used to assist with
       swift review process,
    1. it is also useful to add any comments and context that can be helpful in
-      the review process, as well as 
-   1. make sure to move __Issue__ to _Review_ column
+      the review process
 
 1. Work with your reviewer to close out
 
-1. On successful _Merge and Rebase_ - remember to __Delete__ your branch - move
-   __Issue__ to _Completed_ column and _Close_
-
-1. High five the person next to you! :tada: 
+1. On successful _Merge and Rebase_ high five the person next to you! :tada: 
 
 
 
 ## Branch naming conventions
 
-Branch from `master`. 
+Branch from `main`. 
 
-If in GitHub desktop, you should make sure you are on the master branch and refresh it to ensure you have the latest version on your machine.
+If in GitHub desktop, you should make sure you are on the main branch and refresh it to ensure you have the latest version on your machine.
 
 Then create a new branch by clicking on the _Current branch_ button and select _New branch_. 
 
