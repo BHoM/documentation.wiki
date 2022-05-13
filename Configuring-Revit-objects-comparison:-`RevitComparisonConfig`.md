@@ -9,12 +9,12 @@ Below is an example of how the `RevitComparisonConfig` looks in Grasshopper. Not
 
 
 
-> ### Note for developers: Toolkit-specific `ComparisonConfig` objects
+> ### Note for developers: _Toolkit-specific_ `ComparisonConfig` objects
 > The "default" [`comparisonConfig` object](https://github.com/BHoM/BHoM/blob/main/BHoM/ComparisonConfig.cs) inherits from the [`BaseComparisonConfig` abstract class](https://github.com/BHoM/BHoM/blob/main/BHoM/BaseComparisonConfig.cs), which defines all the "basic" options. This abstract class can be extended by the "Toolkit-specific" `comparisonConfig`s, so you can include additional options to deal with certain objects in your Toolkit, of which [`RevitComparisonConfig`](https://github.com/BHoM/Revit_Toolkit/blob/main/Revit_oM/Config/RevitComparisonConfig.cs) is an example.  
 > 
-> **In general, if you implement your own Toolkit-specific `comparisonConfig` object, you will need to implement the functions that deal with it, i.e. a toolkit-specific `Diffing()` method and a toolkit-specific `HashString()` method.**
+> **In general, if you implement your own Toolkit-specific `comparisonConfig` object, you will need to implement the functions that deal with it, i.e. a _toolkit-specific `Diffing()`_ method and a _toolkit-specific `HashString()`_ method.**
 > 
-> The RevitComparisonConfig is used by the [RevitDiffing() method](https://github.com/BHoM/Revit_Toolkit/blob/main/Revit_Engine/Compute/RevitDiffing.cs), and, when hashing, by [Revit's `HashString()` method](https://github.com/BHoM/Revit_Toolkit/blob/main/Revit_Engine/Query/HashString.cs). These two methods can be invoked manually, to deal with Revit Objects, or are automatically invoked by the IDiffing() method when the input objects are Revit objects.
+> The `RevitComparisonConfig` is in fact used by the [`RevitDiffing()` method](https://github.com/BHoM/Revit_Toolkit/blob/main/Revit_Engine/Compute/RevitDiffing.cs), and, when hashing, by [Revit's `HashString()` method](https://github.com/BHoM/Revit_Toolkit/blob/main/Revit_Engine/Query/HashString.cs). These two methods can be invoked manually, to deal with Revit Objects, or are automatically invoked by the IDiffing() method when the input objects are Revit objects.
 
 
 ## `ParametersExceptions`
