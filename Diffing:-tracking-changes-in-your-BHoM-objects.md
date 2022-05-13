@@ -79,7 +79,7 @@ An example of a DisplayName could be `StartNode.Position.X` (given a modified ob
 
 In addition to the main Diffing method `IDiffing()`, there are several other methods that can be used to perform Diffing. These are a bit more advanced and should be used only for specific cases. The additional diffing methods can be found in the [Compute folder of Diffing_Engine](https://github.com/BHoM/BHoM_Engine/tree/main/Diffing_Engine/Compute). 
 
-Other than these, _Toolkit-specific_ diffing methods exist to deal with the subtleties of comparing Objects defined in a Toolkit. Users do not generally need to know about these, as Toolkit-specific diffing methods will be automatically called for you if needed by the generic IDiffing method. Just for reference, a Toolkit-specific Diffing method is [`RevitDiffing()`](https://github.com/BHoM/Revit_Toolkit/blob/main/Revit_Engine/Compute/RevitDiffing.cs).
+Other than these, _Toolkit-specific_ diffing methods exist to deal with the subtleties of comparing Objects defined in a Toolkit. Users do not generally need to know about these, as [Toolkit-specific diffing methods will be automatically called for you if needed by the generic IDiffing method](https://github.com/BHoM/documentation/wiki/Diffing-and-Hashing%3A-guide-for-developers#invoking-of-the-toolkit-specific-diffing-methods). Just for reference, a Toolkit-specific Diffing method is [`RevitDiffing()`](https://github.com/BHoM/Revit_Toolkit/blob/main/Revit_Engine/Compute/RevitDiffing.cs).
 
 
 
