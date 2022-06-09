@@ -352,6 +352,63 @@ In both cases, it is important to inform the user and provide them with as much 
 }
 ```
 
+## Modifying a Dataset name or location
+
+Updating the path to a Dataset works in a similar manner to changes to names of types. The path to a dataset is changed the path from C:\ProgramData\BHoM\Datasets leading up to the json file has been changed in any way. This could be for example be one or more of the following:
+
+- The name of the json file has been changed
+- The name of the folder or any super-folder of the json file has been changed
+- An additional folder has been added to the path
+- A folder has been removed from the path
+
+When this has happened, the `Dataset` part of the versioning file should be modified. An example is shown below for versioning required for moving all structural materials to a super-folder called `Structure`
+
+```
+{
+  "Dataset": {
+    "ToNew": {
+      "Materials\\MaterialsEurope\\Concrete": "Structure\\Materials\\MaterialsEurope\\Concrete",
+      "Materials\\MaterialsEurope\\Rebar": "Structure\\Materials\\MaterialsEurope\\Rebar",
+      "Materials\\MaterialsEurope\\Steel(Grade)": "Structure\\Materials\\MaterialsEurope\\Steel(Grade)",
+      "Materials\\MaterialsEurope\\Steel": "Structure\\Materials\\MaterialsEurope\\Steel",
+      "Materials\\MaterialsUSA\\Concrete": "Structure\\Materials\\MaterialsUSA\\Concrete",
+      "Materials\\MaterialsUSA\\Steel": "Structure\\Materials\\MaterialsUSA\\Steel",
+    },
+    "ToOld": {
+      "Structure\\Materials\\MaterialsEurope\\Concrete": "Materials\\MaterialsEurope\\Concrete",
+      "Structure\\Materials\\MaterialsEurope\\Rebar": "Materials\\MaterialsEurope\\Rebar",
+      "Structure\\Materials\\MaterialsEurope\\Steel(Grade)": "Materials\\MaterialsEurope\\Steel(Grade)",
+      "Structure\\Materials\\MaterialsEurope\\Steel": "Materials\\MaterialsEurope\\Steel",
+      "Structure\\Materials\\MaterialsUSA\\Concrete": "Materials\\MaterialsUSA\\Concrete",
+      "Structure\\Materials\\MaterialsUSA\\Steel": "Materials\\MaterialsUSA\\Steel",
+    }
+  }
+}
+```
+
+When versioning Dataset the `ToNew` segment is required, and not optional. This is for the BHoM_UI to be able to update components linking to the Dataset.
+
+The `ToOld`versioning of Dataset is optional, but shouold be done if the developer wants to ensure that the Dataset still is acessible from the same serach paths as before, for calls to the methods in the Library_Engine to still work. This could for example be to ensure the call `BH.Engine.Library.Libraries("Materials\\MaterialsEurope\\Concrete")` still returns the same Dataset as before the change was made. It is strongly recomended that calls like the above from  code is updated at the same time as the change to the dataset is made, but generally recomended that the `ToOld` versioning is done to ensure calls from any UI and that code calls to the methods outside the control of the developer making the change is still functions as before.
+
+### Removed Dataset
+
+When a dataset is removed without a replacement, a message should be provided, similar to how it is done for objects and methods. For datasets this is done via the MessageForDeleted section of the Dataset part of the upgrade. Example below showcasing a case where the European concrete and rebar materials have been removed:
+
+```
+{
+  "Dataset": {
+    "ToNew": {
+    },
+    "ToOld": {
+    }
+    "MessageForDeleted": {
+      "Materials\\MaterialsEurope\\Concrete": "Clear message why this dataset has been removed. Point of contact (could be a github repository) where the user can ask questions about why this was removed.",
+      "Materials\\MaterialsEurope\\Rebar": "Clear message why this dataset has been removed. Point of contact (could be a github repository) where the user can ask questions about why this was removed.",
+    }
+  }
+}
+```
+
 ## The upgrade doesn't happen - How can I debug ?
 
 The upgrader are independent exe files so you cannot reach them by attaching to your UI process as you would normally do when debugging the BHoM. They are also hidden processed so you don't have command windows popping up when opening old scripts. In case, you need to figure out what is going on in there, you can always have those upgrade processes visible by commenting two lines of code in the Versioning_Engine (situated on the code `BHoM_Engine` repo):
