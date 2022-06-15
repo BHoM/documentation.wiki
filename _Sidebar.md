@@ -44,7 +44,7 @@
 [**Changelog**](Changelog)  
 [**Releases and Versioning**](https://github.com/BHoM/documentation/wiki/Releases-and-Versioning)  
 [**Open Sourcing Procedure**](https://github.com/BHoM/documentation/wiki/Open-Sourcing-Procedure)   
-[**Dataset guidelines**](https://github.com/BHoM/documentation/wiki/Dataset-giudelines)
+[**Dataset guidelines**](https://github.com/BHoM/documentation/wiki/Dataset-guidelines)
 
 - _Foundational Interfaces_:  
 [**IElement Required Extension Methods**](IElement-required-extension-methods)
