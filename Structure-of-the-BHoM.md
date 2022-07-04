@@ -27,9 +27,12 @@ In summary, the 4 categories of code, you will find among those repositories are
 * **Adapters**: Connections between the BHoM and engineering tools such as Revit, GSA, Tas, IES,... This is where BHoM objects are translated to and from the proprietary representation used in each of those tools.
 
 * **UI**: Expose the BHoM functionality through user interfaces such as Grasshopper, Dynamo and Excel.
-  
 
-## The concept of toolkit
+## Dependency chain
+
+![image](https://user-images.githubusercontent.com/18049174/177136903-421312f4-bc27-40e4-b6b1-585508b1371d.png)  
+
+## The concept of a toolkit
 
 The BHoM is designed to be extendable. We want anyone to be able to create a set of tools relevant to a specific task (e.g. linking to another external software, providing a set of discipline specific functionality, ...). This is where the repository come in. They are independent units of development with their own team of developers responsible for maintaining the code in the long run. We call them toolkits. 
 
@@ -49,9 +52,9 @@ Here's what it looks like in a diagram. To be concise, we will refer to this dia
 
 Be aware that most of the toolkits will not implement all four categories. Let's look at a few user cases:
 
-* **Adaptor_Toolkit**: E.g. Revit_Toolkit, TAS_Toolkit, GSA_Toolkit,… In there, you will very likely only implement the **Adapter** category (for the link with the external software) and the **Engine** category (for the conversion).
+* **Adapter_Toolkit**: E.g. Revit_Toolkit, TAS_Toolkit, GSA_Toolkit,… In there, you will very likely only implement the **Adapter** category (for the link with the external software) and the **Engine** category (for the conversion).
 
-* **UI_Toolkit**: E.g. Grasshopper_Toolkit, Excel_Toolkit,... In all likelihood, you will only have to worry about the **UI** category. You might create and **Engine** for calculations only relevant to that UI but, most of the time, you'll find it is not needed.
+* **UI_Toolkit**: E.g. Grasshopper_UI, Excel_UI,... In all likelihood, you will only have to worry about the **UI** category. You might create and **Engine** for calculations only relevant to that UI but, most of the time, you'll find it is not needed.
 
 * **ProjectType_Toolkit**: CableNetDesign_Toolkit, SportVenueEvent_Toolkit,… Focus on providing addition functionality specific to a project type. Provides addition object definitions in the **oM** and algorithms in the **Engine**. Nothing on the adapter or UI side is needed.
 
