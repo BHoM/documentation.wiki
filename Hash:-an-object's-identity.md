@@ -2,7 +2,7 @@
 
 A Hash, sometimes called also _hash code_, is the "unique signature" or "identity" of an object.
 
-The hash is generally a string (a text) containing alphanumeric characters. It is composed via a specific Hash algorithm, that parses the input object and all its properties. The returned hash is like a "combination of all the variables" present in the object. It follows that its most important feature is that **the hash remains the same as long as the object remains the same** (under certain criteria, which can be customised).
+The hash is generally a string (a text) containing alphanumeric characters. It is composed by applying a _Hash algorithm_ to an object, which parses the input object, all its properties, and the values assigned to those properties. The returned hash is a "combination of all the variables" present in the object. It follows that its most important feature is that **the hash remains the same as long as the object remains the same** (under certain criteria, which can be customised).
 
 The Hash for objects can be used in many different kinds of _comparisons_, or for any case where a unique identification of an object is needed. Examples include:
 - you can compute hash for objects to quickly and safely _compare objects with each other_, so you can determine _unique objects_ (i.e., what objects are duplicates or not)
