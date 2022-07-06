@@ -1,6 +1,6 @@
 ## Hash definition
 
-A Hash, sometimes called also _hash code_, is the "unique signature" or "identity" of an object, which you can use to perform **_comparisons_**.
+A Hash, sometimes called also _hash code_, is the "unique signature" or "identity" of an object.
 
 The hash is generally a string (a text, sometimes called ) containing alphanumeric characters. It is composed via a specific Hash algorithm, that parses the input object and all its properties. The returned hash is like a "combination of all the variables" present in the object. It follows that its most important feature is that **the hash remains the same as long as the object remains the same** (under certain criteria, which can be customised).
 
