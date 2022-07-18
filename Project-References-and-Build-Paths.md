@@ -46,6 +46,24 @@ In order to facilitate the above, a projects output folder should be set to `..\
 
 This check will ensure that all build configurations (including Debug and Release) have their output folder path set to `..\Build\` and flag any instances where this is not correct.
 
+### Assembly Information
+
+This section is only valid for projects utilising the new-style CSProject files, where an `AssemblyInfo.cs` file is not present. If an `AssemblyInfo.cs` file is present, then the compliance of this information can be found [here](AssemblyInfo-compliance).
+
+Each DLL should have suitable assembly information to support automated processes and confirming the version of the code which the DLL was built against. This includes these three items:
+
+ - `<AssemblyVersion>`
+ - `<FileVersion>`
+ - `<Description>`
+
+The `AssemblyVersion` should be set to the major version for the annual development cycle. This is set by DevOps, and will typically be a 4-digit number where the first number is the major version for the year, followed by three 0's - e.g. `5.0.0.0` for the 2022 development calendar (note, development calendars are based on release schedules as outlined by DevOps, not any other calendar system).
+
+The `FileVersion` should be set to the current development milestone, which is the major version followed by the milestone, followed by two 0's - e.g. `5.3.0.0` for the development milestone running from June-September 2022.
+
+The `Description` attribute should contain the full link to the repository where the DLL is stored, e.g. `https://github.com/BHoM/Test_Toolkit` for DLLs where the code resides in Test_Toolkit.
+
+At the start of each milestone, BHoMBot will automatically uptick the `AssemblyVersion` and `FileVersion` as appropriate, and set the `Description` if it was not previously set. However, if you add a new project during a milestone, BHoMBot will flag these items as incompliant if they have not been resolved prior to running the `project-compliance` check. These items can be fixed by BHoMBot if you request BHoMBot to fix the project information.
+
 ### PostBuild events
 
 In order to facilitate a projects DLL being placed in the `ProgramData` folder for development testing, each project within a `sln` file must have its own postbuild event for copying its DLL to the correct location.
@@ -59,3 +77,5 @@ With nothing changed from the above example.
 If your toolkit relies on external libraries to run, then the relevant project must also provide the suitable postbuild event to copy those DLLs to the `ProgramData` folder as well.
 
 Similarly, if your toolkit has any datasets, then a suitable project within your toolkit must provide the suitable postbuild event to copy the datasets to the `C:/ProgramData/BHoM/Datasets` folder.
+
+**BHoMBot is not able to provide any automatic fixes for this compliance item, but will highlight if it detects that it is inaccurate**
