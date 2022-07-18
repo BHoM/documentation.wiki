@@ -32,6 +32,7 @@ Correct at time of writing.
 
 | Check  | Severity | Compliance Type | 
 | ------------- | ------------- | ------------- |
+| [**Assembly Information**](AssemblyInfo-compliance) | Fail | Project |
 | [**AttributeHasEndingPunctuation**](AttributeHasEndingPunctuation) | Warning | Documentation |
 | [**EngineClassMatchesFilePath**](EngineClassMatchesFilePath) | Fail | Code |
 | [**HasConstructor**](HasConstructor) | Fail | Code |
