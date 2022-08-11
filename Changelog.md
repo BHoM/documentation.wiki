@@ -27,3 +27,5 @@ For example:
 ```
 
 The entries made here will be mined for the next release and added to the changelog.md in one go.
+
+Pull requests must also have a label defining their `type` - either feature, bug fix, test script, documentation, compliance, or other approved type of pull request. This is to aid categorisation of pull requests for the change log. Where a pull request might span multiple types (for example, a pull request adding a new feature and fixing a bug in the same work), then multiple type labels may be applied.
