@@ -30,17 +30,16 @@ ___________________________________________________________________
 <!-- Start Document Outline -->
 
 
-* [Implement the Adapter](#implement-the-adapter)
-	* [Main Adapter file and constructor](#main-adapter-file-and-constructor)
-     * [The Adapter Settings](#the-adapter-settings)
-	* [Implement the CRUD methods](#implement-the-crud-methods)
-	* [Additional methods and properties](#additional-methods-and-properties)
-	* [Dependency types](#dependency-types)
-	* [Comparers](#comparers)
-     * [Overriding the Adapter Actions](#overriding-the-adapter-actions)
+
+* [Main Adapter file and constructor](#main-adapter-file-and-constructor)
+* [The Adapter Settings](#the-adapter-settings)
+* [Implement the CRUD methods](#implement-the-crud-methods)
+* [Additional methods and properties](#additional-methods-and-properties)
+* [Dependency types](#dependency-types)
+* [Comparers](#comparers)
+* [Overriding the Adapter Actions](#overriding-the-adapter-actions)
 
 
-* [Set up a repo without using the template (not recommended)](#additional-note-set-up-a-repo-without-using-the-template-not-recommended)
 
 
 <!-- End Document Outline -->
