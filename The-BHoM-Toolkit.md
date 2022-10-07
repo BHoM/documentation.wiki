@@ -58,7 +58,7 @@ Let's get started!
 ## Create a new software Toolkit using the BHoM Toolkit Template
 
 ### Create a new Toolkit repository
-Use the `[template repository](https://github.com/BHoM/template-repository)` to create a new repository. See the readme there.
+Use the [template repository](https://github.com/BHoM/template-repository) to create a new repository. See the readme there.
 
 ## Implement the oM
 
