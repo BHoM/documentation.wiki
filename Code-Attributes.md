@@ -39,6 +39,25 @@ So what makes a good description?
 3. The description is a place you can include synonyms etc. to help clarify for others in different regions/domains, being inclusive as possible.
 4. Also don't forget the addition of a [Quantity Attribute](https://github.com/BHoM/BHoM/tree/master/Quantities_oM/Attributes) can be used now, appropriate for Doubles and Vectors.
 
+### DisplayText
+
+Only consists of a single string and can be used on enums. Used to provide a human-friendly text version of the enum in the UI. Example:
+
+```
+    public enum Market
+    {
+        Undefined,
+        [DisplayText("Europe ex UK & Ireland")]
+        Europe_ex_UKAndIreland,
+        India,
+        [DisplayText("Middle East")]
+        MiddleEast,
+        [DisplayText("Other UK & Ireland")]
+        Other_UKAndIreland,
+        ...
+    }
+```
+
 
 ### Input
 Used on methods to describe the input parameters. Consists of two strings, name and description. The name need to correspond to the name of the parameter used in the method and the description is used the explain the methods purpose. Multiple input tags can be used for the same method. Examples:
@@ -107,3 +126,4 @@ Example:
 
 ### ToBeRemoved
 Attribute only to tag a class or method that is to be removed. **_This attribute should only be used when [Versioning](https://github.com/BHoM/documentation/wiki/Versioning---How-to-modify-code-without-breaking-user-scripts) is impossible!_** This attribute will hide the method from the method tree in the UIs as long as the `FromVersion` property is lower or equal to the assembly file version and thereby make it impossible to create any new instances of the method.
+
