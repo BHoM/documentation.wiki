@@ -205,7 +205,7 @@ The representation of the new method is simply the json string.
 
 But that's messy and admittedly difficult to read of you need to come back to it and check what is in the upgraded methods section.
 
-_**SO**_, instead we recommend you use a `PreviousVersion` attribute on the method you have modified. For example, here's what it looks like for a constructor and a regular method:
+_**SO**_, instead we recommend you use a `PreviousVersion` attribute on the method you have modified. The version number needs to be of the current beta under development. In other words, use `6.1` if you are working on the code for BHoM 6.1. Using `6.0` or any previous version number will not work. For example, here's what it looks like for a constructor and a regular method:
 
 ```c#
 public partial class XMLAdapter : BHoMAdapter
