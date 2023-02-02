@@ -1,6 +1,7 @@
 **Navigate the documentation by heading to [https://bhom.xyz/documentation/](https://bhom.xyz/documentation/).**
 
-This is an old copy of the Documentation, kept as copy as we transition from the wiki to the new documentation. It will be deleted. Do not edit the content in this "Wiki" section. See [editing the documentation](https://bhom.xyz/documentation/Contributing/Editing-the-documentation/) for more information.
+> ⚠️ **This is an old copy of the Documentation, kept as copy as we transition from the wiki to the new documentation. It will be deleted.  
+> Do not edit the content in this "Wiki" section. See [editing the documentation](https://bhom.xyz/documentation/Contributing/Editing-the-documentation/) for more information.** ⚠️
 
 [[https://github.com/BHoM/documentation/blob/master/wiki/images/logos/BHoM_Logo.png]]
 
