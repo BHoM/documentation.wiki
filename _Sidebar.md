@@ -16,7 +16,7 @@
 [**Resolving an Issue**](Resolving-an-Issue)   
 [**Avoiding Conflicts**](Working-Together-‐-Avoiding-Conflicts)   
 [**Creating a new Repository**](Creating-a-New-Repo)   
-[**Using Visual Studio**](Using-Visual-Studio) 
+[**Using Visual Studio**](Using-Visual-Studio)   
 [**Using Visual Studio Code**](Using-Visual-Studio-Code) 
   
 - _Contribute_:  
