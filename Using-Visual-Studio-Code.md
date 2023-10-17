@@ -40,6 +40,7 @@ add the following
             "request": "attach",
             "processId": "${command:pickProcess}"
         }
+      ],
         "postDebugTask": "echo"
 }
 
