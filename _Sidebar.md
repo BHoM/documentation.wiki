@@ -17,6 +17,7 @@
 [**Avoiding Conflicts**](Working-Together-‐-Avoiding-Conflicts)   
 [**Creating a new Repository**](Creating-a-New-Repo)   
 [**Using Visual Studio**](Using-Visual-Studio) 
+[**Using Visual Studio Code**](Using-Visual-Studio-Code) 
   
 - _Contribute_:  
 [**The oM**](BH.oM-%E2%80%90-Define-New-Objects)   
