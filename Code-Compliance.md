@@ -1,3 +1,4 @@
+⚠️ This wiki is being replaced by the BHoM Documentation. Please head to https://bhom.xyz/documentation/DevOps/Code%20Compliance%20and%20CI/ ⚠️ 
 ## Introduction
 
 Code Compliance is the phrase used to determine how much the code written within the BHoM framework is in line with the rules/regulations/guidelines of BHoM development. The compliance rules have evolved following the initial ethos of BHoM and been carefully refined as BHoM has developed.
