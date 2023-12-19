@@ -1,3 +1,5 @@
+⚠️ This wiki is being replaced by the BHoM Documentation. Please head to https://bhom.xyz/documentation/Basics/Installing-BHoM/ ⚠️ 
+
 # Installing BHoM
 We recommend using the BHoM Installer for most typical situations. The latest versions of which can always be grabbed from https://bhom.xyz/
 
